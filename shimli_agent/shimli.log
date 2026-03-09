@@ -1,0 +1,719 @@
+2026-03-04 23:07:13 | INFO     | === Starting Pipeline Test ===
+2026-03-04 23:07:13 | INFO     | [6ced52a6-5d46-4bb1-b226-750fe7c0af75] Received document: 3645.jpeg → C:\Users\user1\Documents\שעורי תכנות דיני\לפרקטיקום\שינפלד נדלן\SmartParser_Agent\shimli_agent\storage\incoming\6ced52a6-5d46-4bb1-b226-750fe7c0af75.jpeg
+2026-03-04 23:07:13 | INFO     | [6ced52a6-5d46-4bb1-b226-750fe7c0af75] File loaded successfully
+2026-03-04 23:07:13 | INFO     | [6ced52a6-5d46-4bb1-b226-750fe7c0af75] Starting normalization: 3645.jpeg
+2026-03-04 23:07:13 | INFO     | Image converted to PDF: C:\Users\user1\Documents\שעורי תכנות דיני\לפרקטיקום\שינפלד נדלן\SmartParser_Agent\shimli_agent\storage\normalized\6ced52a6-5d46-4bb1-b226-750fe7c0af75.pdf
+2026-03-04 23:07:13 | INFO     | [6ced52a6-5d46-4bb1-b226-750fe7c0af75] Normalization complete → C:\Users\user1\Documents\שעורי תכנות דיני\לפרקטיקום\שינפלד נדלן\SmartParser_Agent\shimli_agent\storage\normalized\6ced52a6-5d46-4bb1-b226-750fe7c0af75.pdf
+2026-03-04 23:07:13 | INFO     | [6ced52a6-5d46-4bb1-b226-750fe7c0af75] Normalization complete
+2026-03-04 23:07:13 | INFO     | Loaded prompt: classify
+2026-03-04 23:07:13 | INFO     | [6ced52a6-5d46-4bb1-b226-750fe7c0af75] Calling LLM with prompt: classify
+2026-03-04 23:07:13 | INFO     | Sending document to Claude: 6ced52a6-5d46-4bb1-b226-750fe7c0af75.pdf
+2026-03-04 23:07:18 | INFO     | Claude responded in 4.92s: 6ced52a6-5d46-4bb1-b226-750fe7c0af75.pdf
+2026-03-04 23:07:18 | INFO     | [6ced52a6-5d46-4bb1-b226-750fe7c0af75] LLM responded in 4.92s: 3645.jpeg
+2026-03-04 23:07:18 | INFO     | [6ced52a6-5d46-4bb1-b226-750fe7c0af75] Claude response: {"doc_type": "delivery_note", "confidence": 0.97}
+2026-03-08 02:16:53 | ERROR    | Test failed for 3645.jpeg: 'str' object has no attribute 'exists'
+Traceback (most recent call last):
+  File "C:\Users\user1\Documents\שעורי תכנות דיני\לפרקטיקום\שינפלד נדלן\SmartParser_Agent\shimli_agent\test_classifier.py", line 122, in run_tests
+    reference = file_service.load(str(file_path))
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user1\Documents\שעורי תכנות דיני\לפרקטיקום\שינפלד נדלן\SmartParser_Agent\shimli_agent\services\file_service.py", line 14, in load
+    self._validate_exists(file_path)
+  File "C:\Users\user1\Documents\שעורי תכנות דיני\לפרקטיקום\שינפלד נדלן\SmartParser_Agent\shimli_agent\services\file_service.py", line 31, in _validate_exists
+    if not file_path.exists():
+           ^^^^^^^^^^^^^^^^
+AttributeError: 'str' object has no attribute 'exists'
+2026-03-08 02:19:02 | INFO     | [e8794c72-24f0-40ad-b266-f85d5d55bbc1] Received document: 3645.jpeg → C:\Users\user1\Documents\שעורי תכנות דיני\לפרקטיקום\שינפלד נדלן\SmartParser_Agent\shimli_agent\storage\incoming\e8794c72-24f0-40ad-b266-f85d5d55bbc1.jpeg
+2026-03-08 02:19:02 | INFO     | [e8794c72-24f0-40ad-b266-f85d5d55bbc1] Starting normalization: 3645.jpeg
+2026-03-08 02:19:02 | INFO     | Image converted to PDF: C:\Users\user1\Documents\שעורי תכנות דיני\לפרקטיקום\שינפלד נדלן\SmartParser_Agent\shimli_agent\storage\normalized\e8794c72-24f0-40ad-b266-f85d5d55bbc1.pdf
+2026-03-08 02:19:02 | INFO     | [e8794c72-24f0-40ad-b266-f85d5d55bbc1] Normalization complete → C:\Users\user1\Documents\שעורי תכנות דיני\לפרקטיקום\שינפלד נדלן\SmartParser_Agent\shimli_agent\storage\normalized\e8794c72-24f0-40ad-b266-f85d5d55bbc1.pdf
+2026-03-08 02:19:02 | INFO     | [e8794c72-24f0-40ad-b266-f85d5d55bbc1] ClassifierAgent started
+2026-03-08 02:19:02 | INFO     | Loaded prompt: classify
+2026-03-08 02:19:02 | INFO     | [e8794c72-24f0-40ad-b266-f85d5d55bbc1] Calling LLM with prompt: classify
+2026-03-08 02:19:02 | INFO     | Sending document to Claude: e8794c72-24f0-40ad-b266-f85d5d55bbc1.pdf
+2026-03-08 02:19:11 | INFO     | Claude responded in 8.16s: e8794c72-24f0-40ad-b266-f85d5d55bbc1.pdf
+2026-03-08 02:19:11 | ERROR    | [e8794c72-24f0-40ad-b266-f85d5d55bbc1] ClassifierAgent failed after 8.16s: [C:\Users\user1\Documents\שעורי תכנות דיני\לפרקטיקום\שינפלד נדלן\SmartParser_Agent\shimli_agent\storage\normalized\e8794c72-24f0-40ad-b266-f85d5d55bbc1.pdf] Claude returned a non-JSON response
+2026-03-08 02:19:11 | ERROR    | Test failed for 3645.jpeg: [3645.jpeg] ClassifierAgent failed: [C:\Users\user1\Documents\שעורי תכנות דיני\לפרקטיקום\שינפלד נדלן\SmartParser_Agent\shimli_agent\storage\normalized\e8794c72-24f0-40ad-b266-f85d5d55bbc1.pdf] Claude returned a non-JSON response
+Traceback (most recent call last):
+  File "C:\Users\user1\Documents\שעורי תכנות דיני\לפרקטיקום\שינפלד נדלן\SmartParser_Agent\shimli_agent\providers\claude_provider.py", line 111, in _validate_json_response
+    json.loads(text)
+  File "C:\Program Files\Python312\Lib\json\__init__.py", line 346, in loads
+    return _default_decoder.decode(s)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\Python312\Lib\json\decoder.py", line 337, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\Python312\Lib\json\decoder.py", line 355, in raw_decode
+    raise JSONDecodeError("Expecting value", s, err.value) from None
+json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\user1\Documents\שעורי תכנות דיני\לפרקטיקום\שינפלד נדלן\SmartParser_Agent\shimli_agent\agents\base_agent.py", line 61, in process
+    model, raw_response = self._call_with_retry(reference)
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user1\Documents\שעורי תכנות דיני\לפרקטיקום\שינפלד נדלן\SmartParser_Agent\shimli_agent\agents\base_agent.py", line 91, in _call_with_retry
+    raw_response = self._llm_service.call(
+                   ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user1\Documents\שעורי תכנות דיני\לפרקטיקום\שינפלד נדלן\SmartParser_Agent\shimli_agent\services\llm_service.py", line 41, in call
+    raw_response = self._provider.send(
+                   ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user1\Documents\שעורי תכנות דיני\לפרקטיקום\שינפלד נדלן\SmartParser_Agent\shimli_agent\providers\claude_provider.py", line 30, in send
+    return self._process_response(raw_text, pdf_path)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user1\Documents\שעורי תכנות דיני\לפרקטיקום\שינפלד נדלן\SmartParser_Agent\shimli_agent\providers\claude_provider.py", line 94, in _process_response
+    self._validate_json_response(raw_text, pdf_path)
+  File "C:\Users\user1\Documents\שעורי תכנות דיני\לפרקטיקום\שינפלד נדלן\SmartParser_Agent\shimli_agent\providers\claude_provider.py", line 113, in _validate_json_response
+    raise LLMConnectionError(
+exceptions.custom_exceptions.LLMConnectionError: [C:\Users\user1\Documents\שעורי תכנות דיני\לפרקטיקום\שינפלד נדלן\SmartParser_Agent\shimli_agent\storage\normalized\e8794c72-24f0-40ad-b266-f85d5d55bbc1.pdf] Claude returned a non-JSON response
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\user1\Documents\שעורי תכנות דיני\לפרקטיקום\שינפלד נדלן\SmartParser_Agent\shimli_agent\test_classifier.py", line 128, in run_tests
+    result = classifier.process(reference)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user1\Documents\שעורי תכנות דיני\לפרקטיקום\שינפלד נדלן\SmartParser_Agent\shimli_agent\agents\base_agent.py", line 80, in process
+    raise AgentProcessingError(
+exceptions.custom_exceptions.AgentProcessingError: [3645.jpeg] ClassifierAgent failed: [C:\Users\user1\Documents\שעורי תכנות דיני\לפרקטיקום\שינפלד נדלן\SmartParser_Agent\shimli_agent\storage\normalized\e8794c72-24f0-40ad-b266-f85d5d55bbc1.pdf] Claude returned a non-JSON response
+2026-03-08 02:22:56 | INFO     | [a1947fa0-a8c6-4117-8cb1-661a4d298c09] Received document: 3645.jpeg → C:\Users\user1\Documents\שעורי תכנות דיני\לפרקטיקום\שינפלד נדלן\SmartParser_Agent\shimli_agent\storage\incoming\a1947fa0-a8c6-4117-8cb1-661a4d298c09.jpeg
+2026-03-08 02:22:56 | INFO     | [a1947fa0-a8c6-4117-8cb1-661a4d298c09] Starting normalization: 3645.jpeg
+2026-03-08 02:22:56 | INFO     | Image converted to PDF: C:\Users\user1\Documents\שעורי תכנות דיני\לפרקטיקום\שינפלד נדלן\SmartParser_Agent\shimli_agent\storage\normalized\a1947fa0-a8c6-4117-8cb1-661a4d298c09.pdf
+2026-03-08 02:22:56 | INFO     | [a1947fa0-a8c6-4117-8cb1-661a4d298c09] Normalization complete → C:\Users\user1\Documents\שעורי תכנות דיני\לפרקטיקום\שינפלד נדלן\SmartParser_Agent\shimli_agent\storage\normalized\a1947fa0-a8c6-4117-8cb1-661a4d298c09.pdf
+2026-03-08 02:22:56 | INFO     | [a1947fa0-a8c6-4117-8cb1-661a4d298c09] ClassifierAgent started
+2026-03-08 02:22:56 | INFO     | Loaded prompt: classify
+2026-03-08 02:22:56 | INFO     | [a1947fa0-a8c6-4117-8cb1-661a4d298c09] Calling LLM with prompt: classify
+2026-03-08 02:22:56 | INFO     | Sending document to Claude: a1947fa0-a8c6-4117-8cb1-661a4d298c09.pdf
+2026-03-08 02:23:05 | INFO     | Claude responded in 9.11s: a1947fa0-a8c6-4117-8cb1-661a4d298c09.pdf
+2026-03-08 02:23:05 | ERROR    | [a1947fa0-a8c6-4117-8cb1-661a4d298c09] ClassifierAgent failed after 9.11s: [C:\Users\user1\Documents\שעורי תכנות דיני\לפרקטיקום\שינפלד נדלן\SmartParser_Agent\shimli_agent\storage\normalized\a1947fa0-a8c6-4117-8cb1-661a4d298c09.pdf] Claude returned a non-JSON response
+2026-03-08 02:23:05 | ERROR    | Test failed for 3645.jpeg: [3645.jpeg] ClassifierAgent failed: [C:\Users\user1\Documents\שעורי תכנות דיני\לפרקטיקום\שינפלד נדלן\SmartParser_Agent\shimli_agent\storage\normalized\a1947fa0-a8c6-4117-8cb1-661a4d298c09.pdf] Claude returned a non-JSON response
+Traceback (most recent call last):
+  File "C:\Users\user1\Documents\שעורי תכנות דיני\לפרקטיקום\שינפלד נדלן\SmartParser_Agent\shimli_agent\providers\claude_provider.py", line 112, in _validate_json_response
+    json.loads(text)
+  File "C:\Program Files\Python312\Lib\json\__init__.py", line 346, in loads
+    return _default_decoder.decode(s)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\Python312\Lib\json\decoder.py", line 337, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\Python312\Lib\json\decoder.py", line 355, in raw_decode
+    raise JSONDecodeError("Expecting value", s, err.value) from None
+json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\user1\Documents\שעורי תכנות דיני\לפרקטיקום\שינפלד נדלן\SmartParser_Agent\shimli_agent\agents\base_agent.py", line 61, in process
+    model, raw_response = self._call_with_retry(reference)
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user1\Documents\שעורי תכנות דיני\לפרקטיקום\שינפלד נדלן\SmartParser_Agent\shimli_agent\agents\base_agent.py", line 91, in _call_with_retry
+    raw_response = self._llm_service.call(
+                   ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user1\Documents\שעורי תכנות דיני\לפרקטיקום\שינפלד נדלן\SmartParser_Agent\shimli_agent\services\llm_service.py", line 41, in call
+    raw_response = self._provider.send(
+                   ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user1\Documents\שעורי תכנות דיני\לפרקטיקום\שינפלד נדלן\SmartParser_Agent\shimli_agent\providers\claude_provider.py", line 30, in send
+    return self._process_response(raw_text, pdf_path)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user1\Documents\שעורי תכנות דיני\לפרקטיקום\שינפלד נדלן\SmartParser_Agent\shimli_agent\providers\claude_provider.py", line 94, in _process_response
+    self._validate_json_response(raw_text, pdf_path)
+  File "C:\Users\user1\Documents\שעורי תכנות דיני\לפרקטיקום\שינפלד נדלן\SmartParser_Agent\shimli_agent\providers\claude_provider.py", line 114, in _validate_json_response
+    raise LLMConnectionError(
+exceptions.custom_exceptions.LLMConnectionError: [C:\Users\user1\Documents\שעורי תכנות דיני\לפרקטיקום\שינפלד נדלן\SmartParser_Agent\shimli_agent\storage\normalized\a1947fa0-a8c6-4117-8cb1-661a4d298c09.pdf] Claude returned a non-JSON response
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\user1\Documents\שעורי תכנות דיני\לפרקטיקום\שינפלד נדלן\SmartParser_Agent\shimli_agent\test_classifier.py", line 128, in run_tests
+    result = classifier.process(reference)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user1\Documents\שעורי תכנות דיני\לפרקטיקום\שינפלד נדלן\SmartParser_Agent\shimli_agent\agents\base_agent.py", line 80, in process
+    raise AgentProcessingError(
+exceptions.custom_exceptions.AgentProcessingError: [3645.jpeg] ClassifierAgent failed: [C:\Users\user1\Documents\שעורי תכנות דיני\לפרקטיקום\שינפלד נדלן\SmartParser_Agent\shimli_agent\storage\normalized\a1947fa0-a8c6-4117-8cb1-661a4d298c09.pdf] Claude returned a non-JSON response
+2026-03-08 02:46:07 | INFO     | [a3643374-5b73-4d76-9ad8-ac8ccec179f2] Received document: 3645.jpeg → C:\Users\user1\Documents\שעורי תכנות דיני\לפרקטיקום\שינפלד נדלן\SmartParser_Agent\shimli_agent\storage\incoming\a3643374-5b73-4d76-9ad8-ac8ccec179f2.jpeg
+2026-03-08 02:46:07 | INFO     | [a3643374-5b73-4d76-9ad8-ac8ccec179f2] Starting normalization: 3645.jpeg
+2026-03-08 02:46:07 | INFO     | Image converted to PDF: C:\Users\user1\Documents\שעורי תכנות דיני\לפרקטיקום\שינפלד נדלן\SmartParser_Agent\shimli_agent\storage\normalized\a3643374-5b73-4d76-9ad8-ac8ccec179f2.pdf
+2026-03-08 02:46:07 | INFO     | [a3643374-5b73-4d76-9ad8-ac8ccec179f2] Normalization complete → C:\Users\user1\Documents\שעורי תכנות דיני\לפרקטיקום\שינפלד נדלן\SmartParser_Agent\shimli_agent\storage\normalized\a3643374-5b73-4d76-9ad8-ac8ccec179f2.pdf
+2026-03-08 02:46:07 | INFO     | [a3643374-5b73-4d76-9ad8-ac8ccec179f2] ClassifierAgent started
+2026-03-08 02:46:07 | INFO     | Loaded prompt: classify
+2026-03-08 02:46:07 | INFO     | [a3643374-5b73-4d76-9ad8-ac8ccec179f2] Calling LLM with prompt: classify
+2026-03-08 02:46:07 | ERROR    | [a3643374-5b73-4d76-9ad8-ac8ccec179f2] Unexpected error during LLM call
+Traceback (most recent call last):
+  File "C:\Users\user1\Documents\שעורי תכנות דיני\לפרקטיקום\שינפלד נדלן\SmartParser_Agent\shimli_agent\services\llm_service.py", line 41, in call
+    raw_response = self._provider.send(
+                   ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user1\Documents\שעורי תכנות דיני\לפרקטיקום\שינפלד נדלן\SmartParser_Agent\shimli_agent\providers\claude_provider.py", line 42, in send
+    raw_text = self._send_request_with_retry(request, pdf_path)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user1\Documents\שעורי תכנות דיני\לפרקטיקום\שינפלד נדלן\SmartParser_Agent\shimli_agent\providers\claude_provider.py", line 96, in _send_request_with_retry
+    return self._send_request(request, pdf_path)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user1\Documents\שעורי תכנות דיני\לפרקטיקום\שינפלד נדלן\SmartParser_Agent\shimli_agent\providers\claude_provider.py", line 122, in _send_request
+    logger.info(
+  File "C:\Program Files\Python312\Lib\logging\__init__.py", line 1539, in info
+    self._log(INFO, msg, args, **kwargs)
+  File "C:\Program Files\Python312\Lib\logging\__init__.py", line 1682, in _log
+    record = self.makeRecord(self.name, level, fn, lno, msg, args,
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\Python312\Lib\logging\__init__.py", line 1656, in makeRecord
+    raise KeyError("Attempt to overwrite %r in LogRecord" % key)
+KeyError: "Attempt to overwrite 'filename' in LogRecord"
+2026-03-08 02:46:07 | ERROR    | [a3643374-5b73-4d76-9ad8-ac8ccec179f2] ClassifierAgent failed after 0.03s: [3645.jpeg] "Attempt to overwrite 'filename' in LogRecord"
+2026-03-08 02:46:07 | ERROR    | Test failed for 3645.jpeg: [3645.jpeg] ClassifierAgent failed: [3645.jpeg] "Attempt to overwrite 'filename' in LogRecord"
+Traceback (most recent call last):
+  File "C:\Users\user1\Documents\שעורי תכנות דיני\לפרקטיקום\שינפלד נדלן\SmartParser_Agent\shimli_agent\services\llm_service.py", line 41, in call
+    raw_response = self._provider.send(
+                   ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user1\Documents\שעורי תכנות דיני\לפרקטיקום\שינפלד נדלן\SmartParser_Agent\shimli_agent\providers\claude_provider.py", line 42, in send
+    raw_text = self._send_request_with_retry(request, pdf_path)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user1\Documents\שעורי תכנות דיני\לפרקטיקום\שינפלד נדלן\SmartParser_Agent\shimli_agent\providers\claude_provider.py", line 96, in _send_request_with_retry
+    return self._send_request(request, pdf_path)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user1\Documents\שעורי תכנות דיני\לפרקטיקום\שינפלד נדלן\SmartParser_Agent\shimli_agent\providers\claude_provider.py", line 122, in _send_request
+    logger.info(
+  File "C:\Program Files\Python312\Lib\logging\__init__.py", line 1539, in info
+    self._log(INFO, msg, args, **kwargs)
+  File "C:\Program Files\Python312\Lib\logging\__init__.py", line 1682, in _log
+    record = self.makeRecord(self.name, level, fn, lno, msg, args,
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\Python312\Lib\logging\__init__.py", line 1656, in makeRecord
+    raise KeyError("Attempt to overwrite %r in LogRecord" % key)
+KeyError: "Attempt to overwrite 'filename' in LogRecord"
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\user1\Documents\שעורי תכנות דיני\לפרקטיקום\שינפלד נדלן\SmartParser_Agent\shimli_agent\agents\base_agent.py", line 61, in process
+    model, raw_response = self._call_with_retry(reference)
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user1\Documents\שעורי תכנות דיני\לפרקטיקום\שינפלד נדלן\SmartParser_Agent\shimli_agent\agents\base_agent.py", line 91, in _call_with_retry
+    raw_response = self._llm_service.call(
+                   ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user1\Documents\שעורי תכנות דיני\לפרקטיקום\שינפלד נדלן\SmartParser_Agent\shimli_agent\services\llm_service.py", line 50, in call
+    raise LLMConnectionError(
+exceptions.custom_exceptions.LLMConnectionError: [3645.jpeg] "Attempt to overwrite 'filename' in LogRecord"
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\user1\Documents\שעורי תכנות דיני\לפרקטיקום\שינפלד נדלן\SmartParser_Agent\shimli_agent\test_classifier.py", line 128, in run_tests
+    result = classifier.process(reference)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user1\Documents\שעורי תכנות דיני\לפרקטיקום\שינפלד נדלן\SmartParser_Agent\shimli_agent\agents\base_agent.py", line 80, in process
+    raise AgentProcessingError(
+exceptions.custom_exceptions.AgentProcessingError: [3645.jpeg] ClassifierAgent failed: [3645.jpeg] "Attempt to overwrite 'filename' in LogRecord"
+2026-03-08 02:53:28 | INFO     | [46d28590-f01b-4895-8a4b-17644373e45a] Received document: 3645.jpeg → C:\Users\user1\Documents\שעורי תכנות דיני\לפרקטיקום\שינפלד נדלן\SmartParser_Agent\shimli_agent\storage\incoming\46d28590-f01b-4895-8a4b-17644373e45a.jpeg
+2026-03-08 02:53:28 | INFO     | [46d28590-f01b-4895-8a4b-17644373e45a] Starting normalization: 3645.jpeg
+2026-03-08 02:53:28 | INFO     | Image converted to PDF: C:\Users\user1\Documents\שעורי תכנות דיני\לפרקטיקום\שינפלד נדלן\SmartParser_Agent\shimli_agent\storage\normalized\46d28590-f01b-4895-8a4b-17644373e45a.pdf
+2026-03-08 02:53:28 | INFO     | [46d28590-f01b-4895-8a4b-17644373e45a] Normalization complete → C:\Users\user1\Documents\שעורי תכנות דיני\לפרקטיקום\שינפלד נדלן\SmartParser_Agent\shimli_agent\storage\normalized\46d28590-f01b-4895-8a4b-17644373e45a.pdf
+2026-03-08 02:53:28 | INFO     | [46d28590-f01b-4895-8a4b-17644373e45a] ClassifierAgent started
+2026-03-08 02:53:28 | INFO     | Loaded prompt: classify
+2026-03-08 02:53:28 | INFO     | [46d28590-f01b-4895-8a4b-17644373e45a] Calling LLM with prompt: classify
+2026-03-08 02:53:28 | INFO     | Sending document to Claude: 46d28590-f01b-4895-8a4b-17644373e45a.pdf
+2026-03-08 02:53:38 | WARNING  | [46d28590-f01b-4895-8a4b-17644373e45a.pdf] High latency: 10.20s (threshold: 8.0s)
+2026-03-08 02:53:38 | DEBUG    | [46d28590-f01b-4895-8a4b-17644373e45a.pdf] Raw response preview: ```json
+{
+  "doc_type": "delivery_note",
+  "confidence": 0.95,
+  "reason": "כותרת המסמך היא 'תעודת משלוח מספר 26M0003645 - מקור'. הטבלה מכילה כמויות ופריטים אך ללא מחירים או סכומים כספיים. מופיעים שדות אישור לקוח ואישור החברה לחתימה בתחתית המסמך, וכן שם נהג ושיטת הובלה.",
+  "top_candidates": [
+    {
+2026-03-08 02:53:38 | WARNING  | [46d28590-f01b-4895-8a4b-17644373e45a] LLM latency 10.22s is close to the 10s limit
+2026-03-08 02:53:38 | INFO     | [46d28590-f01b-4895-8a4b-17644373e45a] LLM responded in 10.22s: 3645.jpeg
+2026-03-08 02:53:38 | DEBUG    | [46d28590-f01b-4895-8a4b-17644373e45a] Raw response attempt 1: {
+  "doc_type": "delivery_note",
+  "confidence": 0.95,
+  "reason": "כותרת המסמך היא 'תעודת משלוח מספר 26M0003645 - מקור'. הטבלה מכילה כמויות ופריטים אך ללא מחירים או סכומים כספיים. מופיעים שדות אישור לקוח ואישור החברה לחתימה בתחתית המסמך, וכן שם נהג ושיטת הובלה.",
+  "top_candidates": [
+    {"doc_type": "delivery_note", "confidence": 0.95},
+    {"doc_type": "invoice", "confidence": 0.03},
+    {"doc_type": "unknown", "confidence": 0.02}
+  ]
+}
+2026-03-08 02:53:38 | DEBUG    | [46d28590-f01b-4895-8a4b-17644373e45a] Parsing JSON from response
+2026-03-08 02:53:38 | WARNING  | [46d28590-f01b-4895-8a4b-17644373e45a] ClassifierAgent attempt 1 failed: [3645.jpeg] No JSON found in response: {
+  "doc_type": "delivery_note",
+  "confidence": 0.95,
+  "reason": "כותרת המסמך היא 'תעודת משלוח מספר 26M0003645 - מקור'. הטבלה מכילה כמויות ופריטים אך ללא מחירים או סכומים כספיים. מופיעים שדות אישור . Retrying with error context.
+2026-03-08 02:53:38 | INFO     | Loaded prompt: classify
+2026-03-08 02:53:38 | INFO     | [46d28590-f01b-4895-8a4b-17644373e45a] Calling LLM with prompt: classify
+2026-03-08 02:53:38 | INFO     | Sending document to Claude: 46d28590-f01b-4895-8a4b-17644373e45a.pdf
+2026-03-08 02:53:45 | INFO     | [46d28590-f01b-4895-8a4b-17644373e45a.pdf] Claude responded in 7.62s
+2026-03-08 02:53:45 | DEBUG    | [46d28590-f01b-4895-8a4b-17644373e45a.pdf] Raw response preview: {"doc_type":"delivery_note","confidence":0.95,"reason":"כותרת המסמך היא 'תעודת משלוח מספר 26M0003645 - מקור'. הטבלה מכילה כמויות ופריטים אך ללא מחירים או סכומים כספיים. מופיעים שדות אישור הלקוח ואישור החברה עם מקום לחתימה, שם המקבל ותאריך. כמו כן מופיע שם הנהג ושיטת הובלה.","top_candidates":[{"doc_t
+2026-03-08 02:53:45 | INFO     | [46d28590-f01b-4895-8a4b-17644373e45a] LLM responded in 7.63s: 3645.jpeg
+2026-03-08 02:53:45 | DEBUG    | [46d28590-f01b-4895-8a4b-17644373e45a] Raw response attempt 2: {"doc_type":"delivery_note","confidence":0.95,"reason":"כותרת המסמך היא 'תעודת משלוח מספר 26M0003645 - מקור'. הטבלה מכילה כמויות ופריטים אך ללא מחירים או סכומים כספיים. מופיעים שדות אישור הלקוח ואישור החברה עם מקום לחתימה, שם המקבל ותאריך. כמו כן מופיע שם הנהג ושיטת הובלה.","top_candidates":[{"doc_type":"delivery_note","confidence":0.95},{"doc_type":"invoice","confidence":0.03},{"doc_type":"unknown","confidence":0.02}]}
+2026-03-08 02:53:45 | DEBUG    | [46d28590-f01b-4895-8a4b-17644373e45a] Parsing JSON from response
+2026-03-08 02:53:45 | ERROR    | [46d28590-f01b-4895-8a4b-17644373e45a] ClassifierAgent all attempts failed: [3645.jpeg] No JSON found in response: {"doc_type":"delivery_note","confidence":0.95,"reason":"כותרת המסמך היא 'תעודת משלוח מספר 26M0003645 - מקור'. הטבלה מכילה כמויות ופריטים אך ללא מחירים או סכומים כספיים. מופיעים שדות אישור הלקוח ואישור
+2026-03-08 02:53:45 | ERROR    | Test failed for 3645.jpeg: [3645.jpeg] Failed after 2 attempts: [3645.jpeg] No JSON found in response: {"doc_type":"delivery_note","confidence":0.95,"reason":"כותרת המסמך היא 'תעודת משלוח מספר 26M0003645 - מקור'. הטבלה מכילה כמויות ופריטים אך ללא מחירים או סכומים כספיים. מופיעים שדות אישור הלקוח ואישור
+Traceback (most recent call last):
+  File "C:\Users\user1\Documents\שעורי תכנות דיני\לפרקטיקום\שינפלד נדלן\SmartParser_Agent\shimli_agent\test_classifier.py", line 128, in run_tests
+    result = classifier.process(reference)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user1\Documents\שעורי תכנות דיני\לפרקטיקום\שינפלד נדלן\SmartParser_Agent\shimli_agent\agents\base_agent.py", line 61, in process
+    model, raw_response = self._call_with_retry(reference)
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user1\Documents\שעורי תכנות דיני\לפרקטיקום\שינפלד נדלן\SmartParser_Agent\shimli_agent\agents\base_agent.py", line 120, in _call_with_retry
+    raise DocumentParsingError(
+exceptions.custom_exceptions.DocumentParsingError: [3645.jpeg] Failed after 2 attempts: [3645.jpeg] No JSON found in response: {"doc_type":"delivery_note","confidence":0.95,"reason":"כותרת המסמך היא 'תעודת משלוח מספר 26M0003645 - מקור'. הטבלה מכילה כמויות ופריטים אך ללא מחירים או סכומים כספיים. מופיעים שדות אישור הלקוח ואישור
+2026-03-08 03:05:15 | INFO     | [df4d73ca-3566-40f5-b609-88e84de3fb3d] Received document: 3645.jpeg → C:\Users\user1\Documents\שעורי תכנות דיני\לפרקטיקום\שינפלד נדלן\SmartParser_Agent\shimli_agent\storage\incoming\df4d73ca-3566-40f5-b609-88e84de3fb3d.jpeg
+2026-03-08 03:05:15 | INFO     | [df4d73ca-3566-40f5-b609-88e84de3fb3d] Starting normalization: 3645.jpeg
+2026-03-08 03:05:15 | INFO     | Image converted to PDF: C:\Users\user1\Documents\שעורי תכנות דיני\לפרקטיקום\שינפלד נדלן\SmartParser_Agent\shimli_agent\storage\normalized\df4d73ca-3566-40f5-b609-88e84de3fb3d.pdf
+2026-03-08 03:05:15 | INFO     | [df4d73ca-3566-40f5-b609-88e84de3fb3d] Normalization complete → C:\Users\user1\Documents\שעורי תכנות דיני\לפרקטיקום\שינפלד נדלן\SmartParser_Agent\shimli_agent\storage\normalized\df4d73ca-3566-40f5-b609-88e84de3fb3d.pdf
+2026-03-08 03:05:15 | INFO     | [df4d73ca-3566-40f5-b609-88e84de3fb3d] ClassifierAgent started
+2026-03-08 03:05:15 | INFO     | Loaded prompt: classify
+2026-03-08 03:05:15 | INFO     | [df4d73ca-3566-40f5-b609-88e84de3fb3d] Calling LLM with prompt: classify
+2026-03-08 03:05:15 | INFO     | Sending document to Claude: df4d73ca-3566-40f5-b609-88e84de3fb3d.pdf
+2026-03-08 03:05:24 | WARNING  | [df4d73ca-3566-40f5-b609-88e84de3fb3d.pdf] High latency: 9.17s (threshold: 8.0s)
+2026-03-08 03:05:24 | DEBUG    | Raw response preview: ```json
+{
+  "doc_type": "delivery_note",
+  "confidence": 0.95,
+  "reason": "כותרת המסמך היא 'תעודת משלוח מספר 26M0003645 - מקור'. הטבלה מכילה כמויות ותיאורי מוצרים ללא מחירים כספיים (עמודות כמות ומשקל בלבד, ללא עמודת מחיר או סה\"כ כספי). מופיעים שדות אישור לקוח ואישור החברה עם מקום לחתימה בתחתית המס
+2026-03-08 03:05:24 | WARNING  | [df4d73ca-3566-40f5-b609-88e84de3fb3d] LLM latency 9.18s is close to the 10s limit
+2026-03-08 03:05:24 | INFO     | [df4d73ca-3566-40f5-b609-88e84de3fb3d] LLM responded in 9.18s: 3645.jpeg
+2026-03-08 03:05:24 | DEBUG    | [df4d73ca-3566-40f5-b609-88e84de3fb3d] Raw response attempt 1: {
+  "doc_type": "delivery_note",
+  "confidence": 0.95,
+  "reason": "כותרת המסמך היא 'תעודת משלוח מספר 26M0003645 - מקור'. הטבלה מכילה כמויות ותיאורי מוצרים ללא מחירים כספיים (עמודות כמות ומשקל בלבד, ללא עמודת מחיר או סה\"כ כספי). מופיעים שדות אישור לקוח ואישור החברה עם מקום לחתימה בתחתית המסמך.",
+  "top_candidates": [
+    {"doc_type": "delivery_note", "confidence": 0.95},
+    {"doc_type": "invoice", "confidence": 0.03},
+    {"doc_type": "unknown", "confidence": 0.02}
+  ]
+}
+2026-03-08 03:05:24 | DEBUG    | [df4d73ca-3566-40f5-b609-88e84de3fb3d] Parsing JSON from response
+2026-03-08 03:05:24 | WARNING  | [df4d73ca-3566-40f5-b609-88e84de3fb3d] ClassifierAgent attempt 1 failed: [3645.jpeg] No JSON found in response: {
+  "doc_type": "delivery_note",
+  "confidence": 0.95,
+  "reason": "כותרת המסמך היא 'תעודת משלוח מספר 26M0003645 - מקור'. הטבלה מכילה כמויות ותיאורי מוצרים ללא מחירים כספיים (עמודות כמות ומשקל בלבד, ל. Retrying with error context.
+2026-03-08 03:05:24 | INFO     | Loaded prompt: classify
+2026-03-08 03:05:24 | INFO     | [df4d73ca-3566-40f5-b609-88e84de3fb3d] Calling LLM with prompt: classify
+2026-03-08 03:05:24 | INFO     | Sending document to Claude: df4d73ca-3566-40f5-b609-88e84de3fb3d.pdf
+2026-03-08 03:05:32 | WARNING  | [df4d73ca-3566-40f5-b609-88e84de3fb3d.pdf] High latency: 8.05s (threshold: 8.0s)
+2026-03-08 03:05:32 | DEBUG    | Raw response preview: {"doc_type":"delivery_note","confidence":0.95,"reason":"כותרת המסמך היא 'תעודת משלוח מספר 26M0003645 - מקור'. הטבלה מכילה כמויות ותיאורי מוצרים ללא מחירים כספיים (עמודות כמות, קוד סוג אריזה ומשקל בלבד). קיימים שדות אישור הלקוח ואישור החברה לחתימה בתחתית המסמך.","top_candidates":[{"doc_type":"deliver
+2026-03-08 03:05:32 | WARNING  | [df4d73ca-3566-40f5-b609-88e84de3fb3d] LLM latency 8.05s is close to the 10s limit
+2026-03-08 03:05:32 | INFO     | [df4d73ca-3566-40f5-b609-88e84de3fb3d] LLM responded in 8.05s: 3645.jpeg
+2026-03-08 03:05:32 | DEBUG    | [df4d73ca-3566-40f5-b609-88e84de3fb3d] Raw response attempt 2: {"doc_type":"delivery_note","confidence":0.95,"reason":"כותרת המסמך היא 'תעודת משלוח מספר 26M0003645 - מקור'. הטבלה מכילה כמויות ותיאורי מוצרים ללא מחירים כספיים (עמודות כמות, קוד סוג אריזה ומשקל בלבד). קיימים שדות אישור הלקוח ואישור החברה לחתימה בתחתית המסמך.","top_candidates":[{"doc_type":"delivery_note","confidence":0.95},{"doc_type":"invoice","confidence":0.03},{"doc_type":"unknown","confidence":0.02}]}
+2026-03-08 03:05:32 | DEBUG    | [df4d73ca-3566-40f5-b609-88e84de3fb3d] Parsing JSON from response
+2026-03-08 03:05:32 | ERROR    | [df4d73ca-3566-40f5-b609-88e84de3fb3d] ClassifierAgent all attempts failed: [3645.jpeg] No JSON found in response: {"doc_type":"delivery_note","confidence":0.95,"reason":"כותרת המסמך היא 'תעודת משלוח מספר 26M0003645 - מקור'. הטבלה מכילה כמויות ותיאורי מוצרים ללא מחירים כספיים (עמודות כמות, קוד סוג אריזה ומשקל בלבד
+2026-03-08 03:05:32 | ERROR    | Test failed for 3645.jpeg: [3645.jpeg] Failed after 2 attempts: [3645.jpeg] No JSON found in response: {"doc_type":"delivery_note","confidence":0.95,"reason":"כותרת המסמך היא 'תעודת משלוח מספר 26M0003645 - מקור'. הטבלה מכילה כמויות ותיאורי מוצרים ללא מחירים כספיים (עמודות כמות, קוד סוג אריזה ומשקל בלבד
+Traceback (most recent call last):
+  File "C:\Users\user1\Documents\שעורי תכנות דיני\לפרקטיקום\שינפלד נדלן\SmartParser_Agent\shimli_agent\test_classifier.py", line 128, in run_tests
+    result = classifier.process(reference)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user1\Documents\שעורי תכנות דיני\לפרקטיקום\שינפלד נדלן\SmartParser_Agent\shimli_agent\agents\base_agent.py", line 61, in process
+    model, raw_response = self._call_with_retry(reference)
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user1\Documents\שעורי תכנות דיני\לפרקטיקום\שינפלד נדלן\SmartParser_Agent\shimli_agent\agents\base_agent.py", line 120, in _call_with_retry
+    raise DocumentParsingError(
+exceptions.custom_exceptions.DocumentParsingError: [3645.jpeg] Failed after 2 attempts: [3645.jpeg] No JSON found in response: {"doc_type":"delivery_note","confidence":0.95,"reason":"כותרת המסמך היא 'תעודת משלוח מספר 26M0003645 - מקור'. הטבלה מכילה כמויות ותיאורי מוצרים ללא מחירים כספיים (עמודות כמות, קוד סוג אריזה ומשקל בלבד
+2026-03-08 03:29:06 | INFO     | [3072b0f8-e002-4eb4-9ca4-f862e81beee4] Received document: 3645.jpeg → C:\Users\user1\Documents\שעורי תכנות דיני\לפרקטיקום\שינפלד נדלן\SmartParser_Agent\shimli_agent\storage\incoming\3072b0f8-e002-4eb4-9ca4-f862e81beee4.jpeg
+2026-03-08 03:29:06 | INFO     | [3072b0f8-e002-4eb4-9ca4-f862e81beee4] Starting normalization: 3645.jpeg
+2026-03-08 03:29:06 | INFO     | Image converted to PDF: C:\Users\user1\Documents\שעורי תכנות דיני\לפרקטיקום\שינפלד נדלן\SmartParser_Agent\shimli_agent\storage\normalized\3072b0f8-e002-4eb4-9ca4-f862e81beee4.pdf
+2026-03-08 03:29:06 | INFO     | [3072b0f8-e002-4eb4-9ca4-f862e81beee4] Normalization complete → C:\Users\user1\Documents\שעורי תכנות דיני\לפרקטיקום\שינפלד נדלן\SmartParser_Agent\shimli_agent\storage\normalized\3072b0f8-e002-4eb4-9ca4-f862e81beee4.pdf
+2026-03-08 03:29:06 | INFO     | [3072b0f8-e002-4eb4-9ca4-f862e81beee4] ClassifierAgent started
+2026-03-08 03:29:06 | INFO     | Loaded prompt: classify
+2026-03-08 03:29:06 | INFO     | [3072b0f8-e002-4eb4-9ca4-f862e81beee4] Calling LLM with prompt: classify
+2026-03-08 03:29:06 | INFO     | Sending document to Claude: 3072b0f8-e002-4eb4-9ca4-f862e81beee4.pdf
+2026-03-08 03:29:07 | ERROR    | [3072b0f8-e002-4eb4-9ca4-f862e81beee4] ClassifierAgent failed after 1.19s: [C:\Users\user1\Documents\שעורי תכנות דיני\לפרקטיקום\שינפלד נדלן\SmartParser_Agent\shimli_agent\storage\normalized\3072b0f8-e002-4eb4-9ca4-f862e81beee4.pdf] Claude API call failed: Error code: 404 - {'type': 'error', 'error': {'type': 'not_found_error', 'message': 'model: claude-3-5-sonnet-20240620'}, 'request_id': 'req_011CYpkEnxMwKiaDiibavmvc'}
+2026-03-08 03:29:07 | ERROR    | Test failed for 3645.jpeg: [3645.jpeg] ClassifierAgent failed: [C:\Users\user1\Documents\שעורי תכנות דיני\לפרקטיקום\שינפלד נדלן\SmartParser_Agent\shimli_agent\storage\normalized\3072b0f8-e002-4eb4-9ca4-f862e81beee4.pdf] Claude API call failed: Error code: 404 - {'type': 'error', 'error': {'type': 'not_found_error', 'message': 'model: claude-3-5-sonnet-20240620'}, 'request_id': 'req_011CYpkEnxMwKiaDiibavmvc'}
+Traceback (most recent call last):
+  File "C:\Users\user1\Documents\שעורי תכנות דיני\לפרקטיקום\שינפלד נדלן\SmartParser_Agent\shimli_agent\providers\claude_provider.py", line 126, in _send_request
+    response = self._client.messages.create(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user1\AppData\Roaming\Python\Python312\site-packages\anthropic\_utils\_utils.py", line 282, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user1\AppData\Roaming\Python\Python312\site-packages\anthropic\resources\messages\messages.py", line 996, in create
+    return self._post(
+           ^^^^^^^^^^^
+  File "C:\Users\user1\AppData\Roaming\Python\Python312\site-packages\anthropic\_base_client.py", line 1364, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user1\AppData\Roaming\Python\Python312\site-packages\anthropic\_base_client.py", line 1137, in request
+    raise self._make_status_error_from_response(err.response) from None
+anthropic.NotFoundError: Error code: 404 - {'type': 'error', 'error': {'type': 'not_found_error', 'message': 'model: claude-3-5-sonnet-20240620'}, 'request_id': 'req_011CYpkEnxMwKiaDiibavmvc'}
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\user1\Documents\שעורי תכנות דיני\לפרקטיקום\שינפלד נדלן\SmartParser_Agent\shimli_agent\agents\base_agent.py", line 61, in process
+    model, raw_response = self._call_with_retry(reference)
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user1\Documents\שעורי תכנות דיני\לפרקטיקום\שינפלד נדלן\SmartParser_Agent\shimli_agent\agents\base_agent.py", line 91, in _call_with_retry
+    raw_response = self._llm_service.call(
+                   ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user1\Documents\שעורי תכנות דיני\לפרקטיקום\שינפלד נדלן\SmartParser_Agent\shimli_agent\services\llm_service.py", line 41, in call
+    raw_response = self._provider.send(
+                   ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user1\Documents\שעורי תכנות דיני\לפרקטיקום\שינפלד נדלן\SmartParser_Agent\shimli_agent\providers\claude_provider.py", line 42, in send
+    raw_text = self._send_request_with_retry(request, pdf_path)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user1\Documents\שעורי תכנות דיני\לפרקטיקום\שינפלד נדלן\SmartParser_Agent\shimli_agent\providers\claude_provider.py", line 96, in _send_request_with_retry
+    return self._send_request(request, pdf_path)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user1\Documents\שעורי תכנות דיני\לפרקטיקום\שינפלד נדלן\SmartParser_Agent\shimli_agent\providers\claude_provider.py", line 155, in _send_request
+    raise LLMConnectionError(
+exceptions.custom_exceptions.LLMConnectionError: [C:\Users\user1\Documents\שעורי תכנות דיני\לפרקטיקום\שינפלד נדלן\SmartParser_Agent\shimli_agent\storage\normalized\3072b0f8-e002-4eb4-9ca4-f862e81beee4.pdf] Claude API call failed: Error code: 404 - {'type': 'error', 'error': {'type': 'not_found_error', 'message': 'model: claude-3-5-sonnet-20240620'}, 'request_id': 'req_011CYpkEnxMwKiaDiibavmvc'}
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\user1\Documents\שעורי תכנות דיני\לפרקטיקום\שינפלד נדלן\SmartParser_Agent\shimli_agent\test_classifier.py", line 128, in run_tests
+    result = classifier.process(reference)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user1\Documents\שעורי תכנות דיני\לפרקטיקום\שינפלד נדלן\SmartParser_Agent\shimli_agent\agents\base_agent.py", line 80, in process
+    raise AgentProcessingError(
+exceptions.custom_exceptions.AgentProcessingError: [3645.jpeg] ClassifierAgent failed: [C:\Users\user1\Documents\שעורי תכנות דיני\לפרקטיקום\שינפלד נדלן\SmartParser_Agent\shimli_agent\storage\normalized\3072b0f8-e002-4eb4-9ca4-f862e81beee4.pdf] Claude API call failed: Error code: 404 - {'type': 'error', 'error': {'type': 'not_found_error', 'message': 'model: claude-3-5-sonnet-20240620'}, 'request_id': 'req_011CYpkEnxMwKiaDiibavmvc'}
+2026-03-08 03:31:44 | INFO     | [f70bec07-acf2-46e1-89c4-9a8c0f393634] Received document: 3645.jpeg → C:\Users\user1\Documents\שעורי תכנות דיני\לפרקטיקום\שינפלד נדלן\SmartParser_Agent\shimli_agent\storage\incoming\f70bec07-acf2-46e1-89c4-9a8c0f393634.jpeg
+2026-03-08 03:31:44 | INFO     | [f70bec07-acf2-46e1-89c4-9a8c0f393634] Starting normalization: 3645.jpeg
+2026-03-08 03:31:44 | INFO     | Image converted to PDF: C:\Users\user1\Documents\שעורי תכנות דיני\לפרקטיקום\שינפלד נדלן\SmartParser_Agent\shimli_agent\storage\normalized\f70bec07-acf2-46e1-89c4-9a8c0f393634.pdf
+2026-03-08 03:31:44 | INFO     | [f70bec07-acf2-46e1-89c4-9a8c0f393634] Normalization complete → C:\Users\user1\Documents\שעורי תכנות דיני\לפרקטיקום\שינפלד נדלן\SmartParser_Agent\shimli_agent\storage\normalized\f70bec07-acf2-46e1-89c4-9a8c0f393634.pdf
+2026-03-08 03:31:44 | INFO     | [f70bec07-acf2-46e1-89c4-9a8c0f393634] ClassifierAgent started
+2026-03-08 03:31:44 | INFO     | Loaded prompt: classify
+2026-03-08 03:31:44 | INFO     | [f70bec07-acf2-46e1-89c4-9a8c0f393634] Calling LLM with prompt: classify
+2026-03-08 03:31:44 | INFO     | Sending document to Claude: f70bec07-acf2-46e1-89c4-9a8c0f393634.pdf
+2026-03-08 03:31:45 | ERROR    | [f70bec07-acf2-46e1-89c4-9a8c0f393634] ClassifierAgent failed after 1.03s: [C:\Users\user1\Documents\שעורי תכנות דיני\לפרקטיקום\שינפלד נדלן\SmartParser_Agent\shimli_agent\storage\normalized\f70bec07-acf2-46e1-89c4-9a8c0f393634.pdf] Claude API call failed: Error code: 404 - {'type': 'error', 'error': {'type': 'not_found_error', 'message': 'model: claude-3-5-sonnet-latest'}, 'request_id': 'req_011CYpkSPyq8wAo7Ug76Xx6X'}
+2026-03-08 03:31:45 | ERROR    | Test failed for 3645.jpeg: [3645.jpeg] ClassifierAgent failed: [C:\Users\user1\Documents\שעורי תכנות דיני\לפרקטיקום\שינפלד נדלן\SmartParser_Agent\shimli_agent\storage\normalized\f70bec07-acf2-46e1-89c4-9a8c0f393634.pdf] Claude API call failed: Error code: 404 - {'type': 'error', 'error': {'type': 'not_found_error', 'message': 'model: claude-3-5-sonnet-latest'}, 'request_id': 'req_011CYpkSPyq8wAo7Ug76Xx6X'}
+Traceback (most recent call last):
+  File "C:\Users\user1\Documents\שעורי תכנות דיני\לפרקטיקום\שינפלד נדלן\SmartParser_Agent\shimli_agent\providers\claude_provider.py", line 126, in _send_request
+    response = self._client.messages.create(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user1\AppData\Roaming\Python\Python312\site-packages\anthropic\_utils\_utils.py", line 282, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user1\AppData\Roaming\Python\Python312\site-packages\anthropic\resources\messages\messages.py", line 996, in create
+    return self._post(
+           ^^^^^^^^^^^
+  File "C:\Users\user1\AppData\Roaming\Python\Python312\site-packages\anthropic\_base_client.py", line 1364, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user1\AppData\Roaming\Python\Python312\site-packages\anthropic\_base_client.py", line 1137, in request
+    raise self._make_status_error_from_response(err.response) from None
+anthropic.NotFoundError: Error code: 404 - {'type': 'error', 'error': {'type': 'not_found_error', 'message': 'model: claude-3-5-sonnet-latest'}, 'request_id': 'req_011CYpkSPyq8wAo7Ug76Xx6X'}
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\user1\Documents\שעורי תכנות דיני\לפרקטיקום\שינפלד נדלן\SmartParser_Agent\shimli_agent\agents\base_agent.py", line 61, in process
+    model, raw_response = self._call_with_retry(reference)
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user1\Documents\שעורי תכנות דיני\לפרקטיקום\שינפלד נדלן\SmartParser_Agent\shimli_agent\agents\base_agent.py", line 91, in _call_with_retry
+    raw_response = self._llm_service.call(
+                   ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user1\Documents\שעורי תכנות דיני\לפרקטיקום\שינפלד נדלן\SmartParser_Agent\shimli_agent\services\llm_service.py", line 41, in call
+    raw_response = self._provider.send(
+                   ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user1\Documents\שעורי תכנות דיני\לפרקטיקום\שינפלד נדלן\SmartParser_Agent\shimli_agent\providers\claude_provider.py", line 42, in send
+    raw_text = self._send_request_with_retry(request, pdf_path)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user1\Documents\שעורי תכנות דיני\לפרקטיקום\שינפלד נדלן\SmartParser_Agent\shimli_agent\providers\claude_provider.py", line 96, in _send_request_with_retry
+    return self._send_request(request, pdf_path)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user1\Documents\שעורי תכנות דיני\לפרקטיקום\שינפלד נדלן\SmartParser_Agent\shimli_agent\providers\claude_provider.py", line 155, in _send_request
+    raise LLMConnectionError(
+exceptions.custom_exceptions.LLMConnectionError: [C:\Users\user1\Documents\שעורי תכנות דיני\לפרקטיקום\שינפלד נדלן\SmartParser_Agent\shimli_agent\storage\normalized\f70bec07-acf2-46e1-89c4-9a8c0f393634.pdf] Claude API call failed: Error code: 404 - {'type': 'error', 'error': {'type': 'not_found_error', 'message': 'model: claude-3-5-sonnet-latest'}, 'request_id': 'req_011CYpkSPyq8wAo7Ug76Xx6X'}
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\user1\Documents\שעורי תכנות דיני\לפרקטיקום\שינפלד נדלן\SmartParser_Agent\shimli_agent\test_classifier.py", line 128, in run_tests
+    result = classifier.process(reference)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user1\Documents\שעורי תכנות דיני\לפרקטיקום\שינפלד נדלן\SmartParser_Agent\shimli_agent\agents\base_agent.py", line 80, in process
+    raise AgentProcessingError(
+exceptions.custom_exceptions.AgentProcessingError: [3645.jpeg] ClassifierAgent failed: [C:\Users\user1\Documents\שעורי תכנות דיני\לפרקטיקום\שינפלד נדלן\SmartParser_Agent\shimli_agent\storage\normalized\f70bec07-acf2-46e1-89c4-9a8c0f393634.pdf] Claude API call failed: Error code: 404 - {'type': 'error', 'error': {'type': 'not_found_error', 'message': 'model: claude-3-5-sonnet-latest'}, 'request_id': 'req_011CYpkSPyq8wAo7Ug76Xx6X'}
+2026-03-08 03:35:38 | INFO     | [2454ad4a-62fc-4fcc-8503-b6037dc76afa] Received document: 3645.jpeg → C:\Users\user1\Documents\שעורי תכנות דיני\לפרקטיקום\שינפלד נדלן\SmartParser_Agent\shimli_agent\storage\incoming\2454ad4a-62fc-4fcc-8503-b6037dc76afa.jpeg
+2026-03-08 03:35:38 | INFO     | [2454ad4a-62fc-4fcc-8503-b6037dc76afa] Starting normalization: 3645.jpeg
+2026-03-08 03:35:38 | INFO     | Image converted to PDF: C:\Users\user1\Documents\שעורי תכנות דיני\לפרקטיקום\שינפלד נדלן\SmartParser_Agent\shimli_agent\storage\normalized\2454ad4a-62fc-4fcc-8503-b6037dc76afa.pdf
+2026-03-08 03:35:38 | INFO     | [2454ad4a-62fc-4fcc-8503-b6037dc76afa] Normalization complete → C:\Users\user1\Documents\שעורי תכנות דיני\לפרקטיקום\שינפלד נדלן\SmartParser_Agent\shimli_agent\storage\normalized\2454ad4a-62fc-4fcc-8503-b6037dc76afa.pdf
+2026-03-08 03:35:38 | INFO     | [2454ad4a-62fc-4fcc-8503-b6037dc76afa] ClassifierAgent started
+2026-03-08 03:35:38 | INFO     | Loaded prompt: classify
+2026-03-08 03:35:38 | INFO     | [2454ad4a-62fc-4fcc-8503-b6037dc76afa] Calling LLM with prompt: classify
+2026-03-08 03:35:38 | INFO     | Sending document to Claude: 2454ad4a-62fc-4fcc-8503-b6037dc76afa.pdf
+2026-03-08 03:35:47 | WARNING  | [2454ad4a-62fc-4fcc-8503-b6037dc76afa.pdf] High latency: 8.61s (threshold: 8.0s)
+2026-03-08 03:35:47 | DEBUG    | Raw response preview: {
+  "doc_type": "delivery_note",
+  "confidence": 0.93,
+  "reason": "כותרת המסמך היא 'תעודת משלוח מספר 26M0003645 - מקור'. הטבלה מכילה כמויות ופריטים אך ללא מחירים וללא מע\"מ. מופיעים שדות אישור חברה ואישור לקוח עם חתימה ותאריך בתחתית המסמך. מסמך של חברת CIMENT עבור בנסון נ.מ.ג נדל\"ן בע\"מ.",
+  "top
+2026-03-08 03:35:47 | WARNING  | [2454ad4a-62fc-4fcc-8503-b6037dc76afa] LLM latency 8.62s is close to the 10s limit
+2026-03-08 03:35:47 | INFO     | [2454ad4a-62fc-4fcc-8503-b6037dc76afa] LLM responded in 8.62s: 3645.jpeg
+2026-03-08 03:35:47 | DEBUG    | [2454ad4a-62fc-4fcc-8503-b6037dc76afa] Raw response attempt 1: {
+  "doc_type": "delivery_note",
+  "confidence": 0.93,
+  "reason": "כותרת המסמך היא 'תעודת משלוח מספר 26M0003645 - מקור'. הטבלה מכילה כמויות ופריטים אך ללא מחירים וללא מע\"מ. מופיעים שדות אישור חברה ואישור לקוח עם חתימה ותאריך בתחתית המסמך. מסמך של חברת CIMENT עבור בנסון נ.מ.ג נדל\"ן בע\"מ.",
+  "top_candidates": [
+    {"doc_type": "delivery_note", "confidence": 0.93},
+    {"doc_type": "invoice", "confidence": 0.05},
+    {"doc_type": "unknown", "confidence": 0.02}
+  ]
+}
+2026-03-08 03:35:47 | DEBUG    | [2454ad4a-62fc-4fcc-8503-b6037dc76afa] Parsing JSON from response
+2026-03-08 03:35:47 | ERROR    | [2454ad4a-62fc-4fcc-8503-b6037dc76afa] ClassifierAgent failed after 8.61s: ClassifierAgent.parse() missing 1 required positional argument: 'reference'
+2026-03-08 03:35:47 | ERROR    | Test failed for 3645.jpeg: [3645.jpeg] ClassifierAgent failed: ClassifierAgent.parse() missing 1 required positional argument: 'reference'
+Traceback (most recent call last):
+  File "C:\Users\user1\Documents\שעורי תכנות דיני\לפרקטיקום\שינפלד נדלן\SmartParser_Agent\shimli_agent\agents\base_agent.py", line 61, in process
+    model, raw_response = self._call_with_retry(reference)
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user1\Documents\שעורי תכנות דיני\לפרקטיקום\שינפלד נדלן\SmartParser_Agent\shimli_agent\agents\base_agent.py", line 101, in _call_with_retry
+    model = self.parse(data)
+            ^^^^^^^^^^^^^^^^
+TypeError: ClassifierAgent.parse() missing 1 required positional argument: 'reference'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\user1\Documents\שעורי תכנות דיני\לפרקטיקום\שינפלד נדלן\SmartParser_Agent\shimli_agent\test_classifier.py", line 128, in run_tests
+    result = classifier.process(reference)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user1\Documents\שעורי תכנות דיני\לפרקטיקום\שינפלד נדלן\SmartParser_Agent\shimli_agent\agents\base_agent.py", line 80, in process
+    raise AgentProcessingError(
+exceptions.custom_exceptions.AgentProcessingError: [3645.jpeg] ClassifierAgent failed: ClassifierAgent.parse() missing 1 required positional argument: 'reference'
+2026-03-08 03:37:56 | INFO     | [bfec1821-5121-49ef-9d3e-77f769a83651] Received document: 3645.jpeg → C:\Users\user1\Documents\שעורי תכנות דיני\לפרקטיקום\שינפלד נדלן\SmartParser_Agent\shimli_agent\storage\incoming\bfec1821-5121-49ef-9d3e-77f769a83651.jpeg
+2026-03-08 03:37:56 | INFO     | [bfec1821-5121-49ef-9d3e-77f769a83651] Starting normalization: 3645.jpeg
+2026-03-08 03:37:56 | INFO     | Image converted to PDF: C:\Users\user1\Documents\שעורי תכנות דיני\לפרקטיקום\שינפלד נדלן\SmartParser_Agent\shimli_agent\storage\normalized\bfec1821-5121-49ef-9d3e-77f769a83651.pdf
+2026-03-08 03:37:56 | INFO     | [bfec1821-5121-49ef-9d3e-77f769a83651] Normalization complete → C:\Users\user1\Documents\שעורי תכנות דיני\לפרקטיקום\שינפלד נדלן\SmartParser_Agent\shimli_agent\storage\normalized\bfec1821-5121-49ef-9d3e-77f769a83651.pdf
+2026-03-08 03:37:56 | INFO     | [bfec1821-5121-49ef-9d3e-77f769a83651] ClassifierAgent started
+2026-03-08 03:37:56 | INFO     | Loaded prompt: classify
+2026-03-08 03:37:56 | INFO     | [bfec1821-5121-49ef-9d3e-77f769a83651] Calling LLM with prompt: classify
+2026-03-08 03:37:56 | INFO     | Sending document to Claude: bfec1821-5121-49ef-9d3e-77f769a83651.pdf
+2026-03-08 03:38:12 | WARNING  | [bfec1821-5121-49ef-9d3e-77f769a83651.pdf] High latency: 15.34s (threshold: 8.0s)
+2026-03-08 03:38:12 | DEBUG    | Raw response preview: Analyzing the document:
+
+**Step 1 – Key indicators:**
+- Header: "תעודת משלוח מספר 26M0003645 - מקור" — clearly a delivery note header
+- Contains a table with quantities (כמות) and item descriptions
+- No prices visible in the table columns (columns show: מק"ט, תאור מוצר, כמות, מס. אריזה, קוד סוג אריז
+2026-03-08 03:38:12 | WARNING  | [bfec1821-5121-49ef-9d3e-77f769a83651] LLM latency 15.36s is close to the 10s limit
+2026-03-08 03:38:12 | INFO     | [bfec1821-5121-49ef-9d3e-77f769a83651] LLM responded in 15.36s: 3645.jpeg
+2026-03-08 03:38:12 | DEBUG    | [bfec1821-5121-49ef-9d3e-77f769a83651] Raw response attempt 1: Analyzing the document:
+
+**Step 1 – Key indicators:**
+- Header: "תעודת משלוח מספר 26M0003645 - מקור" — clearly a delivery note header
+- Contains a table with quantities (כמות) and item descriptions
+- No prices visible in the table columns (columns show: מק"ט, תאור מוצר, כמות, מס. אריזה, קוד סוג אריזה, משקל)
+- Contains signature fields at the bottom: "אישור החברה" and "אישור הלקוח" with fields for שם המוציא, שם המקבל, תאריך
+- No VAT calculation, no total amount (סה"כ לתשלום)
+- Document is from CIMENT for בנסון נ.מ.ג נדל"ן בע"מ
+
+**Step 2 – Eliminate:**
+- No prices → eliminate invoice, credit_note
+- No payment confirmation → eliminate receipt
+- No "מרכזת" or aggregated delivery notes → eliminate consolidated_invoice
+
+**Step 3 – Best match:** delivery_note
+
+{
+  "doc_type": "delivery_note",
+  "confidence": 0.96,
+  "reason": "כותרת מפורשת 'תעודת משלוח מספר 26M0003645 - מקור'. טבלת פריטים עם כמויות ומשקל בלבד, ללא מחירים או מע\"מ. מופיעים שדות חתימה של אישור החברה ואישור הלקוח. המסמך הונפק על ידי CIMENT לבנסון נ.מ.ג נדל\"ן בע\"מ.",
+  "top_candidates": [
+    {"doc_type": "delivery_note", "confidence": 0.96},
+    {"doc_type": "unknown", "confidence": 0.03},
+    {"doc_type": "invoice", "confidence": 0.01}
+  ]
+}
+2026-03-08 03:38:12 | DEBUG    | [bfec1821-5121-49ef-9d3e-77f769a83651] Parsing JSON from response
+2026-03-08 03:38:12 | INFO     | [bfec1821-5121-49ef-9d3e-77f769a83651] ClassifierAgent finished in 15.36s
+2026-03-08 03:39:54 | INFO     | [1163816e-9897-4024-957e-6a59590fcfe9] Received document: DOC-20260222-WA0002..pdf → C:\Users\user1\Documents\שעורי תכנות דיני\לפרקטיקום\שינפלד נדלן\SmartParser_Agent\shimli_agent\storage\incoming\1163816e-9897-4024-957e-6a59590fcfe9.pdf
+2026-03-08 03:39:54 | INFO     | [1163816e-9897-4024-957e-6a59590fcfe9] Starting normalization: DOC-20260222-WA0002..pdf
+2026-03-08 03:39:54 | INFO     | PDF copied to normalized: C:\Users\user1\Documents\שעורי תכנות דיני\לפרקטיקום\שינפלד נדלן\SmartParser_Agent\shimli_agent\storage\normalized\1163816e-9897-4024-957e-6a59590fcfe9.pdf
+2026-03-08 03:39:54 | INFO     | [1163816e-9897-4024-957e-6a59590fcfe9] Normalization complete → C:\Users\user1\Documents\שעורי תכנות דיני\לפרקטיקום\שינפלד נדלן\SmartParser_Agent\shimli_agent\storage\normalized\1163816e-9897-4024-957e-6a59590fcfe9.pdf
+2026-03-08 03:39:54 | INFO     | [1163816e-9897-4024-957e-6a59590fcfe9] ClassifierAgent started
+2026-03-08 03:39:54 | INFO     | Loaded prompt: classify
+2026-03-08 03:39:54 | INFO     | [1163816e-9897-4024-957e-6a59590fcfe9] Calling LLM with prompt: classify
+2026-03-08 03:39:54 | INFO     | Sending document to Claude: 1163816e-9897-4024-957e-6a59590fcfe9.pdf
+2026-03-08 03:40:01 | INFO     | [1163816e-9897-4024-957e-6a59590fcfe9.pdf] Claude responded in 6.97s
+2026-03-08 03:40:01 | DEBUG    | Raw response preview: {
+  "doc_type": "invoice",
+  "confidence": 0.93,
+  "reason": "כותרת המסמך 'חשבונית מס' ברורה. מספר חשבונית 01251. תאריך 26.2.22. מכיל מע\"מ 18% וסה\"כ כולל מע\"מ של 7788. מסמך ידני עם חתימה. סה\"כ חיובי. מאפיינים תואמים חשבונית מס.",
+  "top_candidates": [
+    {"doc_type": "invoice", "confidence": 0.
+2026-03-08 03:40:01 | INFO     | [1163816e-9897-4024-957e-6a59590fcfe9] LLM responded in 6.97s: DOC-20260222-WA0002..pdf
+2026-03-08 03:40:01 | DEBUG    | [1163816e-9897-4024-957e-6a59590fcfe9] Raw response attempt 1: {
+  "doc_type": "invoice",
+  "confidence": 0.93,
+  "reason": "כותרת המסמך 'חשבונית מס' ברורה. מספר חשבונית 01251. תאריך 26.2.22. מכיל מע\"מ 18% וסה\"כ כולל מע\"מ של 7788. מסמך ידני עם חתימה. סה\"כ חיובי. מאפיינים תואמים חשבונית מס.",
+  "top_candidates": [
+    {"doc_type": "invoice", "confidence": 0.93},
+    {"doc_type": "receipt", "confidence": 0.05},
+    {"doc_type": "unknown", "confidence": 0.02}
+  ]
+}
+2026-03-08 03:40:01 | DEBUG    | [1163816e-9897-4024-957e-6a59590fcfe9] Parsing JSON from response
+2026-03-08 03:40:01 | INFO     | [1163816e-9897-4024-957e-6a59590fcfe9] ClassifierAgent finished in 6.97s
+2026-03-08 03:48:19 | INFO     | [669cd760-13de-4b06-b817-b9b6e0bed132] Received document: DOC-20260222-WA0002..pdf → C:\Users\user1\Documents\שעורי תכנות דיני\לפרקטיקום\שינפלד נדלן\SmartParser_Agent\shimli_agent\storage\incoming\669cd760-13de-4b06-b817-b9b6e0bed132.pdf
+2026-03-08 03:48:19 | INFO     | [669cd760-13de-4b06-b817-b9b6e0bed132] Starting normalization: DOC-20260222-WA0002..pdf
+2026-03-08 03:48:19 | INFO     | PDF copied to normalized: C:\Users\user1\Documents\שעורי תכנות דיני\לפרקטיקום\שינפלד נדלן\SmartParser_Agent\shimli_agent\storage\normalized\669cd760-13de-4b06-b817-b9b6e0bed132.pdf
+2026-03-08 03:48:19 | INFO     | [669cd760-13de-4b06-b817-b9b6e0bed132] Normalization complete → C:\Users\user1\Documents\שעורי תכנות דיני\לפרקטיקום\שינפלד נדלן\SmartParser_Agent\shimli_agent\storage\normalized\669cd760-13de-4b06-b817-b9b6e0bed132.pdf
+2026-03-08 03:48:19 | INFO     | [669cd760-13de-4b06-b817-b9b6e0bed132] ClassifierAgent started
+2026-03-08 03:48:19 | INFO     | Loaded prompt: classify
+2026-03-08 03:48:19 | INFO     | [669cd760-13de-4b06-b817-b9b6e0bed132] Calling LLM with prompt: classify
+2026-03-08 03:48:19 | INFO     | Sending document to Claude: 669cd760-13de-4b06-b817-b9b6e0bed132.pdf
+2026-03-08 03:48:32 | WARNING  | [669cd760-13de-4b06-b817-b9b6e0bed132.pdf] High latency: 12.50s (threshold: 8.0s)
+2026-03-08 03:48:32 | DEBUG    | Raw response preview: Analyzing the document:
+
+**Step 1 – Key indicators:**
+- Header: "חשבונית מס" (Tax Invoice) with number 01251
+- The word "זיכוי" appears circled on the document (handwritten, circled near "מקור")
+- Contains VAT (מע"מ 18%), total with VAT (סה"כ כולל מע"מ = 7788)
+- Positive total amount
+- Has signature
+2026-03-08 03:48:32 | WARNING  | [669cd760-13de-4b06-b817-b9b6e0bed132] LLM latency 12.52s is close to the 10s limit
+2026-03-08 03:48:32 | INFO     | [669cd760-13de-4b06-b817-b9b6e0bed132] LLM responded in 12.52s: DOC-20260222-WA0002..pdf
+2026-03-08 03:48:32 | DEBUG    | [669cd760-13de-4b06-b817-b9b6e0bed132] Raw response attempt 1: Analyzing the document:
+
+**Step 1 – Key indicators:**
+- Header: "חשבונית מס" (Tax Invoice) with number 01251
+- The word "זיכוי" appears circled on the document (handwritten, circled near "מקור")
+- Contains VAT (מע"מ 18%), total with VAT (סה"כ כולל מע"מ = 7788)
+- Positive total amount
+- Has signature field
+
+**Step 2 – Apply Rule 9b:**
+The word "זיכוי" appears circled on the document. Per Rule 9b: "If the word 'זיכוי' appears anywhere on the document (stamped, circled, written by hand, in header or body): Classify as credit_note regardless of document structure."
+
+**Step 3 – Select type:**
+Despite the positive amounts and invoice structure, the circled "זיכוי" overrides all other indicators → credit_note.
+
+{
+  "doc_type": "credit_note",
+  "confidence": 0.88,
+  "reason": "כותרת המסמך היא חשבונית מס מס' 01251, אך המילה 'זיכוי' מופיעה במפורש בעיגול ידני על גבי המסמך. לפי כלל 9b, המילה 'זיכוי' מכריעה ומסווגת את המסמך כחשבונית זיכוי, ללא קשר למבנה שאר המסמך. המסמך מכיל מע\"מ 18% וסה\"כ כולל מע\"מ של 7788.",
+  "top_candidates": [
+    {"doc_type": "credit_note", "confidence": 0.88},
+    {"doc_type": "invoice", "confidence": 0.10},
+    {"doc_type": "unknown", "confidence": 0.02}
+  ]
+}
+2026-03-08 03:48:32 | DEBUG    | [669cd760-13de-4b06-b817-b9b6e0bed132] Parsing JSON from response
+2026-03-08 03:48:32 | INFO     | [669cd760-13de-4b06-b817-b9b6e0bed132] ClassifierAgent finished in 12.52s
+2026-03-08 03:51:57 | INFO     | [2abfe9da-54e7-4c23-b05b-060749f337cf] Received document: SI256003927.pdf → C:\Users\user1\Documents\שעורי תכנות דיני\לפרקטיקום\שינפלד נדלן\SmartParser_Agent\shimli_agent\storage\incoming\2abfe9da-54e7-4c23-b05b-060749f337cf.pdf
+2026-03-08 03:51:57 | INFO     | [2abfe9da-54e7-4c23-b05b-060749f337cf] Starting normalization: SI256003927.pdf
+2026-03-08 03:51:57 | INFO     | PDF copied to normalized: C:\Users\user1\Documents\שעורי תכנות דיני\לפרקטיקום\שינפלד נדלן\SmartParser_Agent\shimli_agent\storage\normalized\2abfe9da-54e7-4c23-b05b-060749f337cf.pdf
+2026-03-08 03:51:57 | INFO     | [2abfe9da-54e7-4c23-b05b-060749f337cf] Normalization complete → C:\Users\user1\Documents\שעורי תכנות דיני\לפרקטיקום\שינפלד נדלן\SmartParser_Agent\shimli_agent\storage\normalized\2abfe9da-54e7-4c23-b05b-060749f337cf.pdf
+2026-03-08 03:51:57 | INFO     | [2abfe9da-54e7-4c23-b05b-060749f337cf] ClassifierAgent started
+2026-03-08 03:51:57 | INFO     | Loaded prompt: classify
+2026-03-08 03:51:57 | INFO     | [2abfe9da-54e7-4c23-b05b-060749f337cf] Calling LLM with prompt: classify
+2026-03-08 03:51:57 | INFO     | Sending document to Claude: 2abfe9da-54e7-4c23-b05b-060749f337cf.pdf
+2026-03-08 03:52:24 | WARNING  | [2abfe9da-54e7-4c23-b05b-060749f337cf.pdf] High latency: 26.97s (threshold: 15.0s)
+2026-03-08 03:52:24 | DEBUG    | Raw response preview: {
+  "doc_type": "consolidated_invoice",
+  "confidence": 0.97,
+  "reason": "כותרת ברורה 'הדפסת חשבונית מרכזת' ו'חשבונית מס מרכזת SI256003927 - מקור'. הדפים הראשונים (1-8) מכילים סיכום חשבונית עם מע\"מ 18% (60,589.68 ₪) וסה\"כ לתשלום 397,199.00 ₪. הדפים הבאים מכילים תעודות משלוח מקוריות (SH25007820, S
+2026-03-08 03:52:24 | WARNING  | [2abfe9da-54e7-4c23-b05b-060749f337cf] LLM latency 26.99s is close to the 10s limit
+2026-03-08 03:52:24 | INFO     | [2abfe9da-54e7-4c23-b05b-060749f337cf] LLM responded in 26.99s: SI256003927.pdf
+2026-03-08 03:52:24 | DEBUG    | [2abfe9da-54e7-4c23-b05b-060749f337cf] Raw response attempt 1: {
+  "doc_type": "consolidated_invoice",
+  "confidence": 0.97,
+  "reason": "כותרת ברורה 'הדפסת חשבונית מרכזת' ו'חשבונית מס מרכזת SI256003927 - מקור'. הדפים הראשונים (1-8) מכילים סיכום חשבונית עם מע\"מ 18% (60,589.68 ₪) וסה\"כ לתשלום 397,199.00 ₪. הדפים הבאים מכילים תעודות משלוח מקוריות (SH25007820, SH25007821, SH25007862 ועוד) עם שדות חתימה. מספר הקצאה: 20251016113033651289088218.",
+  "top_candidates": [
+    {"doc_type": "consolidated_invoice", "confidence": 0.97},
+    {"doc_type": "invoice", "confidence": 0.02},
+    {"doc_type": "unknown", "confidence": 0.01}
+  ]
+}
+2026-03-08 03:52:24 | DEBUG    | [2abfe9da-54e7-4c23-b05b-060749f337cf] Parsing JSON from response
+2026-03-08 03:52:24 | INFO     | [2abfe9da-54e7-4c23-b05b-060749f337cf] ClassifierAgent finished in 26.98s
+2026-03-08 03:56:30 | INFO     | [825b513f-c309-4427-950f-9d9ce5fed74e] Received document: 2196 ד.jpeg → C:\Users\user1\Documents\שעורי תכנות דיני\לפרקטיקום\שינפלד נדלן\SmartParser_Agent\shimli_agent\storage\incoming\825b513f-c309-4427-950f-9d9ce5fed74e.jpeg
+2026-03-08 03:56:30 | INFO     | [825b513f-c309-4427-950f-9d9ce5fed74e] Starting normalization: 2196 ד.jpeg
+2026-03-08 03:56:30 | INFO     | Image converted to PDF: C:\Users\user1\Documents\שעורי תכנות דיני\לפרקטיקום\שינפלד נדלן\SmartParser_Agent\shimli_agent\storage\normalized\825b513f-c309-4427-950f-9d9ce5fed74e.pdf
+2026-03-08 03:56:30 | INFO     | [825b513f-c309-4427-950f-9d9ce5fed74e] Normalization complete → C:\Users\user1\Documents\שעורי תכנות דיני\לפרקטיקום\שינפלד נדלן\SmartParser_Agent\shimli_agent\storage\normalized\825b513f-c309-4427-950f-9d9ce5fed74e.pdf
+2026-03-08 03:56:30 | INFO     | [825b513f-c309-4427-950f-9d9ce5fed74e] ClassifierAgent started
+2026-03-08 03:56:30 | INFO     | Loaded prompt: classify
+2026-03-08 03:56:30 | INFO     | [825b513f-c309-4427-950f-9d9ce5fed74e] Calling LLM with prompt: classify
+2026-03-08 03:56:30 | INFO     | Sending document to Claude: 825b513f-c309-4427-950f-9d9ce5fed74e.pdf
+2026-03-08 03:56:38 | INFO     | [825b513f-c309-4427-950f-9d9ce5fed74e.pdf] Claude responded in 8.09s
+2026-03-08 03:56:38 | DEBUG    | Raw response preview: {
+  "doc_type": "delivery_note",
+  "confidence": 0.91,
+  "reason": "כותרת המסמך היא 'תעודת משלוח מס׳ / 2196' של חברת מנדל חמרי בנין - פוקסברומר גד. הטבלה מכילה כמויות ופרטי פריטים בכתב יד. המסמך כולל שדה חתימה ותאריך. לא מופיעים מחירים, מע\"מ או סה\"כ לתשלום – מאפיינים טיפוסיים של תעודת משלוח.",
+  "
+2026-03-08 03:56:38 | INFO     | [825b513f-c309-4427-950f-9d9ce5fed74e] LLM responded in 8.09s: 2196 ד.jpeg
+2026-03-08 03:56:38 | DEBUG    | [825b513f-c309-4427-950f-9d9ce5fed74e] Raw response attempt 1: {
+  "doc_type": "delivery_note",
+  "confidence": 0.91,
+  "reason": "כותרת המסמך היא 'תעודת משלוח מס׳ / 2196' של חברת מנדל חמרי בנין - פוקסברומר גד. הטבלה מכילה כמויות ופרטי פריטים בכתב יד. המסמך כולל שדה חתימה ותאריך. לא מופיעים מחירים, מע\"מ או סה\"כ לתשלום – מאפיינים טיפוסיים של תעודת משלוח.",
+  "top_candidates": [
+    {"doc_type": "delivery_note", "confidence": 0.91},
+    {"doc_type": "invoice", "confidence": 0.06},
+    {"doc_type": "unknown", "confidence": 0.03}
+  ]
+}
+2026-03-08 03:56:38 | DEBUG    | [825b513f-c309-4427-950f-9d9ce5fed74e] Parsing JSON from response
+2026-03-08 03:56:38 | INFO     | [825b513f-c309-4427-950f-9d9ce5fed74e] ClassifierAgent finished in 8.09s
+2026-03-08 03:58:31 | INFO     | [6040d71a-d855-40b4-ab54-c7fda5526a98] Received document: SI256004340 (2).pdf → C:\Users\user1\Documents\שעורי תכנות דיני\לפרקטיקום\שינפלד נדלן\SmartParser_Agent\shimli_agent\storage\incoming\6040d71a-d855-40b4-ab54-c7fda5526a98.pdf
+2026-03-08 03:58:31 | INFO     | [6040d71a-d855-40b4-ab54-c7fda5526a98] Starting normalization: SI256004340 (2).pdf
+2026-03-08 03:58:31 | INFO     | PDF copied to normalized: C:\Users\user1\Documents\שעורי תכנות דיני\לפרקטיקום\שינפלד נדלן\SmartParser_Agent\shimli_agent\storage\normalized\6040d71a-d855-40b4-ab54-c7fda5526a98.pdf
+2026-03-08 03:58:31 | INFO     | [6040d71a-d855-40b4-ab54-c7fda5526a98] Normalization complete → C:\Users\user1\Documents\שעורי תכנות דיני\לפרקטיקום\שינפלד נדלן\SmartParser_Agent\shimli_agent\storage\normalized\6040d71a-d855-40b4-ab54-c7fda5526a98.pdf
+2026-03-08 03:58:31 | INFO     | [6040d71a-d855-40b4-ab54-c7fda5526a98] ClassifierAgent started
+2026-03-08 03:58:31 | INFO     | Loaded prompt: classify
+2026-03-08 03:58:31 | INFO     | [6040d71a-d855-40b4-ab54-c7fda5526a98] Calling LLM with prompt: classify
+2026-03-08 03:58:31 | INFO     | Sending document to Claude: 6040d71a-d855-40b4-ab54-c7fda5526a98.pdf
+2026-03-08 03:58:54 | WARNING  | [6040d71a-d855-40b4-ab54-c7fda5526a98.pdf] High latency: 23.31s (threshold: 15.0s)
+2026-03-08 03:58:54 | DEBUG    | Raw response preview: Analyzing the document:
+
+**Step 1 – Key indicators:**
+- Pages 1-2: Header reads "חשבונית מס מרכזת SI256004340 - מקור" (consolidated invoice header explicitly)
+- Contains prices, VAT (מע"מ 18%), and positive total (סה"כ לתשלום: 12,646.00 ש"ח)
+- Page 3: תעודת משלוח מספר SH25004284 - underlying deliver
+2026-03-08 03:58:54 | WARNING  | [6040d71a-d855-40b4-ab54-c7fda5526a98] LLM latency 23.33s is close to the 15.0s limit
+2026-03-08 03:58:54 | INFO     | [6040d71a-d855-40b4-ab54-c7fda5526a98] LLM responded in 23.33s: SI256004340 (2).pdf
+2026-03-08 03:58:54 | DEBUG    | [6040d71a-d855-40b4-ab54-c7fda5526a98] Raw response attempt 1: Analyzing the document:
+
+**Step 1 – Key indicators:**
+- Pages 1-2: Header reads "חשבונית מס מרכזת SI256004340 - מקור" (consolidated invoice header explicitly)
+- Contains prices, VAT (מע"מ 18%), and positive total (סה"כ לתשלום: 12,646.00 ש"ח)
+- Page 3: תעודת משלוח מספר SH25004284 - underlying delivery note
+- Page 4: הצעת מחיר PQ25006031 - price quote
+- References multiple delivery note numbers (SH25004284, SO25004165)
+
+**Step 2 – Eliminate contradicting types:**
+- Header explicitly says "מרכזת" → eliminates invoice, delivery_note, receipt, credit_note
+- Positive totals → eliminates credit_note
+- VAT present → eliminates delivery_note, receipt
+
+**Step 3 – Best match:**
+The first page clearly states "חשבונית מס מרכזת" with subsequent delivery note pages attached. This is a consolidated_invoice per Rule 2.
+
+{
+  "doc_type": "consolidated_invoice",
+  "confidence": 0.97,
+  "reason": "כותרת המסמך מפורשת: 'חשבונית מס מרכזת SI256004340 - מקור'. מכיל מע\"מ 18%, סה\"כ לתשלום חיובי 12,646.00 ש\"ח. דף 3 מכיל תעודת משלוח SH25004284 כנספח. מסווג כחשבונית מרכזת בהתאם לכלל 2.",
+  "top_candidates": [
+    {"doc_type": "consolidated_invoice", "confidence": 0.97},
+    {"doc_type": "invoice", "confidence": 0.02},
+    {"doc_type": "unknown", "confidence": 0.01}
+  ]
+}
+2026-03-08 03:58:54 | DEBUG    | [6040d71a-d855-40b4-ab54-c7fda5526a98] Parsing JSON from response
+2026-03-08 03:58:54 | INFO     | [6040d71a-d855-40b4-ab54-c7fda5526a98] ClassifierAgent finished in 23.33s
+2026-03-08 04:00:26 | INFO     | [3af6bf06-2f17-4350-a35d-10015076eb35] Received document: 517419.pdf → C:\Users\user1\Documents\שעורי תכנות דיני\לפרקטיקום\שינפלד נדלן\SmartParser_Agent\shimli_agent\storage\incoming\3af6bf06-2f17-4350-a35d-10015076eb35.pdf
+2026-03-08 04:00:26 | INFO     | [3af6bf06-2f17-4350-a35d-10015076eb35] Starting normalization: 517419.pdf
+2026-03-08 04:00:26 | INFO     | PDF copied to normalized: C:\Users\user1\Documents\שעורי תכנות דיני\לפרקטיקום\שינפלד נדלן\SmartParser_Agent\shimli_agent\storage\normalized\3af6bf06-2f17-4350-a35d-10015076eb35.pdf
+2026-03-08 04:00:26 | INFO     | [3af6bf06-2f17-4350-a35d-10015076eb35] Normalization complete → C:\Users\user1\Documents\שעורי תכנות דיני\לפרקטיקום\שינפלד נדלן\SmartParser_Agent\shimli_agent\storage\normalized\3af6bf06-2f17-4350-a35d-10015076eb35.pdf
+2026-03-08 04:00:26 | INFO     | [3af6bf06-2f17-4350-a35d-10015076eb35] ClassifierAgent started
+2026-03-08 04:00:26 | INFO     | Loaded prompt: classify
+2026-03-08 04:00:26 | INFO     | [3af6bf06-2f17-4350-a35d-10015076eb35] Calling LLM with prompt: classify
+2026-03-08 04:00:26 | INFO     | Sending document to Claude: 3af6bf06-2f17-4350-a35d-10015076eb35.pdf
+2026-03-08 04:00:35 | INFO     | [3af6bf06-2f17-4350-a35d-10015076eb35.pdf] Claude responded in 8.48s
+2026-03-08 04:00:35 | DEBUG    | Raw response preview: {
+  "doc_type": "consolidated_invoice",
+  "confidence": 0.88,
+  "reason": "כותרת 'חשבונית מס' עם מספר 517419, מכילה מחירים, מע\"מ 18% וסה\"כ לתשלום חיובי של 4,932 ₪. המסמך מפנה במפורש לתעודות משלוח: 'ע\"ס תעודות משלוח 21788 נהג חמודה ע\"ס הזמנות 317522' – מה שמעיד על איחוד תעודות משלוח מרובות בחשבונ
+2026-03-08 04:00:35 | INFO     | [3af6bf06-2f17-4350-a35d-10015076eb35] LLM responded in 8.49s: 517419.pdf
+2026-03-08 04:00:35 | DEBUG    | [3af6bf06-2f17-4350-a35d-10015076eb35] Raw response attempt 1: {
+  "doc_type": "consolidated_invoice",
+  "confidence": 0.88,
+  "reason": "כותרת 'חשבונית מס' עם מספר 517419, מכילה מחירים, מע\"מ 18% וסה\"כ לתשלום חיובי של 4,932 ₪. המסמך מפנה במפורש לתעודות משלוח: 'ע\"ס תעודות משלוח 21788 נהג חמודה ע\"ס הזמנות 317522' – מה שמעיד על איחוד תעודות משלוח מרובות בחשבונית אחת, ולכן מסווג כחשבונית מרכזת על פי כלל 2",
+  "top_candidates": [
+    {"doc_type": "consolidated_invoice", "confidence": 0.88},
+    {"doc_type": "invoice", "confidence": 0.10},
+    {"doc_type": "unknown", "confidence": 0.02}
+  ]
+}
+2026-03-08 04:00:35 | DEBUG    | [3af6bf06-2f17-4350-a35d-10015076eb35] Parsing JSON from response
+2026-03-08 04:00:35 | INFO     | [3af6bf06-2f17-4350-a35d-10015076eb35] ClassifierAgent finished in 8.48s
