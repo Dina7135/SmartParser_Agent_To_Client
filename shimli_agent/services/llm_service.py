@@ -32,7 +32,11 @@ class LLMService:
             )
 
         prompt = load_prompt(prompt_name)
-        system = HEBREW_SYSTEM_PROMPT if system_override is None else system_override
+        system = (
+        HEBREW_SYSTEM_PROMPT
+        if system_override is None
+        else f"{HEBREW_SYSTEM_PROMPT}\n\n{system_override}"
+        )
 
         logger.info(f"[{reference.id}] Calling LLM with prompt: {prompt_name}")
         start_time = time.time()
