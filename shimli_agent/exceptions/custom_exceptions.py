@@ -29,3 +29,24 @@ class LLMConnectionError(ShimliBaseException):
 
 class AgentProcessingError(ShimliBaseException):
     pass
+
+class UnroutableDocumentError(Exception):
+    """
+    Raised when a document cannot be routed to any agent.
+    Either confidence is below threshold, or doc_type has no handler.
+    The pipeline catches this and moves the file to for_manual_review/.
+    """
+    def __init__(self, doc_type: "DocumentType", file_name: str) -> None:
+        self.doc_type  = doc_type
+        self.file_name = file_name
+        super().__init__(
+            f"No handler for '{doc_type.value}' "
+            f"(file: {file_name!r}) — routed to manual review."
+        )
+
+    def __repr__(self) -> str:
+        return (
+            f"UnroutableDocumentError("
+            f"doc_type={self.doc_type.value!r}, "
+            f"file_name={self.file_name!r})"
+        )

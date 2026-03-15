@@ -20,7 +20,10 @@ def validate_common_fields(doc: AnyDocument) -> list[CheckResult]:
     checks.extend(_check_document_date(doc.document_date))
     checks.extend(_check_supplier_name(doc.supplier_name))
     checks.extend(_check_customer_name(doc.customer_name))
-    checks.extend(_check_total_amount(doc.total_amount))
+
+    if isinstance(doc, (InvoiceModel, CreditNoteModel)):
+        checks.extend(_check_total_amount(doc.total_amount))
+
     return checks
 
 

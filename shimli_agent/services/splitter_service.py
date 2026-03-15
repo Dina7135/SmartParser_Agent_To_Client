@@ -1,4 +1,5 @@
 import json
+import re
 import shutil
 from datetime import datetime
 from pathlib import Path
@@ -10,10 +11,7 @@ from models.base_document import DocumentType
 from models.document_reference import DocumentReference, ProcessingStatus
 from models.split_result import SplitMethod, SplitOutput, SplitPart, SplitResult
 from services.llm_service import LLMService
-from utils.logger import get_logger
-from utils.prompt_loader import PromptLoader
-
-logger = get_logger(__name__)
+from utils.logger import logger
 
 
 class SplitError(Exception):
@@ -22,23 +20,20 @@ class SplitError(Exception):
 
 class SplitterService:
 
-    def __init__(self, llm_service: LLMService, prompt_loader: PromptLoader) -> None:
+    def __init__(self, llm_service: LLMService) -> None:
         self._llm = llm_service
-        self._prompts = prompt_loader
 
     # ------------------------------------------------------------------ #
     #  Public                                                              #
     # ------------------------------------------------------------------ #
 
     def split(self, reference: DocumentReference) -> SplitResult:
-        doc_path = reference.normalized_path or reference.path
+        doc_path    = reference.normalized_path or reference.path
         total_pages = self._get_total_pages(doc_path)
 
         logger.info(
-            "split_started",
-            document_id=reference.id,
-            original_name=reference.original_name,
-            total_pages=total_pages,
+            f"[{reference.id}] split started — "
+            f"file={reference.original_name!r} pages={total_pages}"
         )
 
         if total_pages > settings.MAX_SPLIT_PAGES:
@@ -48,12 +43,12 @@ class SplitterService:
                 f"max allowed is {settings.MAX_SPLIT_PAGES}."
             )
 
-        result = self._try_primary(reference, doc_path, total_pages)
+        result = self._try_primary(reference, total_pages)
         if result:
             return result
 
         if settings.ENABLE_EMERGENCY_SPLIT:
-            result = self._try_emergency(reference, doc_path, total_pages)
+            result = self._try_emergency(reference, total_pages)
             if result:
                 return result
 
@@ -70,36 +65,32 @@ class SplitterService:
     def _try_primary(
         self,
         reference: DocumentReference,
-        doc_path: Path,
         total_pages: int,
     ) -> SplitResult | None:
         try:
-            prompt = self._prompts.load(settings.SPLIT_PROMPT)
-            raw = self._llm.send(prompt=prompt, file_path=doc_path)
+            raw  = self._llm.call(reference=reference, prompt_name=settings.SPLIT_PROMPT)
             data = self._parse_json(raw)
 
-            confidence = float(data.get("confidence", 0.0))
-            reason = str(data.get("reason", ""))
+            confidence     = float(data.get("confidence", 0.0))
+            reason         = str(data.get("reason", ""))
             reported_pages = int(data.get("total_pages", total_pages))
 
             if reported_pages != total_pages:
                 logger.warning(
-                    "split_total_pages_mismatch",
-                    document_id=reference.id,
-                    reported=reported_pages,
-                    actual=total_pages,
+                    f"[{reference.id}] split page mismatch — "
+                    f"reported={reported_pages} actual={total_pages}"
                 )
 
             if confidence < settings.SPLIT_MIN_CONFIDENCE:
                 logger.warning(
-                    "split_low_confidence",
-                    document_id=reference.id,
-                    confidence=confidence,
+                    f"[{reference.id}] primary split low confidence={confidence:.2f}"
                 )
                 return None
 
-            parts = self._parse_parts(data)
+            doc_path = reference.normalized_path or reference.path
+            parts    = sorted(self._parse_parts(data), key=lambda p: p.start)
             self._validate_parts(parts, total_pages)
+
             return self._build_result(
                 reference, doc_path, parts, confidence, reason,
                 total_pages, SplitMethod.PRIMARY,
@@ -108,55 +99,47 @@ class SplitterService:
         except SplitError:
             raise
         except Exception as exc:
-            logger.warning(
-                "split_primary_failed",
-                document_id=reference.id,
-                error=str(exc),
-            )
+            logger.warning(f"[{reference.id}] primary split failed — {exc!r}")
             return None
 
     def _try_emergency(
         self,
         reference: DocumentReference,
-        doc_path: Path,
         total_pages: int,
     ) -> SplitResult | None:
-        logger.warning(
-            "split_low_confidence",
-            document_id=reference.id,
-            reason="falling_back_to_emergency",
-        )
-        logger.info("split_emergency_prompt_used", document_id=reference.id)
+        logger.warning(f"[{reference.id}] falling back to emergency split prompt")
 
         try:
-            prompt = self._prompts.load(settings.SPLIT_EMERGENCY_PROMPT)
-            prompt = prompt.replace("{total_pages}", str(total_pages))
-            raw = self._llm.send(prompt=prompt, file_path=doc_path)
+            raw  = self._llm.call(
+                reference=reference,
+                prompt_name=settings.SPLIT_EMERGENCY_PROMPT,
+            )
             data = self._parse_json(raw)
 
             last_invoice_page = int(data.get("last_invoice_page", 0))
-            confidence = float(data.get("confidence", 0.0))
-            reason = str(data.get("reason", "emergency split"))
+            confidence        = float(data.get("confidence", 0.0))
+            reason            = str(data.get("reason", "emergency split"))
 
             if not 1 <= last_invoice_page <= total_pages:
                 logger.warning(
-                    "split_emergency_invalid_page",
-                    document_id=reference.id,
-                    last_invoice_page=last_invoice_page,
-                    total_pages=total_pages,
+                    f"[{reference.id}] emergency split invalid page "
+                    f"last_invoice_page={last_invoice_page} total={total_pages}"
                 )
                 return None
 
             if confidence < settings.SPLIT_MIN_CONFIDENCE:
                 logger.warning(
-                    "split_emergency_low_confidence",
-                    document_id=reference.id,
-                    confidence=confidence,
+                    f"[{reference.id}] emergency split low confidence={confidence:.2f}"
                 )
                 return None
 
-            parts = self._build_emergency_parts(last_invoice_page, total_pages)
+            doc_path = reference.normalized_path or reference.path
+            parts    = sorted(
+                self._build_emergency_parts(last_invoice_page, total_pages),
+                key=lambda p: p.start,
+            )
             self._validate_parts(parts, total_pages)
+
             return self._build_result(
                 reference, doc_path, parts, confidence, reason,
                 total_pages, SplitMethod.EMERGENCY,
@@ -165,11 +148,7 @@ class SplitterService:
         except SplitError:
             raise
         except Exception as exc:
-            logger.warning(
-                "split_emergency_failed",
-                document_id=reference.id,
-                error=str(exc),
-            )
+            logger.warning(f"[{reference.id}] emergency split failed — {exc!r}")
             return None
 
     # ------------------------------------------------------------------ #
@@ -187,7 +166,7 @@ class SplitterService:
         method: SplitMethod,
     ) -> SplitResult:
         outputs = self._cut_all(doc_path, parts, reference)
-        result = SplitResult(
+        result  = SplitResult(
             outputs=outputs,
             original_id=reference.id,
             confidence=confidence,
@@ -197,11 +176,8 @@ class SplitterService:
         )
         self._save_split_metadata(reference, result)
         logger.info(
-            "split_success",
-            document_id=reference.id,
-            method=method.value,
-            confidence=confidence,
-            parts=len(outputs),
+            f"[{reference.id}] split success — "
+            f"method={method.value} parts={len(outputs)} confidence={confidence:.2f}"
         )
         return result
 
@@ -211,7 +187,7 @@ class SplitterService:
         total_pages: int,
     ) -> list[SplitPart]:
         return [
-            SplitPart(type=DocumentType.INVOICE, start=1, end=last_invoice_page),
+            SplitPart(type=DocumentType.INVOICE,       start=1,                     end=last_invoice_page),
             SplitPart(type=DocumentType.DELIVERY_NOTE, start=last_invoice_page + 1, end=total_pages),
         ]
 
@@ -232,19 +208,23 @@ class SplitterService:
                     f"pages {part.start}–{part.end}, document has {total_pages} pages."
                 )
 
-        self._validate_no_gaps(parts, total_pages)
+        self._validate_coverage(parts, total_pages)
 
     @staticmethod
-    def _validate_no_gaps(parts: list[SplitPart], total_pages: int) -> None:
-        covered: set[int] = set()
-        for part in parts:
-            covered.update(range(part.start, part.end + 1))
+    def _validate_coverage(parts: list[SplitPart], total_pages: int) -> None:
+        seen: set[int] = set()
 
-        missing = set(range(1, total_pages + 1)) - covered
+        for part in parts:
+            for page in range(part.start, part.end + 1):
+                if page in seen:
+                    raise SplitError(
+                        f"Page {page} is covered by more than one part — overlap detected."
+                    )
+                seen.add(page)
+
+        missing = set(range(1, total_pages + 1)) - seen
         if missing:
-            raise SplitError(
-                f"Pages not covered by any part: {sorted(missing)}."
-            )
+            raise SplitError(f"Pages not covered by any part: {sorted(missing)}.")
 
     # ------------------------------------------------------------------ #
     #  PDF Cutting                                                         #
@@ -264,35 +244,40 @@ class SplitterService:
         part: SplitPart,
         reference: DocumentReference,
     ) -> SplitOutput:
-        output_path = self._resolve_output_path(reference.id, part.type)
-        tmp_path = output_path.with_suffix(".tmp")
+        output_path = self._resolve_output_path(reference.id, part)
+        tmp_path    = output_path.with_suffix(".tmp")
 
-        reader = pypdf.PdfReader(str(doc_path))
-        writer = pypdf.PdfWriter()
+        try:
+            with open(doc_path, "rb") as pdf_file:
+                reader = pypdf.PdfReader(pdf_file)
+                writer = pypdf.PdfWriter()
 
-        for page_num in range(
-            self._to_zero_indexed(part.start),
-            self._to_zero_indexed(part.end) + 1,
-        ):
-            writer.add_page(reader.pages[page_num])
+                for page_num in range(
+                    self._to_zero_indexed(part.start),
+                    self._to_zero_indexed(part.end) + 1,
+                ):
+                    writer.add_page(reader.pages[page_num])
 
-        with open(tmp_path, "wb") as f:
-            writer.write(f)
+                with open(tmp_path, "wb") as out_file:
+                    writer.write(out_file)
 
-        tmp_path.rename(output_path)
+            shutil.move(str(tmp_path), str(output_path))
+
+        except Exception:
+            if tmp_path.exists():
+                tmp_path.unlink()
+            raise
 
         if not output_path.exists() or output_path.stat().st_size == 0:
             raise SplitError(f"Cut file is empty or missing: {output_path}")
 
         logger.info(
-            "split_cut_success",
-            document_id=reference.id,
-            doc_type=part.type.value,
-            pages=f"{part.start}-{part.end}",
-            path=str(output_path),
+            f"[{reference.id}] cut success — "
+            f"type={part.type.value!r} pages={part.start}-{part.end}"
         )
 
         new_reference = DocumentReference(
+            id=f"{reference.id}_{part.type.value}_{part.start}_{part.end}",
             path=output_path,
             original_name=output_path.name,
             doc_type=part.type.value,
@@ -317,23 +302,24 @@ class SplitterService:
         result: SplitResult,
     ) -> None:
         metadata = {
-            "original_id": reference.id,
+            "original_id":   reference.id,
             "original_name": reference.original_name,
-            "method": result.method.value,
-            "confidence": result.confidence,
-            "reason": result.reason,
-            "total_pages": result.total_pages,
-            "timestamp": datetime.now().isoformat(),
+            "method":        result.method.value,
+            "confidence":    result.confidence,
+            "reason":        result.reason,
+            "total_pages":   result.total_pages,
+            "timestamp":     datetime.now().isoformat(),
             "parts": [
                 {
-                    "doc_type": o.doc_type.value,
+                    "doc_type":   o.doc_type.value,
                     "page_start": o.page_start,
-                    "page_end": o.page_end,
-                    "file": o.reference.original_name,
+                    "page_end":   o.page_end,
+                    "file":       o.reference.original_name,
                 }
                 for o in result.outputs
             ],
         }
+        settings.SPLITS_DIR.mkdir(parents=True, exist_ok=True)
         metadata_path = settings.SPLITS_DIR / f"{reference.id}_split.json"
         metadata_path.write_text(
             json.dumps(metadata, ensure_ascii=False, indent=2),
@@ -346,31 +332,32 @@ class SplitterService:
         total_pages: int,
         reason: str,
     ) -> None:
-        reference.status = ProcessingStatus.PENDING_MANUAL_SPLIT
+        reference.status        = ProcessingStatus.PENDING_MANUAL_SPLIT
         reference.error_message = reason
 
         context = {
-            "reason": reason,
-            "document_id": reference.id,
+            "reason":        reason,
+            "document_id":   reference.id,
             "original_name": reference.original_name,
-            "total_pages": total_pages,
-            "timestamp": datetime.now().isoformat(),
-            "prompt_version": "split_v1",
+            "total_pages":   total_pages,
+            "timestamp":     datetime.now().isoformat(),
         }
+
+        settings.MANUAL_REVIEW_DIR.mkdir(parents=True, exist_ok=True)
+
         context_path = settings.MANUAL_REVIEW_DIR / f"{reference.id}_context.json"
         context_path.write_text(
             json.dumps(context, ensure_ascii=False, indent=2),
             encoding="utf-8",
         )
 
-        source = reference.normalized_path or reference.path
-        shutil.copy2(source, settings.MANUAL_REVIEW_DIR / reference.original_name)
+        source      = reference.normalized_path or reference.path
+        destination = settings.MANUAL_REVIEW_DIR / f"{reference.id}_{reference.original_name}"
+        shutil.copy2(source, destination)
 
         logger.error(
-            "split_failed_manual_required",
-            document_id=reference.id,
-            original_name=reference.original_name,
-            reason=reason,
+            f"[{reference.id}] split failed — manual required "
+            f"file={reference.original_name!r} reason={reason!r}"
         )
 
     # ------------------------------------------------------------------ #
@@ -383,20 +370,23 @@ class SplitterService:
 
     @staticmethod
     def _get_total_pages(doc_path: Path) -> int:
-        return len(pypdf.PdfReader(str(doc_path)).pages)
+        with open(doc_path, "rb") as f:
+            return len(pypdf.PdfReader(f).pages)
 
     @staticmethod
-    def _resolve_output_path(document_id: str, doc_type: DocumentType) -> Path:
-        slug = doc_type.value.replace("_", "")
-        return settings.SPLITS_DIR / f"{document_id}_{slug}.pdf"
+    def _resolve_output_path(document_id: str, part: SplitPart) -> Path:
+        slug = part.type.value.replace("_", "")
+        return settings.SPLITS_DIR / f"{document_id}_{slug}_{part.start}_{part.end}.pdf"
 
     @staticmethod
     def _parse_json(raw: str) -> dict:
-        import re
         match = re.search(r"\{.*\}", raw, re.DOTALL)
         if not match:
             raise SplitError(f"No JSON found in LLM response: {raw[:200]!r}")
-        return json.loads(match.group())
+        try:
+            return json.loads(match.group())
+        except json.JSONDecodeError as exc:
+            raise SplitError(f"Invalid JSON in LLM response: {exc}") from exc
 
     @staticmethod
     def _parse_parts(data: dict) -> list[SplitPart]:

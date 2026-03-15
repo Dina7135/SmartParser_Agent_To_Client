@@ -79,6 +79,9 @@ class BaseAgent(ABC, Generic[T]):
     def parse(self, data: dict[str, Any], reference: DocumentReference) -> T:
         ...
 
+    def validate_model(self, model: T) -> Optional[ValidationResult]:
+        return self._validator.validate(model)
+
     def process(self, reference: DocumentReference) -> AgentResult[T]:
         logger.info(f"[{reference.id}] {self._agent_name} started")
         start_time = time.monotonic()
@@ -139,9 +142,9 @@ class BaseAgent(ABC, Generic[T]):
 
                 data       = self._parse_json(raw_response, reference)
                 model      = self.parse(data, reference)
-                validation = self._validator.validate(model)
+                validation = self.validate_model(model)
 
-                if validation.should_reextract:
+                if validation is not None and validation.should_reextract:
                     if attempt < self.MAX_RETRIES:
                         extraction_notes = (
                             getattr(model, "extraction_notes", None)

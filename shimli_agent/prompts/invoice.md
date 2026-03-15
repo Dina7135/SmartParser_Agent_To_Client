@@ -129,6 +129,11 @@ Site or project name(s) related to this invoice.
 List of ALL delivery note numbers mentioned anywhere in the document.
 - Look for: "ת.משלוח", "תעודת משלוח", "ת. משלוח", "תעודה", "מספר תעודה"
 - Also look in dedicated delivery note tables at the bottom of the invoice
+- Also look in free-text fields such as delivery notes, supply remarks,
+  or anywhere the phrase "ע"ס תעודות משלוח", "ע"ס ת.משלוח", or
+  "תעודת משלוח מספר" appears — extract the number that follows
+- Example: "ע"ס 8 תעודות משלוח 21788" → extract "21788"
+- Example: "ע"ס ת.משלוח 14985, 14986" → extract ["14985", "14986"]
 - If references appear in multiple places (header, line items, table),
   collect ALL of them — do not pick only one source
 - Return numbers only, no surrounding text

@@ -40,6 +40,9 @@ MAX_SPLIT_PAGES = 100
 MAX_SPLIT_PARTS = 3
 ENABLE_EMERGENCY_SPLIT = True
 SPLIT_PROMPT = "split"
+ROUTER_MIN_CONFIDENCE: float = 0.7
+SPLIT_MIN_CONFIDENCE: float = 0.7
+SPLIT_EMERGENCY_PROMPT = "split_emergency"
 
 PROMPTS_DIR = ROOT_DIR / "prompts"
 OUTPUT_DIR = ROOT_DIR / "output"
@@ -48,6 +51,8 @@ MANUAL_REVIEW_DIR = ROOT_DIR / "for_manual_review"
 STORAGE_DIR = ROOT_DIR / "storage"
 NORMALIZED_DIR = STORAGE_DIR / "normalized"
 INCOMING_DIR = STORAGE_DIR / "incoming"
+VARIOUS_DOCUMENTS_DIR = ROOT_DIR / "Various_documents"
+SPLITS_DIR = STORAGE_DIR / "splits"
 
 HEBREW_SYSTEM_PROMPT = """You are a document analysis expert specializing in Israeli business documents.
 Documents may contain Hebrew, English, or mixed content.

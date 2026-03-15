@@ -1,10 +1,11 @@
-from typing import Any
+from typing import Any, Optional
 
 from agents.base_agent import BaseAgent
 from exceptions.custom_exceptions import DocumentParsingError
 from models.base_document import DocumentType
 from models.classification_result import ClassificationResult, TopCandidate
 from models.document_reference import DocumentReference
+from validators.models import ValidationResult
 
 
 class ClassifierAgent(BaseAgent[ClassificationResult]):
@@ -27,14 +28,17 @@ class ClassifierAgent(BaseAgent[ClassificationResult]):
     def prompt_name(self) -> str:
         return "classify"
 
+    def validate_model(self, model: ClassificationResult) -> Optional[ValidationResult]:
+        return None
+
     def parse(
         self,
         data: dict[str, Any],
         reference: DocumentReference,
     ) -> ClassificationResult:
-        doc_type = self._parse_doc_type(data, reference)
-        confidence = self._parse_confidence(data, reference)
-        reason = data.get("reason", "")
+        doc_type       = self._parse_doc_type(data, reference)
+        confidence     = self._parse_confidence(data, reference)
+        reason         = data.get("reason", "")
         top_candidates = self._parse_top_candidates(data)
 
         return ClassificationResult(

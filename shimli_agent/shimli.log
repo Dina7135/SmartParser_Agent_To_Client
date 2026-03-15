@@ -717,3 +717,1492 @@ The first page clearly states "חשבונית מס מרכזת" with subsequent d
 }
 2026-03-08 04:00:35 | DEBUG    | [3af6bf06-2f17-4350-a35d-10015076eb35] Parsing JSON from response
 2026-03-08 04:00:35 | INFO     | [3af6bf06-2f17-4350-a35d-10015076eb35] ClassifierAgent finished in 8.48s
+2026-03-15 05:05:04 | INFO     | test_pipeline2 starting — directory=C:\Users\user1\Documents\שעורי תכנות דיני\לפרקטיקום\שינפלד נדלן\SmartParser_Agent\Various_documents
+2026-03-15 05:05:04 | INFO     | Found 1 file(s) in C:\Users\user1\Documents\שעורי תכנות דיני\לפרקטיקום\שינפלד נדלן\SmartParser_Agent\Various_documents
+2026-03-15 05:05:04 | INFO     | [41c95b5c-c4b2-4fb1-a0d9-a3aeaad61c21] received: '517419.pdf' → C:\Users\user1\Documents\שעורי תכנות דיני\לפרקטיקום\שינפלד נדלן\SmartParser_Agent\shimli_agent\storage\incoming\41c95b5c-c4b2-4fb1-a0d9-a3aeaad61c21.pdf
+2026-03-15 05:05:04 | INFO     | scan complete — 1 loaded, 0 skipped
+2026-03-15 05:05:04 | INFO     | pipeline starting — 1 file(s) to process
+2026-03-15 05:05:04 | INFO     | [41c95b5c-c4b2-4fb1-a0d9-a3aeaad61c21] starting — file='517419.pdf'
+2026-03-15 05:05:04 | INFO     | [41c95b5c-c4b2-4fb1-a0d9-a3aeaad61c21] Starting normalization: 517419.pdf
+2026-03-15 05:05:04 | INFO     | PDF copied to normalized: C:\Users\user1\Documents\שעורי תכנות דיני\לפרקטיקום\שינפלד נדלן\SmartParser_Agent\shimli_agent\storage\normalized\41c95b5c-c4b2-4fb1-a0d9-a3aeaad61c21.pdf
+2026-03-15 05:05:04 | INFO     | [41c95b5c-c4b2-4fb1-a0d9-a3aeaad61c21] Normalization complete → C:\Users\user1\Documents\שעורי תכנות דיני\לפרקטיקום\שינפלד נדלן\SmartParser_Agent\shimli_agent\storage\normalized\41c95b5c-c4b2-4fb1-a0d9-a3aeaad61c21.pdf
+2026-03-15 05:05:04 | INFO     | [41c95b5c-c4b2-4fb1-a0d9-a3aeaad61c21] normalized
+2026-03-15 05:05:04 | INFO     | [41c95b5c-c4b2-4fb1-a0d9-a3aeaad61c21] ClassifierAgent started
+2026-03-15 05:05:04 | INFO     | Loaded prompt: classify
+2026-03-15 05:05:04 | INFO     | [41c95b5c-c4b2-4fb1-a0d9-a3aeaad61c21] Calling LLM with prompt: classify
+2026-03-15 05:05:04 | INFO     | Sending document to Claude: 41c95b5c-c4b2-4fb1-a0d9-a3aeaad61c21.pdf
+2026-03-15 05:05:16 | INFO     | [41c95b5c-c4b2-4fb1-a0d9-a3aeaad61c21.pdf] Claude responded in 11.55s
+2026-03-15 05:05:16 | DEBUG    | Raw response preview: Analyzing the document:
+
+**Step 1 – Key indicators:**
+- Header: "חשבונית מס' 517419" – clear invoice header
+- Contains prices, VAT (מע"מ 18%), and positive total (סה"כ לתשלום 4,932.00 ₪)
+- Reference to delivery note: "ע"ס תעודות משלוח 21788" – single delivery note reference
+- Document is computerize
+2026-03-15 05:05:16 | WARNING  | [41c95b5c-c4b2-4fb1-a0d9-a3aeaad61c21] LLM latency 11.55s is close to the 15.0s limit
+2026-03-15 05:05:16 | INFO     | [41c95b5c-c4b2-4fb1-a0d9-a3aeaad61c21] LLM responded in 11.55s: 517419.pdf
+2026-03-15 05:05:16 | DEBUG    | [41c95b5c-c4b2-4fb1-a0d9-a3aeaad61c21] Raw response attempt 1: Analyzing the document:
+
+**Step 1 – Key indicators:**
+- Header: "חשבונית מס' 517419" – clear invoice header
+- Contains prices, VAT (מע"מ 18%), and positive total (סה"כ לתשלום 4,932.00 ₪)
+- Reference to delivery note: "ע"ס תעודות משלוח 21788" – single delivery note reference
+- Document is computerized with digital signature stamp
+
+**Step 2 – Eliminate contradicting types:**
+- VAT present → eliminate delivery_note, receipt
+- Total is positive → eliminate credit_note
+- Only one delivery note referenced (not multiple) → does not aggregate multiple delivery notes → does not qualify as consolidated_invoice
+- No "מרכזת" keyword
+
+**Step 3 – Best match:** invoice
+
+{
+  "doc_type": "invoice",
+  "confidence": 0.93,
+  "reason": "כותרת ברורה 'חשבונית מס' 517419', טבלת פריטים עם מחירים, מע\"מ 18% וסה\"כ לתשלום חיובי של 4,932 ₪. יש אזכור לתעודת משלוח 21788 אך מדובר בתעודה בודדת ולא ריבוי תעודות המאפיין חשבונית מרכזת. מסמך ממוחשב עם חתום דיגיטלית.",
+  "top_candidates": [
+    {"doc_type": "invoice", "confidence": 0.93},
+    {"doc_type": "consolidated_invoice", "confidence": 0.05},
+    {"doc_type": "unknown", "confidence": 0.02}
+  ]
+}
+2026-03-15 05:05:16 | DEBUG    | [41c95b5c-c4b2-4fb1-a0d9-a3aeaad61c21] Parsing JSON from response
+2026-03-15 05:05:16 | ERROR    | [41c95b5c-c4b2-4fb1-a0d9-a3aeaad61c21] ClassifierAgent failed after 11.55s: 'ClassificationResult' object has no attribute 'document_number'
+2026-03-15 05:05:16 | ERROR    | [41c95b5c-c4b2-4fb1-a0d9-a3aeaad61c21] processing failed — reason=AgentProcessingError('517419.pdf', "[517419.pdf] ClassifierAgent failed: 'ClassificationResult' object has no attribute 'document_number'", code=0)
+2026-03-15 05:05:16 | WARNING  | [41c95b5c-c4b2-4fb1-a0d9-a3aeaad61c21] copied to manual review — file='517419.pdf' reason="[517419.pdf] ClassifierAgent failed: 'ClassificationResult' object has no attribute 'document_number'"
+2026-03-15 05:05:16 | INFO     | pipeline finished — processed=1 succeeded=0 manual_review=1 failed=1
+2026-03-15 05:13:52 | INFO     | test_pipeline2 starting — directory=C:\Users\user1\Documents\שעורי תכנות דיני\לפרקטיקום\שינפלד נדלן\SmartParser_Agent\Various_documents
+2026-03-15 05:13:52 | INFO     | Found 1 file(s) in C:\Users\user1\Documents\שעורי תכנות דיני\לפרקטיקום\שינפלד נדלן\SmartParser_Agent\Various_documents
+2026-03-15 05:13:52 | INFO     | [17ddf791-43c8-4160-866e-12cac2a44554] received: '517419.pdf' → C:\Users\user1\Documents\שעורי תכנות דיני\לפרקטיקום\שינפלד נדלן\SmartParser_Agent\shimli_agent\storage\incoming\17ddf791-43c8-4160-866e-12cac2a44554.pdf
+2026-03-15 05:13:52 | INFO     | scan complete — 1 loaded, 0 skipped
+2026-03-15 05:13:52 | INFO     | pipeline starting — 1 file(s) to process
+2026-03-15 05:13:52 | INFO     | [17ddf791-43c8-4160-866e-12cac2a44554] starting — file='517419.pdf'
+2026-03-15 05:13:52 | INFO     | [17ddf791-43c8-4160-866e-12cac2a44554] Starting normalization: 517419.pdf
+2026-03-15 05:13:52 | INFO     | PDF copied to normalized: C:\Users\user1\Documents\שעורי תכנות דיני\לפרקטיקום\שינפלד נדלן\SmartParser_Agent\shimli_agent\storage\normalized\17ddf791-43c8-4160-866e-12cac2a44554.pdf
+2026-03-15 05:13:52 | INFO     | [17ddf791-43c8-4160-866e-12cac2a44554] Normalization complete → C:\Users\user1\Documents\שעורי תכנות דיני\לפרקטיקום\שינפלד נדלן\SmartParser_Agent\shimli_agent\storage\normalized\17ddf791-43c8-4160-866e-12cac2a44554.pdf
+2026-03-15 05:13:52 | INFO     | [17ddf791-43c8-4160-866e-12cac2a44554] normalized
+2026-03-15 05:13:52 | INFO     | [17ddf791-43c8-4160-866e-12cac2a44554] ClassifierAgent started
+2026-03-15 05:13:52 | INFO     | Loaded prompt: classify
+2026-03-15 05:13:52 | INFO     | [17ddf791-43c8-4160-866e-12cac2a44554] Calling LLM with prompt: classify
+2026-03-15 05:13:52 | INFO     | Sending document to Claude: 17ddf791-43c8-4160-866e-12cac2a44554.pdf
+2026-03-15 05:14:01 | INFO     | [17ddf791-43c8-4160-866e-12cac2a44554.pdf] Claude responded in 9.12s
+2026-03-15 05:14:01 | DEBUG    | Raw response preview: {
+  "doc_type": "consolidated_invoice",
+  "confidence": 0.88,
+  "reason": "כותרת המסמך היא 'חשבונית מס' עם מספר 517419, מכיל מחירים, מע\"מ 18% וסה\"כ לתשלום חיובי של 4,932 ₪. עם זאת, המסמך מפנה במפורש לתעודות משלוח: 'ע\"ס תעודות משלוח 21788 נהג חמודה ע\"ס הזמנות 317522' – מה שמעיד על כך שהחשבונית מר
+2026-03-15 05:14:01 | INFO     | [17ddf791-43c8-4160-866e-12cac2a44554] LLM responded in 9.12s: 517419.pdf
+2026-03-15 05:14:01 | DEBUG    | [17ddf791-43c8-4160-866e-12cac2a44554] Raw response attempt 1: {
+  "doc_type": "consolidated_invoice",
+  "confidence": 0.88,
+  "reason": "כותרת המסמך היא 'חשבונית מס' עם מספר 517419, מכיל מחירים, מע\"מ 18% וסה\"כ לתשלום חיובי של 4,932 ₪. עם זאת, המסמך מפנה במפורש לתעודות משלוח: 'ע\"ס תעודות משלוח 21788 נהג חמודה ע\"ס הזמנות 317522' – מה שמעיד על כך שהחשבונית מרכזת תעודות משלוח קיימות. בהתאם לכלל 2, כאשר חשבונית מפנה למספרי תעודות משלוח מרובים, היא מסווגת כחשבונית מרכזת.",
+  "top_candidates": [
+    {"doc_type": "consolidated_invoice", "confidence": 0.88},
+    {"doc_type": "invoice", "confidence": 0.10},
+    {"doc_type": "unknown", "confidence": 0.02}
+  ]
+}
+2026-03-15 05:14:01 | DEBUG    | [17ddf791-43c8-4160-866e-12cac2a44554] Parsing JSON from response
+2026-03-15 05:14:01 | INFO     | [17ddf791-43c8-4160-866e-12cac2a44554] ClassifierAgent finished in 9.12s after 1 attempt(s)
+2026-03-15 05:14:01 | INFO     | [17ddf791-43c8-4160-866e-12cac2a44554] classified — type='consolidated_invoice' confidence=0.88
+2026-03-15 05:14:01 | INFO     | [17ddf791-43c8-4160-866e-12cac2a44554] routing type='consolidated_invoice' confidence=0.88 file='517419.pdf'
+2026-03-15 05:14:01 | INFO     | [17ddf791-43c8-4160-866e-12cac2a44554] consolidated invoice — starting split
+2026-03-15 05:14:01 | INFO     | [17ddf791-43c8-4160-866e-12cac2a44554] split started — file='517419.pdf' pages=1
+2026-03-15 05:14:01 | INFO     | Loaded prompt: split
+2026-03-15 05:14:01 | INFO     | [17ddf791-43c8-4160-866e-12cac2a44554] Calling LLM with prompt: split
+2026-03-15 05:14:01 | INFO     | Sending document to Claude: 17ddf791-43c8-4160-866e-12cac2a44554.pdf
+2026-03-15 05:14:05 | INFO     | [17ddf791-43c8-4160-866e-12cac2a44554.pdf] Claude responded in 4.47s
+2026-03-15 05:14:05 | DEBUG    | Raw response preview: {
+  "parts": [
+    {"type": "invoice", "start": 1, "end": 1}
+  ],
+  "total_pages": 1,
+  "confidence": 0.85,
+  "reason": "המסמך מכיל דף אחד בלבד עם חשבונית מס הכוללת סה\"כ לתשלום ומע\"מ, ללא תעודות משלוח נפרדות"
+}
+2026-03-15 05:14:05 | INFO     | [17ddf791-43c8-4160-866e-12cac2a44554] LLM responded in 4.47s: 517419.pdf
+2026-03-15 05:14:05 | WARNING  | [17ddf791-43c8-4160-866e-12cac2a44554] primary split failed — FileNotFoundError(2, 'No such file or directory')
+2026-03-15 05:14:05 | WARNING  | [17ddf791-43c8-4160-866e-12cac2a44554] falling back to emergency split prompt
+2026-03-15 05:14:05 | INFO     | Loaded prompt: split_emergency
+2026-03-15 05:14:05 | INFO     | [17ddf791-43c8-4160-866e-12cac2a44554] Calling LLM with prompt: split_emergency
+2026-03-15 05:14:05 | INFO     | Sending document to Claude: 17ddf791-43c8-4160-866e-12cac2a44554.pdf
+2026-03-15 05:14:09 | INFO     | [17ddf791-43c8-4160-866e-12cac2a44554.pdf] Claude responded in 3.80s
+2026-03-15 05:14:09 | DEBUG    | Raw response preview: {
+  "last_invoice_page": 1,
+  "confidence": 0.97,
+  "reason": "דף 1 מכיל את סה\"כ לתשלום (4,932.00 ₪) ומע\"מ 18%, והמסמך מורכב מדף אחד בלבד"
+}
+2026-03-15 05:14:09 | INFO     | [17ddf791-43c8-4160-866e-12cac2a44554] LLM responded in 3.81s: 517419.pdf
+2026-03-15 05:14:09 | WARNING  | [17ddf791-43c8-4160-866e-12cac2a44554] emergency split failed — 1 validation error for SplitPart
+  Value error, end (1) must be >= start (2) [type=value_error, input_value={'type': <DocumentType.DE...>, 'start': 2, 'end': 1}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.12/v/value_error
+2026-03-15 05:14:09 | ERROR    | [17ddf791-43c8-4160-866e-12cac2a44554] split failed — manual required file='517419.pdf' reason='split_failed'
+2026-03-15 05:14:09 | ERROR    | [17ddf791-43c8-4160-866e-12cac2a44554] unexpected error — reason=SplitError("Could not split '517419.pdf' after primary and emergency attempts.")
+Traceback (most recent call last):
+  File "C:\Users\user1\Documents\שעורי תכנות דיני\לפרקטיקום\שינפלד נדלן\SmartParser_Agent\shimli_agent\pipeline\extraction_pipeline.py", line 159, in _process_one
+    router_result = self._router.route(classification.model, normalized)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user1\Documents\שעורי תכנות דיני\לפרקטיקום\שינפלד נדלן\SmartParser_Agent\shimli_agent\pipeline\agent_router.py", line 154, in route
+    return self._handle_consolidated(reference)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user1\Documents\שעורי תכנות דיני\לפרקטיקום\שינפלד נדלן\SmartParser_Agent\shimli_agent\pipeline\agent_router.py", line 202, in _handle_consolidated
+    split_result: SplitResult = self._splitter.split(reference)
+                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user1\Documents\שעורי תכנות דיני\לפרקטיקום\שינפלד נדלן\SmartParser_Agent\shimli_agent\services\splitter_service.py", line 56, in split
+    raise SplitError(
+services.splitter_service.SplitError: Could not split '517419.pdf' after primary and emergency attempts.
+2026-03-15 05:14:09 | WARNING  | [17ddf791-43c8-4160-866e-12cac2a44554] copied to manual review — file='517419.pdf' reason='unexpected error: SplitError("Could not split \'517419.pdf\' after primary and emergency attempts.")'
+2026-03-15 05:14:09 | INFO     | pipeline finished — processed=1 succeeded=0 manual_review=1 failed=1
+2026-03-15 05:22:09 | INFO     | test_pipeline2 starting — directory=C:\Users\user1\Documents\שעורי תכנות דיני\לפרקטיקום\שינפלד נדלן\SmartParser_Agent\Various_documents
+2026-03-15 05:22:09 | INFO     | Found 1 file(s) in C:\Users\user1\Documents\שעורי תכנות דיני\לפרקטיקום\שינפלד נדלן\SmartParser_Agent\Various_documents
+2026-03-15 05:22:09 | INFO     | [a2e7d75d-63ee-4168-8b0d-10963711ad38] received: '517419.pdf' → C:\Users\user1\Documents\שעורי תכנות דיני\לפרקטיקום\שינפלד נדלן\SmartParser_Agent\shimli_agent\storage\incoming\a2e7d75d-63ee-4168-8b0d-10963711ad38.pdf
+2026-03-15 05:22:09 | INFO     | scan complete — 1 loaded, 0 skipped
+2026-03-15 05:22:09 | INFO     | pipeline starting — 1 file(s) to process
+2026-03-15 05:22:09 | INFO     | [a2e7d75d-63ee-4168-8b0d-10963711ad38] starting — file='517419.pdf'
+2026-03-15 05:22:09 | INFO     | [a2e7d75d-63ee-4168-8b0d-10963711ad38] Starting normalization: 517419.pdf
+2026-03-15 05:22:09 | INFO     | PDF copied to normalized: C:\Users\user1\Documents\שעורי תכנות דיני\לפרקטיקום\שינפלד נדלן\SmartParser_Agent\shimli_agent\storage\normalized\a2e7d75d-63ee-4168-8b0d-10963711ad38.pdf
+2026-03-15 05:22:09 | INFO     | [a2e7d75d-63ee-4168-8b0d-10963711ad38] Normalization complete → C:\Users\user1\Documents\שעורי תכנות דיני\לפרקטיקום\שינפלד נדלן\SmartParser_Agent\shimli_agent\storage\normalized\a2e7d75d-63ee-4168-8b0d-10963711ad38.pdf
+2026-03-15 05:22:09 | INFO     | [a2e7d75d-63ee-4168-8b0d-10963711ad38] normalized
+2026-03-15 05:22:09 | INFO     | [a2e7d75d-63ee-4168-8b0d-10963711ad38] ClassifierAgent started
+2026-03-15 05:22:09 | INFO     | Loaded prompt: classify
+2026-03-15 05:22:09 | INFO     | [a2e7d75d-63ee-4168-8b0d-10963711ad38] Calling LLM with prompt: classify
+2026-03-15 05:22:09 | INFO     | Sending document to Claude: a2e7d75d-63ee-4168-8b0d-10963711ad38.pdf
+2026-03-15 05:22:17 | INFO     | [a2e7d75d-63ee-4168-8b0d-10963711ad38.pdf] Claude responded in 8.34s
+2026-03-15 05:22:17 | DEBUG    | Raw response preview: {
+  "doc_type": "invoice",
+  "confidence": 0.95,
+  "reason": "כותרת ברורה 'חשבונית מס' עם מספר 517419. מסמך ממוחשב עם חתום דיגיטלית. מכיל טבלת פריטים עם מחירים (קרש אדום), מע\"מ 18%, סה\"כ לתשלום חיובי 4,932 ₪. מאוזכרות תעודות משלוח בטקסט בלבד (ע\"ס תעודות משלוח 21788) אך תעודות המשלוח עצמן אינן מופ
+2026-03-15 05:22:17 | INFO     | [a2e7d75d-63ee-4168-8b0d-10963711ad38] LLM responded in 8.33s: 517419.pdf
+2026-03-15 05:22:17 | DEBUG    | [a2e7d75d-63ee-4168-8b0d-10963711ad38] Raw response attempt 1: {
+  "doc_type": "invoice",
+  "confidence": 0.95,
+  "reason": "כותרת ברורה 'חשבונית מס' עם מספר 517419. מסמך ממוחשב עם חתום דיגיטלית. מכיל טבלת פריטים עם מחירים (קרש אדום), מע\"מ 18%, סה\"כ לתשלום חיובי 4,932 ₪. מאוזכרות תעודות משלוח בטקסט בלבד (ע\"ס תעודות משלוח 21788) אך תעודות המשלוח עצמן אינן מופיעות כעמודים נפרדים — לפי כלל 2b אין לסווג כמרכזת.",
+  "top_candidates": [
+    {"doc_type": "invoice", "confidence": 0.95},
+    {"doc_type": "consolidated_invoice", "confidence": 0.04},
+    {"doc_type": "unknown", "confidence": 0.01}
+  ]
+}
+2026-03-15 05:22:17 | DEBUG    | [a2e7d75d-63ee-4168-8b0d-10963711ad38] Parsing JSON from response
+2026-03-15 05:22:17 | INFO     | [a2e7d75d-63ee-4168-8b0d-10963711ad38] ClassifierAgent finished in 8.34s after 1 attempt(s)
+2026-03-15 05:22:17 | INFO     | [a2e7d75d-63ee-4168-8b0d-10963711ad38] classified — type='invoice' confidence=0.95
+2026-03-15 05:22:17 | INFO     | [a2e7d75d-63ee-4168-8b0d-10963711ad38] routing type='invoice' confidence=0.95 file='517419.pdf'
+2026-03-15 05:22:17 | INFO     | [a2e7d75d-63ee-4168-8b0d-10963711ad38] InvoiceAgent started
+2026-03-15 05:22:17 | INFO     | Loaded prompt: invoice
+2026-03-15 05:22:17 | INFO     | [a2e7d75d-63ee-4168-8b0d-10963711ad38] Calling LLM with prompt: invoice
+2026-03-15 05:22:17 | INFO     | Sending document to Claude: a2e7d75d-63ee-4168-8b0d-10963711ad38.pdf
+2026-03-15 05:22:32 | WARNING  | [a2e7d75d-63ee-4168-8b0d-10963711ad38.pdf] High latency: 15.05s (threshold: 15.0s)
+2026-03-15 05:22:32 | DEBUG    | Raw response preview: {
+  "document_type": "invoice",
+  "document_number": "517419",
+  "allocation_number": null,
+  "document_date": "2026-02-24",
+  "invoice_date": null,
+  "supplier_name": "טימבר אקספרס בע\"מ",
+  "supplier_address": "נתיב האופן, פארק ראם, ת.ד 6086000, בני עייש 7",
+  "supplier_phone": "08-9515301",
+  "su
+2026-03-15 05:22:32 | WARNING  | [a2e7d75d-63ee-4168-8b0d-10963711ad38] LLM latency 15.07s is close to the 15.0s limit
+2026-03-15 05:22:32 | INFO     | [a2e7d75d-63ee-4168-8b0d-10963711ad38] LLM responded in 15.07s: 517419.pdf
+2026-03-15 05:22:32 | DEBUG    | [a2e7d75d-63ee-4168-8b0d-10963711ad38] Raw response attempt 1: {
+  "document_type": "invoice",
+  "document_number": "517419",
+  "allocation_number": null,
+  "document_date": "2026-02-24",
+  "invoice_date": null,
+  "supplier_name": "טימבר אקספרס בע\"מ",
+  "supplier_address": "נתיב האופן, פארק ראם, ת.ד 6086000, בני עייש 7",
+  "supplier_phone": "08-9515301",
+  "supplier_email": "tal@timber1965.co.il",
+  "customer_name": "בנסון נ.מ.ג נדל\"ן בע\"מ",
+  "currency": "ILS",
+  "subtotal": 4179.66,
+  "vat_percent": 18.0,
+  "vat_amount": 752.34,
+  "total_amount": 4932.00,
+  "total_discount": 0.34,
+  "total_weight": null,
+  "payment_method": null,
+  "payment_terms": "שוטף + 90",
+  "project_site": ["אופקים"],
+  "delivery_note_references": ["21788"],
+  "purchase_order_number": "317522",
+  "extraction_notes": "הנחה של 0.34 ₪ מופיעה כאחוז הנחה. סה\"כ חייב מע\"מ מופיע כ-4,180.00 אך סה\"כ אחרי הנחה הוא 4,179.66 — הפרש של 0.34 ₪ עשוי להיות עיגול. מספר הזמנה 317522 הופיע בהקשר של תעודות משלוח ברשומות הספקה. תאריך אספקה: 29/05/2026.",
+  "line_items": [
+    {
+      "description": "קרש אדום - 4.0x100x50",
+      "quantity": 3.08,
+      "unit": null,
+      "unit_price": 1000.00,
+      "subtotal": 3080.00,
+      "discount": null,
+      "serial_number": "18972539-1",
+      "status": null,
+      "item_date": null
+    },
+    {
+      "description": "קרש אדום - 4x100x50",
+      "quantity": 1.1,
+      "unit": null,
+      "unit_price": 1000.00,
+      "subtotal": 1100.00,
+      "discount": null,
+      "serial_number": "//18972537",
+      "status": null,
+      "item_date": null
+    }
+  ]
+}
+2026-03-15 05:22:32 | DEBUG    | [a2e7d75d-63ee-4168-8b0d-10963711ad38] Parsing JSON from response
+2026-03-15 05:22:32 | INFO     | [a2e7d75d-63ee-4168-8b0d-10963711ad38] InvoiceAgent finished in 15.08s after 1 attempt(s)
+2026-03-15 05:22:32 | INFO     | [a2e7d75d-63ee-4168-8b0d-10963711ad38] extracted — 1 result(s) partial=False
+2026-03-15 05:22:32 | INFO     | [a2e7d75d-63ee-4168-8b0d-10963711ad38] saved to output — file='517419.pdf'
+2026-03-15 05:22:32 | INFO     | [a2e7d75d-63ee-4168-8b0d-10963711ad38] saved to output
+2026-03-15 05:22:32 | INFO     | pipeline finished — processed=1 succeeded=1 manual_review=0 failed=0
+2026-03-15 05:27:46 | INFO     | test_pipeline2 starting — directory=C:\Users\user1\Documents\שעורי תכנות דיני\לפרקטיקום\שינפלד נדלן\SmartParser_Agent\Various_documents
+2026-03-15 05:27:46 | INFO     | Found 1 file(s) in C:\Users\user1\Documents\שעורי תכנות דיני\לפרקטיקום\שינפלד נדלן\SmartParser_Agent\Various_documents
+2026-03-15 05:27:46 | INFO     | [3ce3165a-b6cb-4086-baee-dd3454e5b506] received: 'WhatsApp Image 2026-03-09 at 4.22.22 PM.jpeg' → C:\Users\user1\Documents\שעורי תכנות דיני\לפרקטיקום\שינפלד נדלן\SmartParser_Agent\shimli_agent\storage\incoming\3ce3165a-b6cb-4086-baee-dd3454e5b506.jpeg
+2026-03-15 05:27:46 | INFO     | scan complete — 1 loaded, 0 skipped
+2026-03-15 05:27:46 | INFO     | pipeline starting — 1 file(s) to process
+2026-03-15 05:27:46 | INFO     | [3ce3165a-b6cb-4086-baee-dd3454e5b506] starting — file='WhatsApp Image 2026-03-09 at 4.22.22 PM.jpeg'
+2026-03-15 05:27:46 | INFO     | [3ce3165a-b6cb-4086-baee-dd3454e5b506] Starting normalization: WhatsApp Image 2026-03-09 at 4.22.22 PM.jpeg
+2026-03-15 05:27:46 | INFO     | Image converted to PDF: C:\Users\user1\Documents\שעורי תכנות דיני\לפרקטיקום\שינפלד נדלן\SmartParser_Agent\shimli_agent\storage\normalized\3ce3165a-b6cb-4086-baee-dd3454e5b506.pdf
+2026-03-15 05:27:46 | INFO     | [3ce3165a-b6cb-4086-baee-dd3454e5b506] Normalization complete → C:\Users\user1\Documents\שעורי תכנות דיני\לפרקטיקום\שינפלד נדלן\SmartParser_Agent\shimli_agent\storage\normalized\3ce3165a-b6cb-4086-baee-dd3454e5b506.pdf
+2026-03-15 05:27:46 | INFO     | [3ce3165a-b6cb-4086-baee-dd3454e5b506] normalized
+2026-03-15 05:27:46 | INFO     | [3ce3165a-b6cb-4086-baee-dd3454e5b506] ClassifierAgent started
+2026-03-15 05:27:46 | INFO     | Loaded prompt: classify
+2026-03-15 05:27:46 | INFO     | [3ce3165a-b6cb-4086-baee-dd3454e5b506] Calling LLM with prompt: classify
+2026-03-15 05:27:46 | INFO     | Sending document to Claude: 3ce3165a-b6cb-4086-baee-dd3454e5b506.pdf
+2026-03-15 05:27:57 | INFO     | [3ce3165a-b6cb-4086-baee-dd3454e5b506.pdf] Claude responded in 10.69s
+2026-03-15 05:27:57 | DEBUG    | Raw response preview: {
+  "doc_type": "delivery_note",
+  "confidence": 0.95,
+  "reason": "כותרת המסמך היא 'תעודת משלוח מספר NSH2606107 - מקור'. הטבלה מכילה כמויות (80) ותיאור פריטים (כוורת ברזל 1 500) ללא מחירים. מופיע שם נהג (דורון שובי), מספר רישוי טריילר, ושדה חתימת מנהל עבודה ('במקרה של המתנה יש להחתים את מנהל העבודה
+2026-03-15 05:27:57 | INFO     | [3ce3165a-b6cb-4086-baee-dd3454e5b506] LLM responded in 10.69s: WhatsApp Image 2026-03-09 at 4.22.22 PM.jpeg
+2026-03-15 05:27:57 | DEBUG    | [3ce3165a-b6cb-4086-baee-dd3454e5b506] Raw response attempt 1: {
+  "doc_type": "delivery_note",
+  "confidence": 0.95,
+  "reason": "כותרת המסמך היא 'תעודת משלוח מספר NSH2606107 - מקור'. הטבלה מכילה כמויות (80) ותיאור פריטים (כוורת ברזל 1 500) ללא מחירים. מופיע שם נהג (דורון שובי), מספר רישוי טריילר, ושדה חתימת מנהל עבודה ('במקרה של המתנה יש להחתים את מנהל העבודה באתר'). אין מע\"מ או סה\"כ לתשלום. מאפיינים אלו מאשרים סיווג כתעודת משלוח.",
+  "top_candidates": [
+    {"doc_type": "delivery_note", "confidence": 0.95},
+    {"doc_type": "unknown", "confidence": 0.03},
+    {"doc_type": "invoice", "confidence": 0.02}
+  ]
+}
+2026-03-15 05:27:57 | DEBUG    | [3ce3165a-b6cb-4086-baee-dd3454e5b506] Parsing JSON from response
+2026-03-15 05:27:57 | INFO     | [3ce3165a-b6cb-4086-baee-dd3454e5b506] ClassifierAgent finished in 10.69s after 1 attempt(s)
+2026-03-15 05:27:57 | INFO     | [3ce3165a-b6cb-4086-baee-dd3454e5b506] classified — type='delivery_note' confidence=0.95
+2026-03-15 05:27:57 | INFO     | [3ce3165a-b6cb-4086-baee-dd3454e5b506] routing type='delivery_note' confidence=0.95 file='WhatsApp Image 2026-03-09 at 4.22.22 PM.jpeg'
+2026-03-15 05:27:57 | INFO     | [3ce3165a-b6cb-4086-baee-dd3454e5b506] DeliveryNoteAgent started
+2026-03-15 05:27:57 | INFO     | Loaded prompt: delivery_note
+2026-03-15 05:27:57 | INFO     | [3ce3165a-b6cb-4086-baee-dd3454e5b506] Calling LLM with prompt: delivery_note
+2026-03-15 05:27:57 | INFO     | Sending document to Claude: 3ce3165a-b6cb-4086-baee-dd3454e5b506.pdf
+2026-03-15 05:28:11 | INFO     | [3ce3165a-b6cb-4086-baee-dd3454e5b506.pdf] Claude responded in 13.92s
+2026-03-15 05:28:11 | DEBUG    | Raw response preview: {
+  "document_type": "delivery_note",
+  "document_number": "NSH2606107",
+  "document_date": "2026-02-22",
+  "delivery_date": null,
+  "supplier_name": "נוימן תעשיות פלדה לבניה בע\"מ",
+  "supplier_address": "השפלה 9 קרית אריה, ת.ד 3910 פתח תקווה 49130",
+  "supplier_phone": "97239294200",
+  "customer_n
+2026-03-15 05:28:11 | WARNING  | [3ce3165a-b6cb-4086-baee-dd3454e5b506] LLM latency 13.92s is close to the 15.0s limit
+2026-03-15 05:28:11 | INFO     | [3ce3165a-b6cb-4086-baee-dd3454e5b506] LLM responded in 13.92s: WhatsApp Image 2026-03-09 at 4.22.22 PM.jpeg
+2026-03-15 05:28:11 | DEBUG    | [3ce3165a-b6cb-4086-baee-dd3454e5b506] Raw response attempt 1: {
+  "document_type": "delivery_note",
+  "document_number": "NSH2606107",
+  "document_date": "2026-02-22",
+  "delivery_date": null,
+  "supplier_name": "נוימן תעשיות פלדה לבניה בע\"מ",
+  "supplier_address": "השפלה 9 קרית אריה, ת.ד 3910 פתח תקווה 49130",
+  "supplier_phone": "97239294200",
+  "customer_name": "בנסון נ.מ.ג נדל\"ן בע\"מ",
+  "project_site": ["אופקים"],
+  "delivery_address": "אופקים",
+  "receiver_name": null,
+  "receiver_signed": null,
+  "driver_or_carrier": "דורון שובי",
+  "vehicle_number": "49-301-310",
+  "order_reference": "NSO2605117",
+  "logistics_notes": "בהתאם לשינוי תקן 4466 חלק 3 (מעבר לשימוש בפלדה רתיכה) כל הברזל המסופק הינו מתוצרת S500 רתיך",
+  "extraction_notes": "מספר הרכב נלקח ממספר רישיון הטריילר: 49-301-310. שדה receiver_name ריק — הוחזר null. receiver_signed לא ניתן לקביעה מהתמונה — הוחזר null. יתרה בהזמנה: 15,129.31.",
+  "line_items": [
+    {
+      "description": "כוורת ברזל 1 500 930/310 10.00@15 / 10.00@15",
+      "quantity": 80.0,
+      "unit": null,
+      "unit_price": null,
+      "subtotal": null,
+      "serial_number": null,
+      "status": null,
+      "item_date": null
+    }
+  ]
+}
+2026-03-15 05:28:11 | DEBUG    | [3ce3165a-b6cb-4086-baee-dd3454e5b506] Parsing JSON from response
+2026-03-15 05:28:11 | ERROR    | [3ce3165a-b6cb-4086-baee-dd3454e5b506] DeliveryNoteAgent failed after 13.94s: 'DeliveryNoteModel' object has no attribute 'total_amount'
+2026-03-15 05:28:11 | ERROR    | [3ce3165a-b6cb-4086-baee-dd3454e5b506] processing failed — reason=AgentProcessingError('WhatsApp Image 2026-03-09 at 4.22.22 PM.jpeg', "[WhatsApp Image 2026-03-09 at 4.22.22 PM.jpeg] DeliveryNoteAgent failed: 'DeliveryNoteModel' object has no attribute 'total_amount'", code=0)
+2026-03-15 05:28:11 | WARNING  | [3ce3165a-b6cb-4086-baee-dd3454e5b506] copied to manual review — file='WhatsApp Image 2026-03-09 at 4.22.22 PM.jpeg' reason="[WhatsApp Image 2026-03-09 at 4.22.22 PM.jpeg] DeliveryNoteAgent failed: 'DeliveryNoteModel' object has no attribute 'total_amount'"
+2026-03-15 05:28:11 | INFO     | pipeline finished — processed=1 succeeded=0 manual_review=1 failed=1
+2026-03-15 05:33:31 | INFO     | test_pipeline2 starting — directory=C:\Users\user1\Documents\שעורי תכנות דיני\לפרקטיקום\שינפלד נדלן\SmartParser_Agent\Various_documents
+2026-03-15 05:33:31 | INFO     | Found 1 file(s) in C:\Users\user1\Documents\שעורי תכנות דיני\לפרקטיקום\שינפלד נדלן\SmartParser_Agent\Various_documents
+2026-03-15 05:33:31 | INFO     | [50dc4545-053c-42f5-bc06-5fd841512454] received: 'WhatsApp Image 2026-03-09 at 4.22.22 PM.jpeg' → C:\Users\user1\Documents\שעורי תכנות דיני\לפרקטיקום\שינפלד נדלן\SmartParser_Agent\shimli_agent\storage\incoming\50dc4545-053c-42f5-bc06-5fd841512454.jpeg
+2026-03-15 05:33:31 | INFO     | scan complete — 1 loaded, 0 skipped
+2026-03-15 05:33:31 | INFO     | pipeline starting — 1 file(s) to process
+2026-03-15 05:33:31 | INFO     | [50dc4545-053c-42f5-bc06-5fd841512454] starting — file='WhatsApp Image 2026-03-09 at 4.22.22 PM.jpeg'
+2026-03-15 05:33:31 | INFO     | [50dc4545-053c-42f5-bc06-5fd841512454] Starting normalization: WhatsApp Image 2026-03-09 at 4.22.22 PM.jpeg
+2026-03-15 05:33:31 | INFO     | Image converted to PDF: C:\Users\user1\Documents\שעורי תכנות דיני\לפרקטיקום\שינפלד נדלן\SmartParser_Agent\shimli_agent\storage\normalized\50dc4545-053c-42f5-bc06-5fd841512454.pdf
+2026-03-15 05:33:31 | INFO     | [50dc4545-053c-42f5-bc06-5fd841512454] Normalization complete → C:\Users\user1\Documents\שעורי תכנות דיני\לפרקטיקום\שינפלד נדלן\SmartParser_Agent\shimli_agent\storage\normalized\50dc4545-053c-42f5-bc06-5fd841512454.pdf
+2026-03-15 05:33:31 | INFO     | [50dc4545-053c-42f5-bc06-5fd841512454] normalized
+2026-03-15 05:33:31 | INFO     | [50dc4545-053c-42f5-bc06-5fd841512454] ClassifierAgent started
+2026-03-15 05:33:31 | INFO     | Loaded prompt: classify
+2026-03-15 05:33:31 | INFO     | [50dc4545-053c-42f5-bc06-5fd841512454] Calling LLM with prompt: classify
+2026-03-15 05:33:31 | INFO     | Sending document to Claude: 50dc4545-053c-42f5-bc06-5fd841512454.pdf
+2026-03-15 05:33:42 | INFO     | [50dc4545-053c-42f5-bc06-5fd841512454.pdf] Claude responded in 10.97s
+2026-03-15 05:33:42 | DEBUG    | Raw response preview: {
+  "doc_type": "delivery_note",
+  "confidence": 0.95,
+  "reason": "כותרת המסמך היא 'תעודת משלוח מספר NSH2606107 - מקור'. הטבלה מכילה כמויות (80) ותיאור פריט (כוורת ברזל 1 500) ללא מחירים. מופיעים שדות אופייניים לתעודת משלוח: שם הנהג, מספר רישיון טריילר, מספר טלפון נהג. כמו כן מופיעה הנחיה 'במקרה של
+2026-03-15 05:33:42 | INFO     | [50dc4545-053c-42f5-bc06-5fd841512454] LLM responded in 10.97s: WhatsApp Image 2026-03-09 at 4.22.22 PM.jpeg
+2026-03-15 05:33:42 | DEBUG    | [50dc4545-053c-42f5-bc06-5fd841512454] Raw response attempt 1: {
+  "doc_type": "delivery_note",
+  "confidence": 0.95,
+  "reason": "כותרת המסמך היא 'תעודת משלוח מספר NSH2606107 - מקור'. הטבלה מכילה כמויות (80) ותיאור פריט (כוורת ברזל 1 500) ללא מחירים. מופיעים שדות אופייניים לתעודת משלוח: שם הנהג, מספר רישיון טריילר, מספר טלפון נהג. כמו כן מופיעה הנחיה 'במקרה של המתנה יש להחתים את מנהל העבודה באתר' — אינדיקטור ברור לתעודת משלוח. אין מחירים, מע\"מ או סה\"כ לתשלום.",
+  "top_candidates": [
+    {"doc_type": "delivery_note", "confidence": 0.95},
+    {"doc_type": "unknown", "confidence": 0.03},
+    {"doc_type": "invoice", "confidence": 0.02}
+  ]
+}
+2026-03-15 05:33:42 | DEBUG    | [50dc4545-053c-42f5-bc06-5fd841512454] Parsing JSON from response
+2026-03-15 05:33:42 | INFO     | [50dc4545-053c-42f5-bc06-5fd841512454] ClassifierAgent finished in 10.97s after 1 attempt(s)
+2026-03-15 05:33:42 | INFO     | [50dc4545-053c-42f5-bc06-5fd841512454] classified — type='delivery_note' confidence=0.95
+2026-03-15 05:33:42 | INFO     | [50dc4545-053c-42f5-bc06-5fd841512454] routing type='delivery_note' confidence=0.95 file='WhatsApp Image 2026-03-09 at 4.22.22 PM.jpeg'
+2026-03-15 05:33:42 | INFO     | [50dc4545-053c-42f5-bc06-5fd841512454] DeliveryNoteAgent started
+2026-03-15 05:33:42 | INFO     | Loaded prompt: delivery_note
+2026-03-15 05:33:42 | INFO     | [50dc4545-053c-42f5-bc06-5fd841512454] Calling LLM with prompt: delivery_note
+2026-03-15 05:33:42 | INFO     | Sending document to Claude: 50dc4545-053c-42f5-bc06-5fd841512454.pdf
+2026-03-15 05:33:58 | WARNING  | [50dc4545-053c-42f5-bc06-5fd841512454.pdf] High latency: 15.98s (threshold: 15.0s)
+2026-03-15 05:33:58 | DEBUG    | Raw response preview: {
+  "document_type": "delivery_note",
+  "document_number": "NSH2606107",
+  "document_date": "2026-02-22",
+  "delivery_date": null,
+  "supplier_name": "נוימן תעשיות פלדה לבניה בע\"מ",
+  "supplier_address": "השפלה 9 קרית אריה, ת.ד 3910 פתח תקווה 49130",
+  "supplier_phone": "97239294200",
+  "customer_n
+2026-03-15 05:33:58 | WARNING  | [50dc4545-053c-42f5-bc06-5fd841512454] LLM latency 15.97s is close to the 15.0s limit
+2026-03-15 05:33:58 | INFO     | [50dc4545-053c-42f5-bc06-5fd841512454] LLM responded in 15.97s: WhatsApp Image 2026-03-09 at 4.22.22 PM.jpeg
+2026-03-15 05:33:58 | DEBUG    | [50dc4545-053c-42f5-bc06-5fd841512454] Raw response attempt 1: {
+  "document_type": "delivery_note",
+  "document_number": "NSH2606107",
+  "document_date": "2026-02-22",
+  "delivery_date": null,
+  "supplier_name": "נוימן תעשיות פלדה לבניה בע\"מ",
+  "supplier_address": "השפלה 9 קרית אריה, ת.ד 3910 פתח תקווה 49130",
+  "supplier_phone": "97239294200",
+  "customer_name": "בנסון נ.מ.ג נדל\"ן בע\"מ",
+  "project_site": ["אופקים"],
+  "delivery_address": "אופקים",
+  "receiver_name": null,
+  "receiver_signed": null,
+  "driver_or_carrier": "דורון שובי",
+  "vehicle_number": null,
+  "order_reference": "NSO2605117",
+  "logistics_notes": "בהתאם לשינוי תקן 4466 חלק 3 (מעבר לשימוש בפלדה רתיכה) כל הברזל המסופק הינו מתוצרת S 500 רתיך",
+  "extraction_notes": "מספר רישיון הרכב: 49-301-310-טריילר — מספר זה נראה כמספר רישיון טריילר ולא מספר רכב סטנדרטי, לכן הוחזר null. שדה receiver_signed לא ניתן לקביעה מהמסמך. receiver_name לא צוין במפורש בשדה 'לידי' — שדה 'לידי' מכיל 'בן 052-270-3256' שנראה כמספר טלפון ולא שם.",
+  "line_items": [
+    {
+      "description": "כוורת ברזל 1 500 930/310 10.00@15 / 10.00@15",
+      "quantity": 80.0,
+      "unit": null,
+      "unit_price": null,
+      "subtotal": null,
+      "serial_number": null,
+      "status": null,
+      "item_date": null
+    }
+  ]
+}
+2026-03-15 05:33:58 | DEBUG    | [50dc4545-053c-42f5-bc06-5fd841512454] Parsing JSON from response
+2026-03-15 05:33:58 | INFO     | [50dc4545-053c-42f5-bc06-5fd841512454] DeliveryNoteAgent finished in 16.00s after 1 attempt(s)
+2026-03-15 05:33:58 | INFO     | [50dc4545-053c-42f5-bc06-5fd841512454] extracted — 1 result(s) partial=False
+2026-03-15 05:33:58 | INFO     | [50dc4545-053c-42f5-bc06-5fd841512454] saved to output — file='WhatsApp Image 2026-03-09 at 4.22.22 PM.jpeg'
+2026-03-15 05:33:58 | INFO     | [50dc4545-053c-42f5-bc06-5fd841512454] saved to output
+2026-03-15 05:33:58 | INFO     | pipeline finished — processed=1 succeeded=1 manual_review=0 failed=0
+2026-03-15 05:35:57 | INFO     | test_pipeline2 starting — directory=C:\Users\user1\Documents\שעורי תכנות דיני\לפרקטיקום\שינפלד נדלן\SmartParser_Agent\Various_documents
+2026-03-15 05:35:57 | INFO     | Found 1 file(s) in C:\Users\user1\Documents\שעורי תכנות דיני\לפרקטיקום\שינפלד נדלן\SmartParser_Agent\Various_documents
+2026-03-15 05:35:57 | INFO     | [b5e8b49c-aa91-4080-b409-eee855b194de] received: 'DOC-20260222-WA0002..pdf' → C:\Users\user1\Documents\שעורי תכנות דיני\לפרקטיקום\שינפלד נדלן\SmartParser_Agent\shimli_agent\storage\incoming\b5e8b49c-aa91-4080-b409-eee855b194de.pdf
+2026-03-15 05:35:57 | INFO     | scan complete — 1 loaded, 0 skipped
+2026-03-15 05:35:57 | INFO     | pipeline starting — 1 file(s) to process
+2026-03-15 05:35:57 | INFO     | [b5e8b49c-aa91-4080-b409-eee855b194de] starting — file='DOC-20260222-WA0002..pdf'
+2026-03-15 05:35:57 | INFO     | [b5e8b49c-aa91-4080-b409-eee855b194de] Starting normalization: DOC-20260222-WA0002..pdf
+2026-03-15 05:35:57 | INFO     | PDF copied to normalized: C:\Users\user1\Documents\שעורי תכנות דיני\לפרקטיקום\שינפלד נדלן\SmartParser_Agent\shimli_agent\storage\normalized\b5e8b49c-aa91-4080-b409-eee855b194de.pdf
+2026-03-15 05:35:57 | INFO     | [b5e8b49c-aa91-4080-b409-eee855b194de] Normalization complete → C:\Users\user1\Documents\שעורי תכנות דיני\לפרקטיקום\שינפלד נדלן\SmartParser_Agent\shimli_agent\storage\normalized\b5e8b49c-aa91-4080-b409-eee855b194de.pdf
+2026-03-15 05:35:57 | INFO     | [b5e8b49c-aa91-4080-b409-eee855b194de] normalized
+2026-03-15 05:35:57 | INFO     | [b5e8b49c-aa91-4080-b409-eee855b194de] ClassifierAgent started
+2026-03-15 05:35:57 | INFO     | Loaded prompt: classify
+2026-03-15 05:35:57 | INFO     | [b5e8b49c-aa91-4080-b409-eee855b194de] Calling LLM with prompt: classify
+2026-03-15 05:35:57 | INFO     | Sending document to Claude: b5e8b49c-aa91-4080-b409-eee855b194de.pdf
+2026-03-15 05:36:06 | INFO     | [b5e8b49c-aa91-4080-b409-eee855b194de.pdf] Claude responded in 8.39s
+2026-03-15 05:36:06 | DEBUG    | Raw response preview: {
+  "doc_type": "invoice",
+  "confidence": 0.93,
+  "reason": "כותרת ברורה 'חשבונית מס' עם מספר 01251. המסמך כולל טבלת פריטים ידנית, חישוב מע\"מ 18%, וסה\"כ כולל מע\"מ של 7788. המסמך הוא חשבונית מס ידנית של חברת אלום-גלאס פרויקטים עם חתימה.",
+  "top_candidates": [
+    {"doc_type": "invoice", "confide
+2026-03-15 05:36:06 | INFO     | [b5e8b49c-aa91-4080-b409-eee855b194de] LLM responded in 8.38s: DOC-20260222-WA0002..pdf
+2026-03-15 05:36:06 | DEBUG    | [b5e8b49c-aa91-4080-b409-eee855b194de] Raw response attempt 1: {
+  "doc_type": "invoice",
+  "confidence": 0.93,
+  "reason": "כותרת ברורה 'חשבונית מס' עם מספר 01251. המסמך כולל טבלת פריטים ידנית, חישוב מע\"מ 18%, וסה\"כ כולל מע\"מ של 7788. המסמך הוא חשבונית מס ידנית של חברת אלום-גלאס פרויקטים עם חתימה.",
+  "top_candidates": [
+    {"doc_type": "invoice", "confidence": 0.93},
+    {"doc_type": "receipt", "confidence": 0.04},
+    {"doc_type": "unknown", "confidence": 0.03}
+  ]
+}
+2026-03-15 05:36:06 | DEBUG    | [b5e8b49c-aa91-4080-b409-eee855b194de] Parsing JSON from response
+2026-03-15 05:36:06 | INFO     | [b5e8b49c-aa91-4080-b409-eee855b194de] ClassifierAgent finished in 8.39s after 1 attempt(s)
+2026-03-15 05:36:06 | INFO     | [b5e8b49c-aa91-4080-b409-eee855b194de] classified — type='invoice' confidence=0.93
+2026-03-15 05:36:06 | INFO     | [b5e8b49c-aa91-4080-b409-eee855b194de] routing type='invoice' confidence=0.93 file='DOC-20260222-WA0002..pdf'
+2026-03-15 05:36:06 | INFO     | [b5e8b49c-aa91-4080-b409-eee855b194de] InvoiceAgent started
+2026-03-15 05:36:06 | INFO     | Loaded prompt: invoice
+2026-03-15 05:36:06 | INFO     | [b5e8b49c-aa91-4080-b409-eee855b194de] Calling LLM with prompt: invoice
+2026-03-15 05:36:06 | INFO     | Sending document to Claude: b5e8b49c-aa91-4080-b409-eee855b194de.pdf
+2026-03-15 05:36:22 | WARNING  | [b5e8b49c-aa91-4080-b409-eee855b194de.pdf] High latency: 16.47s (threshold: 15.0s)
+2026-03-15 05:36:22 | DEBUG    | Raw response preview: {
+  "document_type": "invoice",
+  "document_number": "01251",
+  "allocation_number": null,
+  "document_date": "2022-02-26",
+  "invoice_date": null,
+  "supplier_name": "אלום-גלאס פרויקטים",
+  "supplier_address": "רח זכריה 6 תל אביב",
+  "supplier_phone": "050-5326844",
+  "supplier_email": null,
+  "cus
+2026-03-15 05:36:22 | WARNING  | [b5e8b49c-aa91-4080-b409-eee855b194de] LLM latency 16.48s is close to the 15.0s limit
+2026-03-15 05:36:22 | INFO     | [b5e8b49c-aa91-4080-b409-eee855b194de] LLM responded in 16.48s: DOC-20260222-WA0002..pdf
+2026-03-15 05:36:22 | DEBUG    | [b5e8b49c-aa91-4080-b409-eee855b194de] Raw response attempt 1: {
+  "document_type": "invoice",
+  "document_number": "01251",
+  "allocation_number": null,
+  "document_date": "2022-02-26",
+  "invoice_date": null,
+  "supplier_name": "אלום-גלאס פרויקטים",
+  "supplier_address": "רח זכריה 6 תל אביב",
+  "supplier_phone": "050-5326844",
+  "supplier_email": null,
+  "customer_name": "בנסון נ.מ.ג נדל״ן בע״מ",
+  "currency": "ILS",
+  "subtotal": null,
+  "vat_percent": 18.0,
+  "vat_amount": null,
+  "total_amount": 7788.0,
+  "total_discount": null,
+  "total_weight": null,
+  "payment_method": null,
+  "payment_terms": null,
+  "project_site": [],
+  "delivery_note_references": [],
+  "purchase_order_number": null,
+  "extraction_notes": "עוסק מורשה: 053646469. הלקוח הנמען נקרא 'שלהם לקנין ולפסים' - ייתכן שהכוונה לחברת בנסון. הפרטים בטבלה כוללים תיאור 'ניכוי והשקלות' ומספר '01230' אך ללא סכומים בשדות הרלוונטיים. סה\"כ כולל מע\"מ: 7788. הסכום לפני מע\"מ ושדה מע\"מ אינם ברורים בסריקה. איכות הסריקה נמוכה וחלק מהשדות קשים לפענוח.",
+  "line_items": [
+    {
+      "description": "ניכוי והשקלות",
+      "quantity": null,
+      "unit": null,
+      "unit_price": null,
+      "subtotal": null,
+      "discount": null,
+      "serial_number": null,
+      "status": null,
+      "item_date": null
+    },
+    {
+      "description": "01230",
+      "quantity": null,
+      "unit": null,
+      "unit_price": null,
+      "subtotal": null,
+      "discount": null,
+      "serial_number": null,
+      "status": null,
+      "item_date": null
+    }
+  ]
+}
+2026-03-15 05:36:22 | DEBUG    | [b5e8b49c-aa91-4080-b409-eee855b194de] Parsing JSON from response
+2026-03-15 05:36:22 | WARNING  | [b5e8b49c-aa91-4080-b409-eee855b194de] InvoiceModel validation failed: 2 validation errors for InvoiceModel
+line_items.0.quantity
+  Input should be a valid number [type=float_type, input_value=None, input_type=NoneType]
+    For further information visit https://errors.pydantic.dev/2.12/v/float_type
+line_items.1.quantity
+  Input should be a valid number [type=float_type, input_value=None, input_type=NoneType]
+    For further information visit https://errors.pydantic.dev/2.12/v/float_type
+2026-03-15 05:36:22 | WARNING  | [b5e8b49c-aa91-4080-b409-eee855b194de] InvoiceAgent attempt 1 failed: 2 validation errors for InvoiceModel
+line_items.0.quantity
+  Input should be a valid number [type=float_type, input_value=None, input_type=NoneType]
+    For further information visit https://errors.pydantic.dev/2.12/v/float_type
+line_items.1.quantity
+  Input should be a valid number [type=float_type, input_value=None, input_type=NoneType]
+    For further information visit https://errors.pydantic.dev/2.12/v/float_type. Retrying with error context.
+2026-03-15 05:36:22 | INFO     | Loaded prompt: invoice
+2026-03-15 05:36:22 | INFO     | [b5e8b49c-aa91-4080-b409-eee855b194de] Calling LLM with prompt: invoice
+2026-03-15 05:36:22 | INFO     | Sending document to Claude: b5e8b49c-aa91-4080-b409-eee855b194de.pdf
+2026-03-15 05:36:38 | WARNING  | [b5e8b49c-aa91-4080-b409-eee855b194de.pdf] High latency: 15.78s (threshold: 15.0s)
+2026-03-15 05:36:38 | DEBUG    | Raw response preview: {
+  "document_type": "invoice",
+  "document_number": "01251",
+  "allocation_number": null,
+  "document_date": "2022-02-26",
+  "invoice_date": null,
+  "supplier_name": "אלום-גלאס פרויקטים",
+  "supplier_address": "רח זכריה 6 תל אביב",
+  "supplier_phone": "050-5326844",
+  "supplier_email": null,
+  "cus
+2026-03-15 05:36:38 | WARNING  | [b5e8b49c-aa91-4080-b409-eee855b194de] LLM latency 15.79s is close to the 15.0s limit
+2026-03-15 05:36:38 | INFO     | [b5e8b49c-aa91-4080-b409-eee855b194de] LLM responded in 15.79s: DOC-20260222-WA0002..pdf
+2026-03-15 05:36:38 | DEBUG    | [b5e8b49c-aa91-4080-b409-eee855b194de] Raw response attempt 2: {
+  "document_type": "invoice",
+  "document_number": "01251",
+  "allocation_number": null,
+  "document_date": "2022-02-26",
+  "invoice_date": null,
+  "supplier_name": "אלום-גלאס פרויקטים",
+  "supplier_address": "רח זכריה 6 תל אביב",
+  "supplier_phone": "050-5326844",
+  "supplier_email": null,
+  "customer_name": "בנסון נ.מ.ג נדל״ן בע״מ",
+  "currency": "ILS",
+  "subtotal": null,
+  "vat_percent": 18.0,
+  "vat_amount": null,
+  "total_amount": 7788.0,
+  "total_discount": null,
+  "total_weight": null,
+  "payment_method": null,
+  "payment_terms": null,
+  "project_site": [],
+  "delivery_note_references": [],
+  "purchase_order_number": null,
+  "extraction_notes": "Low scan quality. Supplier VAT number (עוסק מורשה) is 053646469. The 'לכבוד' field contains handwritten text that appears to read 'שלהם לקניין ולפסים' - recipient unclear, assumed to be related to בנסון. Line items contain handwritten descriptions: first row appears to read 'זיכוי והשקליות' and second row '01 230' - amounts in the הסכום column are not clearly legible. Total amount 7788 is written in the סה״כ כולל מע״מ field. Subtotal and VAT amount not separately legible. The word 'מקור' with a circled annotation appears near the document number.",
+  "line_items": [
+    {
+      "description": "זיכוי והשקליות",
+      "quantity": 1.0,
+      "unit": null,
+      "unit_price": null,
+      "subtotal": null,
+      "discount": null,
+      "serial_number": null,
+      "status": null,
+      "item_date": null
+    },
+    {
+      "description": "01 230",
+      "quantity": 1.0,
+      "unit": null,
+      "unit_price": null,
+      "subtotal": null,
+      "discount": null,
+      "serial_number": null,
+      "status": null,
+      "item_date": null
+    }
+  ]
+}
+2026-03-15 05:36:38 | DEBUG    | [b5e8b49c-aa91-4080-b409-eee855b194de] Parsing JSON from response
+2026-03-15 05:36:38 | INFO     | [b5e8b49c-aa91-4080-b409-eee855b194de] InvoiceAgent finished in 32.27s after 2 attempt(s)
+2026-03-15 05:36:38 | INFO     | [b5e8b49c-aa91-4080-b409-eee855b194de] extracted — 1 result(s) partial=False
+2026-03-15 05:36:38 | INFO     | [b5e8b49c-aa91-4080-b409-eee855b194de] saved to output — file='DOC-20260222-WA0002..pdf'
+2026-03-15 05:36:38 | INFO     | [b5e8b49c-aa91-4080-b409-eee855b194de] saved to output
+2026-03-15 05:36:38 | INFO     | pipeline finished — processed=1 succeeded=1 manual_review=0 failed=0
+2026-03-15 05:40:34 | INFO     | test_pipeline2 starting — directory=C:\Users\user1\Documents\שעורי תכנות דיני\לפרקטיקום\שינפלד נדלן\SmartParser_Agent\Various_documents
+2026-03-15 05:40:34 | INFO     | Found 1 file(s) in C:\Users\user1\Documents\שעורי תכנות דיני\לפרקטיקום\שינפלד נדלן\SmartParser_Agent\Various_documents
+2026-03-15 05:40:34 | INFO     | [9bc191cd-7c5b-4be5-bcd6-49af74e5a1c4] received: 'DOC-20260222-WA0002..pdf' → C:\Users\user1\Documents\שעורי תכנות דיני\לפרקטיקום\שינפלד נדלן\SmartParser_Agent\shimli_agent\storage\incoming\9bc191cd-7c5b-4be5-bcd6-49af74e5a1c4.pdf
+2026-03-15 05:40:34 | INFO     | scan complete — 1 loaded, 0 skipped
+2026-03-15 05:40:34 | INFO     | pipeline starting — 1 file(s) to process
+2026-03-15 05:40:34 | INFO     | [9bc191cd-7c5b-4be5-bcd6-49af74e5a1c4] starting — file='DOC-20260222-WA0002..pdf'
+2026-03-15 05:40:34 | INFO     | [9bc191cd-7c5b-4be5-bcd6-49af74e5a1c4] Starting normalization: DOC-20260222-WA0002..pdf
+2026-03-15 05:40:34 | INFO     | PDF copied to normalized: C:\Users\user1\Documents\שעורי תכנות דיני\לפרקטיקום\שינפלד נדלן\SmartParser_Agent\shimli_agent\storage\normalized\9bc191cd-7c5b-4be5-bcd6-49af74e5a1c4.pdf
+2026-03-15 05:40:34 | INFO     | [9bc191cd-7c5b-4be5-bcd6-49af74e5a1c4] Normalization complete → C:\Users\user1\Documents\שעורי תכנות דיני\לפרקטיקום\שינפלד נדלן\SmartParser_Agent\shimli_agent\storage\normalized\9bc191cd-7c5b-4be5-bcd6-49af74e5a1c4.pdf
+2026-03-15 05:40:34 | INFO     | [9bc191cd-7c5b-4be5-bcd6-49af74e5a1c4] normalized
+2026-03-15 05:40:34 | INFO     | [9bc191cd-7c5b-4be5-bcd6-49af74e5a1c4] ClassifierAgent started
+2026-03-15 05:40:34 | INFO     | Loaded prompt: classify
+2026-03-15 05:40:34 | INFO     | [9bc191cd-7c5b-4be5-bcd6-49af74e5a1c4] Calling LLM with prompt: classify
+2026-03-15 05:40:34 | INFO     | Sending document to Claude: 9bc191cd-7c5b-4be5-bcd6-49af74e5a1c4.pdf
+2026-03-15 05:40:49 | WARNING  | [9bc191cd-7c5b-4be5-bcd6-49af74e5a1c4.pdf] High latency: 15.16s (threshold: 15.0s)
+2026-03-15 05:40:49 | DEBUG    | Raw response preview: Looking at the document:
+
+**Step 1 – Key indicators:**
+- Header: "חשבונית מס" with number 01251
+- Near the document number, there is a circled handwritten word: "זיכוי" (credit)
+- Contains VAT (מע"מ 18%), total with VAT (סה"כ כולל מע"מ): 7788
+- Positive total amount
+- Handwritten document
+
+**Step 2 
+2026-03-15 05:40:49 | WARNING  | [9bc191cd-7c5b-4be5-bcd6-49af74e5a1c4] LLM latency 15.17s is close to the 15.0s limit
+2026-03-15 05:40:49 | INFO     | [9bc191cd-7c5b-4be5-bcd6-49af74e5a1c4] LLM responded in 15.17s: DOC-20260222-WA0002..pdf
+2026-03-15 05:40:49 | DEBUG    | [9bc191cd-7c5b-4be5-bcd6-49af74e5a1c4] Raw response attempt 1: Looking at the document:
+
+**Step 1 – Key indicators:**
+- Header: "חשבונית מס" with number 01251
+- Near the document number, there is a circled handwritten word: "זיכוי" (credit)
+- Contains VAT (מע"מ 18%), total with VAT (סה"כ כולל מע"מ): 7788
+- Positive total amount
+- Handwritten document
+
+**Step 2 – Eliminate contradicting types:**
+- The word "זיכוי" appears circled near the document number → Rule 9b applies
+- Per Rule 9b: "If the word 'זיכוי' appears anywhere on the document (stamped, circled, written by hand)... classify as credit_note regardless of document structure"
+- The circled annotation near the document number reads "זיכוי" (or very close to it)
+
+**Step 3 – Select best type:**
+Despite the invoice structure and positive total, the circled "זיכוי" annotation overrides per Rule 9b → **credit_note**
+
+{
+  "doc_type": "credit_note",
+  "confidence": 0.91,
+  "reason": "המסמך נושא כותרת חשבונית מס מס' 01251, אך ליד מספר המסמך מופיעה המילה 'זיכוי' בכתב יד מוקף בעיגול. לפי כלל 9ב, המילה 'זיכוי' המופיעה בעיגול בסמוך לכותרת/מספר המסמך מסווגת את המסמך כחשבונית זיכוי, ללא קשר למבנה שאר המסמך. המסמך כולל מע\"מ 18% וסה\"כ כולל מע\"מ 7788 ₪.",
+  "top_candidates": [
+    {"doc_type": "credit_note", "confidence": 0.91},
+    {"doc_type": "invoice", "confidence": 0.07},
+    {"doc_type": "unknown", "confidence": 0.02}
+  ]
+}
+2026-03-15 05:40:49 | DEBUG    | [9bc191cd-7c5b-4be5-bcd6-49af74e5a1c4] Parsing JSON from response
+2026-03-15 05:40:49 | INFO     | [9bc191cd-7c5b-4be5-bcd6-49af74e5a1c4] ClassifierAgent finished in 15.17s after 1 attempt(s)
+2026-03-15 05:40:49 | INFO     | [9bc191cd-7c5b-4be5-bcd6-49af74e5a1c4] classified — type='credit_note' confidence=0.91
+2026-03-15 05:40:49 | INFO     | [9bc191cd-7c5b-4be5-bcd6-49af74e5a1c4] routing type='credit_note' confidence=0.91 file='DOC-20260222-WA0002..pdf'
+2026-03-15 05:40:49 | INFO     | [9bc191cd-7c5b-4be5-bcd6-49af74e5a1c4] CreditNoteAgent started
+2026-03-15 05:40:49 | INFO     | Loaded prompt: credit_note
+2026-03-15 05:40:49 | INFO     | [9bc191cd-7c5b-4be5-bcd6-49af74e5a1c4] Calling LLM with prompt: credit_note
+2026-03-15 05:40:49 | INFO     | Sending document to Claude: 9bc191cd-7c5b-4be5-bcd6-49af74e5a1c4.pdf
+2026-03-15 05:40:56 | INFO     | [9bc191cd-7c5b-4be5-bcd6-49af74e5a1c4.pdf] Claude responded in 7.12s
+2026-03-15 05:40:56 | DEBUG    | Raw response preview: {
+  "document_type": "credit_note",
+  "document_number": "01251",
+  "document_date": "2022-02-26",
+  "source_document_number": "01230",
+  "credit_reason": "זיכוי השקלות",
+  "supplier_name": "אלום-גלאס פרויקטים",
+  "supplier_address": "רח זכריה 6 תל אביב",
+  "supplier_phone": "050-5326844",
+  "custom
+2026-03-15 05:40:56 | INFO     | [9bc191cd-7c5b-4be5-bcd6-49af74e5a1c4] LLM responded in 7.13s: DOC-20260222-WA0002..pdf
+2026-03-15 05:40:56 | DEBUG    | [9bc191cd-7c5b-4be5-bcd6-49af74e5a1c4] Raw response attempt 1: {
+  "document_type": "credit_note",
+  "document_number": "01251",
+  "document_date": "2022-02-26",
+  "source_document_number": "01230",
+  "credit_reason": "זיכוי השקלות",
+  "supplier_name": "אלום-גלאס פרויקטים",
+  "supplier_address": "רח זכריה 6 תל אביב",
+  "supplier_phone": "050-5326844",
+  "customer_name": "בנסון נ.מ.ג נדל״ן בע״מ",
+  "currency": "ILS",
+  "subtotal": null,
+  "vat_percent": 18.0,
+  "vat_amount": null,
+  "total_amount": -7788.00,
+  "payment_method": null,
+  "payment_terms": null,
+  "project_site": [],
+  "extraction_notes": "סכום חולץ כחיובי מהמסמך — הומר לשלילי אוטומטית. subtotal ו-vat_amount לא מופיעים בנפרד — רק סה״כ כולל מע״מ. credit_reason קשה לקריאה בכתב יד — נקרא כ'זיכוי השקלות' לפי הקשר. מספר מקור (source_document_number) נקרא כ-01230 לפי שורת הפרטים בכתב יד. תאריך נקרא 26.2.22.",
+  "line_items": []
+}
+2026-03-15 05:40:56 | DEBUG    | [9bc191cd-7c5b-4be5-bcd6-49af74e5a1c4] Parsing JSON from response
+2026-03-15 05:40:56 | WARNING  | [9bc191cd-7c5b-4be5-bcd6-49af74e5a1c4] CreditNoteModel validation failed: 1 validation error for CreditNoteModel
+line_items
+  Value error, line_items cannot be empty [type=value_error, input_value=[], input_type=list]
+    For further information visit https://errors.pydantic.dev/2.12/v/value_error
+2026-03-15 05:40:56 | WARNING  | [9bc191cd-7c5b-4be5-bcd6-49af74e5a1c4] CreditNoteAgent attempt 1 failed: 1 validation error for CreditNoteModel
+line_items
+  Value error, line_items cannot be empty [type=value_error, input_value=[], input_type=list]
+    For further information visit https://errors.pydantic.dev/2.12/v/value_error. Retrying with error context.
+2026-03-15 05:40:56 | INFO     | Loaded prompt: credit_note
+2026-03-15 05:40:56 | INFO     | [9bc191cd-7c5b-4be5-bcd6-49af74e5a1c4] Calling LLM with prompt: credit_note
+2026-03-15 05:40:56 | INFO     | Sending document to Claude: 9bc191cd-7c5b-4be5-bcd6-49af74e5a1c4.pdf
+2026-03-15 05:41:12 | WARNING  | [9bc191cd-7c5b-4be5-bcd6-49af74e5a1c4.pdf] High latency: 16.02s (threshold: 15.0s)
+2026-03-15 05:41:12 | DEBUG    | Raw response preview: Looking at this document, I can see it's a handwritten tax invoice/credit note from אלום-גלאס פרויקטים. The document has a line items table with handwritten entries. I need to extract line items to avoid the empty line_items error.
+
+The document shows:
+- Document number: 01251
+- Date: 26.2.22 → 2022
+2026-03-15 05:41:12 | WARNING  | [9bc191cd-7c5b-4be5-bcd6-49af74e5a1c4] LLM latency 16.02s is close to the 15.0s limit
+2026-03-15 05:41:12 | INFO     | [9bc191cd-7c5b-4be5-bcd6-49af74e5a1c4] LLM responded in 16.02s: DOC-20260222-WA0002..pdf
+2026-03-15 05:41:12 | DEBUG    | [9bc191cd-7c5b-4be5-bcd6-49af74e5a1c4] Raw response attempt 2: Looking at this document, I can see it's a handwritten tax invoice/credit note from אלום-גלאס פרויקטים. The document has a line items table with handwritten entries. I need to extract line items to avoid the empty line_items error.
+
+The document shows:
+- Document number: 01251
+- Date: 26.2.22 → 2022-02-26
+- "מקור" with circled number that looks like "זכוי" or similar — this is the source document reference
+- The circled annotation near "מקור" appears to read "זכוי" but with "01251" being the current doc number
+- Line items area shows: "זיכוי והשקלות" and "01 230" (which appears to be invoice 01230)
+- Total (סה"כ כולל מע"מ): 7788
+- VAT: 18%
+- The "לכבוד" field: שלום לקניין ולנסים (to Shalom the buyer and Nissim)
+
+The source document number appears to be 01230 written in the line items area.
+
+{
+  "document_type": "credit_note",
+  "document_number": "01251",
+  "document_date": "2022-02-26",
+  "source_document_number": "01230",
+  "credit_reason": "זיכוי והשקלות",
+  "supplier_name": "אלום-גלאס פרויקטים",
+  "supplier_address": "רח זכריה 6 תל אביב",
+  "supplier_phone": "050-5326844",
+  "customer_name": "בנסון נ.מ.ג נדל״ן בע״מ",
+  "currency": "ILS",
+  "subtotal": null,
+  "vat_percent": 18.0,
+  "vat_amount": null,
+  "total_amount": -7788.00,
+  "payment_method": null,
+  "payment_terms": null,
+  "project_site": [],
+  "extraction_notes": "סכום חולץ כחיובי מהמסמך — הומר לשלילי אוטומטית. subtotal ו-vat_amount לא מופיעים בנפרד — רק סה״כ כולל מע״מ. credit_reason קשה לקריאה בכתב יד — נקרא כ'זיכוי והשקלות' לפי הקשר. מספר מסמך מקור 01230 הופיע בשדה פרטים בכתב יד. שם הנמען בשדה לכבוד נקרא כ'שלום לקניין ולנסים' — אינו שם חברה מוכר, לכן customer_name נשאר כברירת מחדל.",
+  "line_items": [
+    {
+      "description": "זיכוי והשקלות — לחשבונית 01230",
+      "quantity": 1.0,
+      "unit": null,
+      "unit_price": -7788.00,
+      "subtotal": -7788.00,
+      "serial_number": null,
+      "status": null
+    }
+  ]
+}
+2026-03-15 05:41:12 | DEBUG    | [9bc191cd-7c5b-4be5-bcd6-49af74e5a1c4] Parsing JSON from response
+2026-03-15 05:41:12 | WARNING  | [9bc191cd-7c5b-4be5-bcd6-49af74e5a1c4] should_reextract=True after max attempts — sending to manual review
+2026-03-15 05:41:12 | INFO     | [9bc191cd-7c5b-4be5-bcd6-49af74e5a1c4] CreditNoteAgent finished in 23.19s after 2 attempt(s)
+2026-03-15 05:41:12 | INFO     | [9bc191cd-7c5b-4be5-bcd6-49af74e5a1c4] extracted — 1 result(s) partial=False
+2026-03-15 05:41:12 | INFO     | [9bc191cd-7c5b-4be5-bcd6-49af74e5a1c4] saved to output — file='DOC-20260222-WA0002..pdf'
+2026-03-15 05:41:12 | INFO     | [9bc191cd-7c5b-4be5-bcd6-49af74e5a1c4] saved to output
+2026-03-15 05:41:12 | INFO     | pipeline finished — processed=1 succeeded=1 manual_review=0 failed=0
+2026-03-15 05:46:36 | INFO     | test_pipeline2 starting — directory=C:\Users\user1\Documents\שעורי תכנות דיני\לפרקטיקום\שינפלד נדלן\SmartParser_Agent\Various_documents
+2026-03-15 05:46:36 | INFO     | Found 1 file(s) in C:\Users\user1\Documents\שעורי תכנות דיני\לפרקטיקום\שינפלד נדלן\SmartParser_Agent\Various_documents
+2026-03-15 05:46:36 | INFO     | [c408e4eb-26ce-4ca2-83a4-757232113f7b] received: 'SI256003927.pdf' → C:\Users\user1\Documents\שעורי תכנות דיני\לפרקטיקום\שינפלד נדלן\SmartParser_Agent\shimli_agent\storage\incoming\c408e4eb-26ce-4ca2-83a4-757232113f7b.pdf
+2026-03-15 05:46:36 | INFO     | scan complete — 1 loaded, 0 skipped
+2026-03-15 05:46:36 | INFO     | pipeline starting — 1 file(s) to process
+2026-03-15 05:46:36 | INFO     | [c408e4eb-26ce-4ca2-83a4-757232113f7b] starting — file='SI256003927.pdf'
+2026-03-15 05:46:36 | INFO     | [c408e4eb-26ce-4ca2-83a4-757232113f7b] Starting normalization: SI256003927.pdf
+2026-03-15 05:46:36 | INFO     | PDF copied to normalized: C:\Users\user1\Documents\שעורי תכנות דיני\לפרקטיקום\שינפלד נדלן\SmartParser_Agent\shimli_agent\storage\normalized\c408e4eb-26ce-4ca2-83a4-757232113f7b.pdf
+2026-03-15 05:46:36 | INFO     | [c408e4eb-26ce-4ca2-83a4-757232113f7b] Normalization complete → C:\Users\user1\Documents\שעורי תכנות דיני\לפרקטיקום\שינפלד נדלן\SmartParser_Agent\shimli_agent\storage\normalized\c408e4eb-26ce-4ca2-83a4-757232113f7b.pdf
+2026-03-15 05:46:36 | INFO     | [c408e4eb-26ce-4ca2-83a4-757232113f7b] normalized
+2026-03-15 05:46:36 | INFO     | [c408e4eb-26ce-4ca2-83a4-757232113f7b] ClassifierAgent started
+2026-03-15 05:46:36 | INFO     | Loaded prompt: classify
+2026-03-15 05:46:36 | INFO     | [c408e4eb-26ce-4ca2-83a4-757232113f7b] Calling LLM with prompt: classify
+2026-03-15 05:46:36 | INFO     | Sending document to Claude: c408e4eb-26ce-4ca2-83a4-757232113f7b.pdf
+2026-03-15 05:47:09 | WARNING  | [c408e4eb-26ce-4ca2-83a4-757232113f7b.pdf] High latency: 32.73s (threshold: 15.0s)
+2026-03-15 05:47:09 | DEBUG    | Raw response preview: {
+  "doc_type": "consolidated_invoice",
+  "confidence": 0.97,
+  "reason": "הדפים הראשונים (1-8) מכילים חשבונית מס מרכזת עם כותרת מפורשת 'חשבונית מס מרכזת SI256003927 - מקור', טבלת פריטים עם מחירים ומע\"מ 18%, וסה\"כ לתשלום 397,199.00 ש\"ח. הדפים הבאים (9 ואילך) מכילים תעודות משלוח פיזיות (SH25007820
+2026-03-15 05:47:09 | WARNING  | [c408e4eb-26ce-4ca2-83a4-757232113f7b] LLM latency 32.78s is close to the 15.0s limit
+2026-03-15 05:47:09 | INFO     | [c408e4eb-26ce-4ca2-83a4-757232113f7b] LLM responded in 32.78s: SI256003927.pdf
+2026-03-15 05:47:09 | DEBUG    | [c408e4eb-26ce-4ca2-83a4-757232113f7b] Raw response attempt 1: {
+  "doc_type": "consolidated_invoice",
+  "confidence": 0.97,
+  "reason": "הדפים הראשונים (1-8) מכילים חשבונית מס מרכזת עם כותרת מפורשת 'חשבונית מס מרכזת SI256003927 - מקור', טבלת פריטים עם מחירים ומע\"מ 18%, וסה\"כ לתשלום 397,199.00 ש\"ח. הדפים הבאים (9 ואילך) מכילים תעודות משלוח פיזיות (SH25007820, SH25007821 ועוד) עם שדות חתימה, שם נהג ואישור לקוח - ללא מחירים. מספר הקצאה: 20251016113033651289088218.",
+  "top_candidates": [
+    {"doc_type": "consolidated_invoice", "confidence": 0.97},
+    {"doc_type": "invoice", "confidence": 0.02},
+    {"doc_type": "unknown", "confidence": 0.01}
+  ]
+}
+2026-03-15 05:47:09 | DEBUG    | [c408e4eb-26ce-4ca2-83a4-757232113f7b] Parsing JSON from response
+2026-03-15 05:47:09 | INFO     | [c408e4eb-26ce-4ca2-83a4-757232113f7b] ClassifierAgent finished in 32.78s after 1 attempt(s)
+2026-03-15 05:47:09 | INFO     | [c408e4eb-26ce-4ca2-83a4-757232113f7b] classified — type='consolidated_invoice' confidence=0.97
+2026-03-15 05:47:09 | INFO     | [c408e4eb-26ce-4ca2-83a4-757232113f7b] routing type='consolidated_invoice' confidence=0.97 file='SI256003927.pdf'
+2026-03-15 05:47:09 | INFO     | [c408e4eb-26ce-4ca2-83a4-757232113f7b] consolidated invoice — starting split
+2026-03-15 05:47:09 | INFO     | [c408e4eb-26ce-4ca2-83a4-757232113f7b] split started — file='SI256003927.pdf' pages=44
+2026-03-15 05:47:09 | INFO     | Loaded prompt: split
+2026-03-15 05:47:09 | INFO     | [c408e4eb-26ce-4ca2-83a4-757232113f7b] Calling LLM with prompt: split
+2026-03-15 05:47:09 | INFO     | Sending document to Claude: c408e4eb-26ce-4ca2-83a4-757232113f7b.pdf
+2026-03-15 05:47:24 | WARNING  | [c408e4eb-26ce-4ca2-83a4-757232113f7b.pdf] Claude request failed – retrying in 2.2s
+2026-03-15 05:47:26 | INFO     | Sending document to Claude: c408e4eb-26ce-4ca2-83a4-757232113f7b.pdf
+2026-03-15 05:47:41 | WARNING  | [c408e4eb-26ce-4ca2-83a4-757232113f7b] primary split failed — LLMConnectionError('C:\\Users\\user1\\Documents\\שעורי תכנות דיני\\לפרקטיקום\\שינפלד נדלן\\SmartParser_Agent\\shimli_agent\\storage\\normalized\\c408e4eb-26ce-4ca2-83a4-757232113f7b.pdf', '[C:\\Users\\user1\\Documents\\שעורי תכנות דיני\\לפרקטיקום\\שינפלד נדלן\\SmartParser_Agent\\shimli_agent\\storage\\normalized\\c408e4eb-26ce-4ca2-83a4-757232113f7b.pdf] Claude transient error: Error code: 429 - {\'type\': \'error\', \'error\': {\'type\': \'rate_limit_error\', \'message\': "This request would exceed your organization\'s rate limit of 30,000 input tokens per minute (org: d7208b48-9c26-4ff4-a9ee-0e8ee503d5e4, model: claude-sonnet-4-6). For details, refer to: https://docs.claude.com/en/api/rate-limits. You can see the response headers for current usage. Please reduce the prompt length or the maximum tokens requested, or try again later. You may also contact sales at https://claude.com/contact-sales to discuss your options for a rate limit increase."}, \'request_id\': \'req_011CZ4BTvi1r2JRb32FwUD7z\'}', code=0)
+2026-03-15 05:47:41 | WARNING  | [c408e4eb-26ce-4ca2-83a4-757232113f7b] falling back to emergency split prompt
+2026-03-15 05:47:41 | INFO     | Loaded prompt: split_emergency
+2026-03-15 05:47:41 | INFO     | [c408e4eb-26ce-4ca2-83a4-757232113f7b] Calling LLM with prompt: split_emergency
+2026-03-15 05:47:41 | INFO     | Sending document to Claude: c408e4eb-26ce-4ca2-83a4-757232113f7b.pdf
+2026-03-15 05:47:56 | WARNING  | [c408e4eb-26ce-4ca2-83a4-757232113f7b.pdf] Claude request failed – retrying in 2.2s
+2026-03-15 05:47:58 | INFO     | Sending document to Claude: c408e4eb-26ce-4ca2-83a4-757232113f7b.pdf
+2026-03-15 05:48:15 | WARNING  | [c408e4eb-26ce-4ca2-83a4-757232113f7b] emergency split failed — LLMConnectionError('C:\\Users\\user1\\Documents\\שעורי תכנות דיני\\לפרקטיקום\\שינפלד נדלן\\SmartParser_Agent\\shimli_agent\\storage\\normalized\\c408e4eb-26ce-4ca2-83a4-757232113f7b.pdf', '[C:\\Users\\user1\\Documents\\שעורי תכנות דיני\\לפרקטיקום\\שינפלד נדלן\\SmartParser_Agent\\shimli_agent\\storage\\normalized\\c408e4eb-26ce-4ca2-83a4-757232113f7b.pdf] Claude transient error: Error code: 429 - {\'type\': \'error\', \'error\': {\'type\': \'rate_limit_error\', \'message\': "This request would exceed your organization\'s rate limit of 30,000 input tokens per minute (org: d7208b48-9c26-4ff4-a9ee-0e8ee503d5e4, model: claude-sonnet-4-6). For details, refer to: https://docs.claude.com/en/api/rate-limits. You can see the response headers for current usage. Please reduce the prompt length or the maximum tokens requested, or try again later. You may also contact sales at https://claude.com/contact-sales to discuss your options for a rate limit increase."}, \'request_id\': \'req_011CZ4BWSceZgjE87iN9h1Qt\'}', code=0)
+2026-03-15 05:48:15 | ERROR    | [c408e4eb-26ce-4ca2-83a4-757232113f7b] split failed — manual required file='SI256003927.pdf' reason='split_failed'
+2026-03-15 05:48:15 | ERROR    | [c408e4eb-26ce-4ca2-83a4-757232113f7b] unexpected error — reason=SplitError("Could not split 'SI256003927.pdf' after primary and emergency attempts.")
+Traceback (most recent call last):
+  File "C:\Users\user1\Documents\שעורי תכנות דיני\לפרקטיקום\שינפלד נדלן\SmartParser_Agent\shimli_agent\pipeline\extraction_pipeline.py", line 159, in _process_one
+    router_result = self._router.route(classification.model, normalized)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user1\Documents\שעורי תכנות דיני\לפרקטיקום\שינפלד נדלן\SmartParser_Agent\shimli_agent\pipeline\agent_router.py", line 154, in route
+    return self._handle_consolidated(reference)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user1\Documents\שעורי תכנות דיני\לפרקטיקום\שינפלד נדלן\SmartParser_Agent\shimli_agent\pipeline\agent_router.py", line 202, in _handle_consolidated
+    split_result: SplitResult = self._splitter.split(reference)
+                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user1\Documents\שעורי תכנות דיני\לפרקטיקום\שינפלד נדלן\SmartParser_Agent\shimli_agent\services\splitter_service.py", line 56, in split
+    raise SplitError(
+services.splitter_service.SplitError: Could not split 'SI256003927.pdf' after primary and emergency attempts.
+2026-03-15 05:48:15 | WARNING  | [c408e4eb-26ce-4ca2-83a4-757232113f7b] copied to manual review — file='SI256003927.pdf' reason='unexpected error: SplitError("Could not split \'SI256003927.pdf\' after primary and emergency attempts.")'
+2026-03-15 05:48:15 | INFO     | pipeline finished — processed=1 succeeded=0 manual_review=1 failed=1
+2026-03-15 08:10:42 | INFO     | test_pipeline2 starting — directory=C:\Users\user1\Documents\שעורי תכנות דיני\לפרקטיקום\שינפלד נדלן\SmartParser_Agent\Various_documents
+2026-03-15 08:10:42 | INFO     | Found 1 file(s) in C:\Users\user1\Documents\שעורי תכנות דיני\לפרקטיקום\שינפלד נדלן\SmartParser_Agent\Various_documents
+2026-03-15 08:10:42 | INFO     | [a84d05b6-3057-4b18-81d5-ba6b0471641f] received: '517419.pdf' → C:\Users\user1\Documents\שעורי תכנות דיני\לפרקטיקום\שינפלד נדלן\SmartParser_Agent\shimli_agent\storage\incoming\a84d05b6-3057-4b18-81d5-ba6b0471641f.pdf
+2026-03-15 08:10:42 | INFO     | scan complete — 1 loaded, 0 skipped
+2026-03-15 08:10:42 | INFO     | pipeline starting — 1 file(s) to process
+2026-03-15 08:10:42 | INFO     | [a84d05b6-3057-4b18-81d5-ba6b0471641f] starting — file='517419.pdf'
+2026-03-15 08:10:42 | INFO     | [a84d05b6-3057-4b18-81d5-ba6b0471641f] Starting normalization: 517419.pdf
+2026-03-15 08:10:42 | INFO     | PDF copied to normalized: C:\Users\user1\Documents\שעורי תכנות דיני\לפרקטיקום\שינפלד נדלן\SmartParser_Agent\shimli_agent\storage\normalized\a84d05b6-3057-4b18-81d5-ba6b0471641f.pdf
+2026-03-15 08:10:42 | INFO     | [a84d05b6-3057-4b18-81d5-ba6b0471641f] Normalization complete → C:\Users\user1\Documents\שעורי תכנות דיני\לפרקטיקום\שינפלד נדלן\SmartParser_Agent\shimli_agent\storage\normalized\a84d05b6-3057-4b18-81d5-ba6b0471641f.pdf
+2026-03-15 08:10:42 | INFO     | [a84d05b6-3057-4b18-81d5-ba6b0471641f] normalized
+2026-03-15 08:10:42 | INFO     | [a84d05b6-3057-4b18-81d5-ba6b0471641f] ClassifierAgent started
+2026-03-15 08:10:42 | INFO     | Loaded prompt: classify
+2026-03-15 08:10:42 | INFO     | [a84d05b6-3057-4b18-81d5-ba6b0471641f] Calling LLM with prompt: classify
+2026-03-15 08:10:42 | INFO     | Sending document to Claude: a84d05b6-3057-4b18-81d5-ba6b0471641f.pdf
+2026-03-15 08:10:49 | INFO     | [a84d05b6-3057-4b18-81d5-ba6b0471641f.pdf] Claude responded in 7.20s
+2026-03-15 08:10:49 | DEBUG    | Raw response preview: {
+  "doc_type": "invoice",
+  "confidence": 0.93,
+  "reason": "כותרת ברורה 'חשבונית מס' עם מספר 517419. מסמך ממוחשב חתום דיגיטלית. טבלת פריטים עם מחירים (קרש אדום), מע\"מ 18%, סה\"כ לתשלום חיובי 4,932 ₪. אזכור תעודות משלוח 21788 בטקסט בלבד — תעודות המשלוח עצמן אינן מופיעות כעמודים נפרדים, לכן אינה מס
+2026-03-15 08:10:49 | INFO     | [a84d05b6-3057-4b18-81d5-ba6b0471641f] LLM responded in 7.20s: 517419.pdf
+2026-03-15 08:10:49 | DEBUG    | [a84d05b6-3057-4b18-81d5-ba6b0471641f] Raw response attempt 1: {
+  "doc_type": "invoice",
+  "confidence": 0.93,
+  "reason": "כותרת ברורה 'חשבונית מס' עם מספר 517419. מסמך ממוחשב חתום דיגיטלית. טבלת פריטים עם מחירים (קרש אדום), מע\"מ 18%, סה\"כ לתשלום חיובי 4,932 ₪. אזכור תעודות משלוח 21788 בטקסט בלבד — תעודות המשלוח עצמן אינן מופיעות כעמודים נפרדים, לכן אינה מסווגת כחשבונית מרכזת.",
+  "top_candidates": [
+    {"doc_type": "invoice", "confidence": 0.93},
+    {"doc_type": "consolidated_invoice", "confidence": 0.05},
+    {"doc_type": "unknown", "confidence": 0.02}
+  ]
+}
+2026-03-15 08:10:49 | DEBUG    | [a84d05b6-3057-4b18-81d5-ba6b0471641f] Parsing JSON from response
+2026-03-15 08:10:49 | INFO     | [a84d05b6-3057-4b18-81d5-ba6b0471641f] ClassifierAgent finished in 7.20s after 1 attempt(s)
+2026-03-15 08:10:49 | INFO     | [a84d05b6-3057-4b18-81d5-ba6b0471641f] classified — type='invoice' confidence=0.93
+2026-03-15 08:10:49 | INFO     | [a84d05b6-3057-4b18-81d5-ba6b0471641f] routing type='invoice' confidence=0.93 file='517419.pdf'
+2026-03-15 08:10:49 | INFO     | [a84d05b6-3057-4b18-81d5-ba6b0471641f] InvoiceAgent started
+2026-03-15 08:10:49 | INFO     | Loaded prompt: invoice
+2026-03-15 08:10:49 | INFO     | [a84d05b6-3057-4b18-81d5-ba6b0471641f] Calling LLM with prompt: invoice
+2026-03-15 08:10:49 | INFO     | Sending document to Claude: a84d05b6-3057-4b18-81d5-ba6b0471641f.pdf
+2026-03-15 08:11:04 | INFO     | [a84d05b6-3057-4b18-81d5-ba6b0471641f.pdf] Claude responded in 14.58s
+2026-03-15 08:11:04 | DEBUG    | Raw response preview: {
+  "document_type": "invoice",
+  "document_number": "517419",
+  "allocation_number": null,
+  "document_date": "2026-02-24",
+  "invoice_date": null,
+  "supplier_name": "טימבר אקספרס בע\"מ",
+  "supplier_address": "נתיב האופן, פארק ראם, ת.ד 6086000, בני עייש 7",
+  "supplier_phone": "08-9515301",
+  "su
+2026-03-15 08:11:04 | WARNING  | [a84d05b6-3057-4b18-81d5-ba6b0471641f] LLM latency 14.59s is close to the 15.0s limit
+2026-03-15 08:11:04 | INFO     | [a84d05b6-3057-4b18-81d5-ba6b0471641f] LLM responded in 14.59s: 517419.pdf
+2026-03-15 08:11:04 | DEBUG    | [a84d05b6-3057-4b18-81d5-ba6b0471641f] Raw response attempt 1: {
+  "document_type": "invoice",
+  "document_number": "517419",
+  "allocation_number": null,
+  "document_date": "2026-02-24",
+  "invoice_date": null,
+  "supplier_name": "טימבר אקספרס בע\"מ",
+  "supplier_address": "נתיב האופן, פארק ראם, ת.ד 6086000, בני עייש 7",
+  "supplier_phone": "08-9515301",
+  "supplier_email": "tal@timber1965.co.il",
+  "customer_name": "בנסון נ.מ.ג נדל\"ן בע\"מ",
+  "currency": "ILS",
+  "subtotal": 4180.00,
+  "vat_percent": 18.0,
+  "vat_amount": 752.34,
+  "total_amount": 4932.00,
+  "total_discount": 0.34,
+  "total_weight": null,
+  "payment_method": null,
+  "payment_terms": "90 + שוטף",
+  "project_site": ["אופקים"],
+  "delivery_note_references": ["21788"],
+  "purchase_order_number": "317522",
+  "extraction_notes": "הנחה של 0.34 ₪ מופיעה כשורה נפרדת. סה\"כ חייב מע\"מ מופיע כ-4,180.00 ₪ לאחר הנחה של 0.34 מתוך 4,179.66. ייתכן שמדובר בהפרשי עיגול. מספר הזמנה 317522 מופיע בהערת אספקה. תאריך אספקה: 29/05/2026.",
+  "line_items": [
+    {
+      "description": "קרש אדום - 4.0x100x50",
+      "quantity": 3.08,
+      "unit": null,
+      "unit_price": 1000.00,
+      "subtotal": 3080.00,
+      "discount": null,
+      "serial_number": "18972539-1",
+      "status": null,
+      "item_date": null
+    },
+    {
+      "description": "קרש אדום - 4x100x50",
+      "quantity": 1.1,
+      "unit": null,
+      "unit_price": 1000.00,
+      "subtotal": 1100.00,
+      "discount": null,
+      "serial_number": "//18972537",
+      "status": null,
+      "item_date": null
+    }
+  ]
+}
+2026-03-15 08:11:04 | DEBUG    | [a84d05b6-3057-4b18-81d5-ba6b0471641f] Parsing JSON from response
+2026-03-15 08:11:04 | INFO     | [a84d05b6-3057-4b18-81d5-ba6b0471641f] Reextraction triggered (attempt 1): הנחה של 0.34 ₪ מופיעה כשורה נפרדת. סה"כ חייב מע"מ מופיע כ-4,180.00 ₪ לאחר הנחה של 0.34 מתוך 4,179.66. ייתכן שמדובר בהפרשי עיגול. מספר הזמנה 317522 מופיע בהערת אספקה. תאריך אספקה: 29/05/2026.
+2026-03-15 08:11:04 | INFO     | Loaded prompt: invoice
+2026-03-15 08:11:04 | INFO     | [a84d05b6-3057-4b18-81d5-ba6b0471641f] Calling LLM with prompt: invoice
+2026-03-15 08:11:04 | INFO     | Sending document to Claude: a84d05b6-3057-4b18-81d5-ba6b0471641f.pdf
+2026-03-15 08:11:21 | WARNING  | [a84d05b6-3057-4b18-81d5-ba6b0471641f.pdf] High latency: 17.38s (threshold: 15.0s)
+2026-03-15 08:11:21 | DEBUG    | Raw response preview: {
+  "document_type": "invoice",
+  "document_number": "517419",
+  "allocation_number": null,
+  "document_date": "2026-02-24",
+  "invoice_date": null,
+  "supplier_name": "טימבר אקספרס בע\"מ",
+  "supplier_address": "נתיב האופן, פארק ראם, ת.ד 6086000, בני עייש",
+  "supplier_phone": "08-9515301",
+  "supp
+2026-03-15 08:11:21 | WARNING  | [a84d05b6-3057-4b18-81d5-ba6b0471641f] LLM latency 17.39s is close to the 15.0s limit
+2026-03-15 08:11:21 | INFO     | [a84d05b6-3057-4b18-81d5-ba6b0471641f] LLM responded in 17.39s: 517419.pdf
+2026-03-15 08:11:21 | DEBUG    | [a84d05b6-3057-4b18-81d5-ba6b0471641f] Raw response attempt 2: {
+  "document_type": "invoice",
+  "document_number": "517419",
+  "allocation_number": null,
+  "document_date": "2026-02-24",
+  "invoice_date": null,
+  "supplier_name": "טימבר אקספרס בע\"מ",
+  "supplier_address": "נתיב האופן, פארק ראם, ת.ד 6086000, בני עייש",
+  "supplier_phone": "08-9515301",
+  "supplier_email": "tal@timber1965.co.il",
+  "customer_name": "בנסון נ.מ.ג נדל\"ן בע\"מ",
+  "currency": "ILS",
+  "subtotal": 4180.00,
+  "vat_percent": 18.0,
+  "vat_amount": 752.34,
+  "total_amount": 4932.00,
+  "total_discount": 0.34,
+  "total_weight": null,
+  "payment_method": null,
+  "payment_terms": "90 + שוטף",
+  "project_site": ["אופקים"],
+  "delivery_note_references": ["21788"],
+  "purchase_order_number": "317522",
+  "extraction_notes": "סה\"כ חייב מע\"מ מופיע כ-4,180.00 ₪ אך סה\"כ אחרי הנחה הוא 4,179.66 ₪. ההנחה היא 0.34 ₪ (לא אחוז אלא סכום קבוע). נראה שהמערכת עיגלה את הסכום החייב במע\"מ ל-4,180.00 ₪. ה-subtotal נלקח מ'סה\"כ חייב מע\"מ' כפי שמופיע בטבלה (4,180.00). תאריך אספקה 29/05/2026 מופיע במסמך. מספר הזמנה 317522 מופיע בהערת אספקה.",
+  "line_items": [
+    {
+      "description": "קרש אדום - 4.0x100x50",
+      "quantity": 3.08,
+      "unit": null,
+      "unit_price": 1000.00,
+      "subtotal": 3080.00,
+      "discount": null,
+      "serial_number": "18972539-1",
+      "status": null,
+      "item_date": null
+    },
+    {
+      "description": "קרש אדום - 4x100x50",
+      "quantity": 1.1,
+      "unit": null,
+      "unit_price": 1000.00,
+      "subtotal": 1100.00,
+      "discount": null,
+      "serial_number": "//18972537",
+      "status": null,
+      "item_date": null
+    },
+    {
+      "description": "הנחה",
+      "quantity": -1.0,
+      "unit": null,
+      "unit_price": 0.34,
+      "subtotal": -0.34,
+      "discount": null,
+      "serial_number": null,
+      "status": null,
+      "item_date": null
+    }
+  ]
+}
+2026-03-15 08:11:21 | DEBUG    | [a84d05b6-3057-4b18-81d5-ba6b0471641f] Parsing JSON from response
+2026-03-15 08:11:21 | INFO     | [a84d05b6-3057-4b18-81d5-ba6b0471641f] InvoiceAgent finished in 32.00s after 2 attempt(s)
+2026-03-15 08:11:21 | INFO     | [a84d05b6-3057-4b18-81d5-ba6b0471641f] extracted — 1 result(s) partial=False
+2026-03-15 08:11:21 | INFO     | [a84d05b6-3057-4b18-81d5-ba6b0471641f] saved to output — file='517419.pdf'
+2026-03-15 08:11:21 | INFO     | [a84d05b6-3057-4b18-81d5-ba6b0471641f] saved to output
+2026-03-15 08:11:21 | INFO     | pipeline finished — processed=1 succeeded=1 manual_review=0 failed=0
+2026-03-15 08:11:21 | INFO     | Excel exported → C:\Users\user1\Documents\שעורי תכנות דיני\לפרקטיקום\שינפלד נדלן\SmartParser_Agent\shimli_agent\output\shimli_2026-03-15_081121.xlsx
+2026-03-15 08:51:06 | INFO     | Found 1 file(s) in C:\Users\user1\AppData\Local\Temp\tmp2223_hpp
+2026-03-15 08:51:06 | INFO     | [04f4b8b0-7f42-4da5-adf2-00dfbe40584a] received: '517419.pdf' → C:\Users\user1\Documents\שעורי תכנות דיני\לפרקטיקום\שינפלד נדלן\SmartParser_Agent\shimli_agent\storage\incoming\04f4b8b0-7f42-4da5-adf2-00dfbe40584a.pdf
+2026-03-15 08:51:06 | INFO     | scan complete — 1 loaded, 0 skipped
+2026-03-15 08:51:06 | INFO     | pipeline starting — 1 file(s) to process
+2026-03-15 08:51:06 | INFO     | [04f4b8b0-7f42-4da5-adf2-00dfbe40584a] starting — file='517419.pdf'
+2026-03-15 08:51:06 | INFO     | [04f4b8b0-7f42-4da5-adf2-00dfbe40584a] Starting normalization: 517419.pdf
+2026-03-15 08:51:06 | INFO     | PDF copied to normalized: C:\Users\user1\Documents\שעורי תכנות דיני\לפרקטיקום\שינפלד נדלן\SmartParser_Agent\shimli_agent\storage\normalized\04f4b8b0-7f42-4da5-adf2-00dfbe40584a.pdf
+2026-03-15 08:51:06 | INFO     | [04f4b8b0-7f42-4da5-adf2-00dfbe40584a] Normalization complete → C:\Users\user1\Documents\שעורי תכנות דיני\לפרקטיקום\שינפלד נדלן\SmartParser_Agent\shimli_agent\storage\normalized\04f4b8b0-7f42-4da5-adf2-00dfbe40584a.pdf
+2026-03-15 08:51:06 | INFO     | [04f4b8b0-7f42-4da5-adf2-00dfbe40584a] normalized
+2026-03-15 08:51:06 | INFO     | [04f4b8b0-7f42-4da5-adf2-00dfbe40584a] ClassifierAgent started
+2026-03-15 08:51:06 | INFO     | Loaded prompt: classify
+2026-03-15 08:51:06 | INFO     | [04f4b8b0-7f42-4da5-adf2-00dfbe40584a] Calling LLM with prompt: classify
+2026-03-15 08:51:06 | INFO     | Sending document to Claude: 04f4b8b0-7f42-4da5-adf2-00dfbe40584a.pdf
+2026-03-15 08:51:13 | INFO     | [04f4b8b0-7f42-4da5-adf2-00dfbe40584a.pdf] Claude responded in 7.39s
+2026-03-15 08:51:13 | DEBUG    | Raw response preview: {
+  "doc_type": "invoice",
+  "confidence": 0.93,
+  "reason": "כותרת ברורה: 'חשבונית מס' מספר 517419. מסמך ממוחשב עם חתום דיגיטלית. מכיל טבלת פריטים עם מחירים (קרש אדום), מע\"מ 18%, הנחה, וסה\"כ לתשלום חיובי של 4,932 ₪. אזכור תעודות משלוח (21788) ומספר הזמנה (317522) בטקסט בלבד — תעודות המשלוח אינן מ
+2026-03-15 08:51:13 | INFO     | [04f4b8b0-7f42-4da5-adf2-00dfbe40584a] LLM responded in 7.39s: 517419.pdf
+2026-03-15 08:51:13 | DEBUG    | [04f4b8b0-7f42-4da5-adf2-00dfbe40584a] Raw response attempt 1: {
+  "doc_type": "invoice",
+  "confidence": 0.93,
+  "reason": "כותרת ברורה: 'חשבונית מס' מספר 517419. מסמך ממוחשב עם חתום דיגיטלית. מכיל טבלת פריטים עם מחירים (קרש אדום), מע\"מ 18%, הנחה, וסה\"כ לתשלום חיובי של 4,932 ₪. אזכור תעודות משלוח (21788) ומספר הזמנה (317522) בטקסט בלבד — תעודות המשלוח אינן מופיעות כעמודים נפרדים, לכן אינה מרכזת.",
+  "top_candidates": [
+    {"doc_type": "invoice", "confidence": 0.93},
+    {"doc_type": "consolidated_invoice", "confidence": 0.05},
+    {"doc_type": "unknown", "confidence": 0.02}
+  ]
+}
+2026-03-15 08:51:13 | DEBUG    | [04f4b8b0-7f42-4da5-adf2-00dfbe40584a] Parsing JSON from response
+2026-03-15 08:51:13 | INFO     | [04f4b8b0-7f42-4da5-adf2-00dfbe40584a] ClassifierAgent finished in 7.39s after 1 attempt(s)
+2026-03-15 08:51:13 | INFO     | [04f4b8b0-7f42-4da5-adf2-00dfbe40584a] classified — type='invoice' confidence=0.93
+2026-03-15 08:51:13 | INFO     | [04f4b8b0-7f42-4da5-adf2-00dfbe40584a] routing type='invoice' confidence=0.93 file='517419.pdf'
+2026-03-15 08:51:13 | INFO     | [04f4b8b0-7f42-4da5-adf2-00dfbe40584a] InvoiceAgent started
+2026-03-15 08:51:13 | INFO     | Loaded prompt: invoice
+2026-03-15 08:51:13 | INFO     | [04f4b8b0-7f42-4da5-adf2-00dfbe40584a] Calling LLM with prompt: invoice
+2026-03-15 08:51:13 | INFO     | Sending document to Claude: 04f4b8b0-7f42-4da5-adf2-00dfbe40584a.pdf
+2026-03-15 08:51:28 | WARNING  | [04f4b8b0-7f42-4da5-adf2-00dfbe40584a.pdf] High latency: 15.11s (threshold: 15.0s)
+2026-03-15 08:51:28 | DEBUG    | Raw response preview: {
+  "document_type": "invoice",
+  "document_number": "517419",
+  "allocation_number": null,
+  "document_date": "2026-02-24",
+  "invoice_date": null,
+  "supplier_name": "טימבר אקספרס בע\"מ",
+  "supplier_address": "נתיב האופן, פארק ראם, ת.ד 6086000, בני עייש 7",
+  "supplier_phone": "08-9515301",
+  "su
+2026-03-15 08:51:28 | WARNING  | [04f4b8b0-7f42-4da5-adf2-00dfbe40584a] LLM latency 15.10s is close to the 15.0s limit
+2026-03-15 08:51:28 | INFO     | [04f4b8b0-7f42-4da5-adf2-00dfbe40584a] LLM responded in 15.10s: 517419.pdf
+2026-03-15 08:51:28 | DEBUG    | [04f4b8b0-7f42-4da5-adf2-00dfbe40584a] Raw response attempt 1: {
+  "document_type": "invoice",
+  "document_number": "517419",
+  "allocation_number": null,
+  "document_date": "2026-02-24",
+  "invoice_date": null,
+  "supplier_name": "טימבר אקספרס בע\"מ",
+  "supplier_address": "נתיב האופן, פארק ראם, ת.ד 6086000, בני עייש 7",
+  "supplier_phone": "08-9515301",
+  "supplier_email": "tal@timber1965.co.il",
+  "customer_name": "בנסון נ.מ.ג נדל\"ן בע\"מ",
+  "currency": "ILS",
+  "subtotal": 4179.66,
+  "vat_percent": 18.0,
+  "vat_amount": 752.34,
+  "total_amount": 4932.00,
+  "total_discount": 0.34,
+  "total_weight": null,
+  "payment_method": null,
+  "payment_terms": "90 + שוטף",
+  "project_site": ["אופקים"],
+  "delivery_note_references": ["21788"],
+  "purchase_order_number": "317522",
+  "extraction_notes": "הנחה של 0.34 ₪ מופיעה כשורה נפרדת. תאריך אספקה: 29/05/2026. מספר הזמנה 317522 מופיע בהערת אספקה. תעודת משלוח 21788 מופיעה בטקסט חופשי. ע.מ. לקוח מופיע כ-516869138, ע.מ. מפיק 516129210.",
+  "line_items": [
+    {
+      "description": "קרש אדום - 4.0x100x50",
+      "quantity": 3.08,
+      "unit": null,
+      "unit_price": 1000.00,
+      "subtotal": 3080.00,
+      "discount": null,
+      "serial_number": "18972539-1",
+      "status": null,
+      "item_date": null
+    },
+    {
+      "description": "קרש אדום - 4x100x50",
+      "quantity": 1.1,
+      "unit": null,
+      "unit_price": 1000.00,
+      "subtotal": 1100.00,
+      "discount": null,
+      "serial_number": "//18972537",
+      "status": null,
+      "item_date": null
+    }
+  ]
+}
+2026-03-15 08:51:28 | DEBUG    | [04f4b8b0-7f42-4da5-adf2-00dfbe40584a] Parsing JSON from response
+2026-03-15 08:51:28 | INFO     | [04f4b8b0-7f42-4da5-adf2-00dfbe40584a] InvoiceAgent finished in 15.11s after 1 attempt(s)
+2026-03-15 08:51:28 | INFO     | [04f4b8b0-7f42-4da5-adf2-00dfbe40584a] extracted — 1 result(s) partial=False
+2026-03-15 08:51:28 | INFO     | [04f4b8b0-7f42-4da5-adf2-00dfbe40584a] saved to output — file='517419.pdf'
+2026-03-15 08:51:28 | INFO     | [04f4b8b0-7f42-4da5-adf2-00dfbe40584a] saved to output
+2026-03-15 08:51:28 | INFO     | pipeline finished — processed=1 succeeded=1 manual_review=0 failed=0
+2026-03-15 09:01:04 | INFO     | Found 1 file(s) in C:\Users\user1\AppData\Local\Temp\tmpuvj5oog6
+2026-03-15 09:01:04 | INFO     | [9076a99a-16b0-4a5b-bbeb-ed6a2f25d9ee] received: '517419.pdf' → C:\Users\user1\Documents\שעורי תכנות דיני\לפרקטיקום\שינפלד נדלן\SmartParser_Agent\shimli_agent\storage\incoming\9076a99a-16b0-4a5b-bbeb-ed6a2f25d9ee.pdf
+2026-03-15 09:01:04 | INFO     | scan complete — 1 loaded, 0 skipped
+2026-03-15 09:01:04 | INFO     | pipeline starting — 1 file(s) to process
+2026-03-15 09:01:04 | INFO     | [9076a99a-16b0-4a5b-bbeb-ed6a2f25d9ee] starting — file='517419.pdf'
+2026-03-15 09:01:04 | INFO     | [9076a99a-16b0-4a5b-bbeb-ed6a2f25d9ee] Starting normalization: 517419.pdf
+2026-03-15 09:01:04 | INFO     | PDF copied to normalized: C:\Users\user1\Documents\שעורי תכנות דיני\לפרקטיקום\שינפלד נדלן\SmartParser_Agent\shimli_agent\storage\normalized\9076a99a-16b0-4a5b-bbeb-ed6a2f25d9ee.pdf
+2026-03-15 09:01:04 | INFO     | [9076a99a-16b0-4a5b-bbeb-ed6a2f25d9ee] Normalization complete → C:\Users\user1\Documents\שעורי תכנות דיני\לפרקטיקום\שינפלד נדלן\SmartParser_Agent\shimli_agent\storage\normalized\9076a99a-16b0-4a5b-bbeb-ed6a2f25d9ee.pdf
+2026-03-15 09:01:04 | INFO     | [9076a99a-16b0-4a5b-bbeb-ed6a2f25d9ee] normalized
+2026-03-15 09:01:04 | INFO     | [9076a99a-16b0-4a5b-bbeb-ed6a2f25d9ee] ClassifierAgent started
+2026-03-15 09:01:04 | INFO     | Loaded prompt: classify
+2026-03-15 09:01:04 | INFO     | [9076a99a-16b0-4a5b-bbeb-ed6a2f25d9ee] Calling LLM with prompt: classify
+2026-03-15 09:01:04 | INFO     | Sending document to Claude: 9076a99a-16b0-4a5b-bbeb-ed6a2f25d9ee.pdf
+2026-03-15 09:01:11 | INFO     | [9076a99a-16b0-4a5b-bbeb-ed6a2f25d9ee.pdf] Claude responded in 7.36s
+2026-03-15 09:01:11 | DEBUG    | Raw response preview: {
+  "doc_type": "invoice",
+  "confidence": 0.95,
+  "reason": "כותרת ברורה 'חשבונית מס' עם מספר 517419. מסמך ממוחשב עם חתום דיגיטלית. מכיל טבלת פריטים עם מחירים (קרש אדום), מע\"מ 18%, הנחה, וסה\"כ לתשלום חיובי של 4,932.00 ₪. אזכור תעודות משלוח 21788 בטקסט בלבד — תעודות המשלוח עצמן אינן מופיעות כעמודי
+2026-03-15 09:01:11 | INFO     | [9076a99a-16b0-4a5b-bbeb-ed6a2f25d9ee] LLM responded in 7.35s: 517419.pdf
+2026-03-15 09:01:11 | DEBUG    | [9076a99a-16b0-4a5b-bbeb-ed6a2f25d9ee] Raw response attempt 1: {
+  "doc_type": "invoice",
+  "confidence": 0.95,
+  "reason": "כותרת ברורה 'חשבונית מס' עם מספר 517419. מסמך ממוחשב עם חתום דיגיטלית. מכיל טבלת פריטים עם מחירים (קרש אדום), מע\"מ 18%, הנחה, וסה\"כ לתשלום חיובי של 4,932.00 ₪. אזכור תעודות משלוח 21788 בטקסט בלבד — תעודות המשלוח עצמן אינן מופיעות כעמודים נפרדים, לכן אינה מרכזת.",
+  "top_candidates": [
+    {"doc_type": "invoice", "confidence": 0.95},
+    {"doc_type": "consolidated_invoice", "confidence": 0.04},
+    {"doc_type": "unknown", "confidence": 0.01}
+  ]
+}
+2026-03-15 09:01:11 | DEBUG    | [9076a99a-16b0-4a5b-bbeb-ed6a2f25d9ee] Parsing JSON from response
+2026-03-15 09:01:11 | INFO     | [9076a99a-16b0-4a5b-bbeb-ed6a2f25d9ee] ClassifierAgent finished in 7.36s after 1 attempt(s)
+2026-03-15 09:01:11 | INFO     | [9076a99a-16b0-4a5b-bbeb-ed6a2f25d9ee] classified — type='invoice' confidence=0.95
+2026-03-15 09:01:11 | INFO     | [9076a99a-16b0-4a5b-bbeb-ed6a2f25d9ee] routing type='invoice' confidence=0.95 file='517419.pdf'
+2026-03-15 09:01:11 | INFO     | [9076a99a-16b0-4a5b-bbeb-ed6a2f25d9ee] InvoiceAgent started
+2026-03-15 09:01:11 | INFO     | Loaded prompt: invoice
+2026-03-15 09:01:11 | INFO     | [9076a99a-16b0-4a5b-bbeb-ed6a2f25d9ee] Calling LLM with prompt: invoice
+2026-03-15 09:01:11 | INFO     | Sending document to Claude: 9076a99a-16b0-4a5b-bbeb-ed6a2f25d9ee.pdf
+2026-03-15 09:01:26 | WARNING  | [9076a99a-16b0-4a5b-bbeb-ed6a2f25d9ee.pdf] High latency: 15.28s (threshold: 15.0s)
+2026-03-15 09:01:26 | DEBUG    | Raw response preview: {
+  "document_type": "invoice",
+  "document_number": "517419",
+  "allocation_number": null,
+  "document_date": "2026-02-24",
+  "invoice_date": null,
+  "supplier_name": "טימבר אקספרס בע\"מ",
+  "supplier_address": "נתיב האופן, פארק ראם, ת.ד 6086000, בני עייש 7",
+  "supplier_phone": "08-9515301",
+  "su
+2026-03-15 09:01:26 | WARNING  | [9076a99a-16b0-4a5b-bbeb-ed6a2f25d9ee] LLM latency 15.29s is close to the 15.0s limit
+2026-03-15 09:01:26 | INFO     | [9076a99a-16b0-4a5b-bbeb-ed6a2f25d9ee] LLM responded in 15.29s: 517419.pdf
+2026-03-15 09:01:26 | DEBUG    | [9076a99a-16b0-4a5b-bbeb-ed6a2f25d9ee] Raw response attempt 1: {
+  "document_type": "invoice",
+  "document_number": "517419",
+  "allocation_number": null,
+  "document_date": "2026-02-24",
+  "invoice_date": null,
+  "supplier_name": "טימבר אקספרס בע\"מ",
+  "supplier_address": "נתיב האופן, פארק ראם, ת.ד 6086000, בני עייש 7",
+  "supplier_phone": "08-9515301",
+  "supplier_email": "tal@timber1965.co.il",
+  "customer_name": "בנסון נ.מ.ג נדל\"ן בע\"מ",
+  "currency": "ILS",
+  "subtotal": 4180.00,
+  "vat_percent": 18.0,
+  "vat_amount": 752.34,
+  "total_amount": 4932.00,
+  "total_discount": 0.34,
+  "total_weight": null,
+  "payment_method": null,
+  "payment_terms": "90 + שוטף",
+  "project_site": ["אופקים"],
+  "delivery_note_references": ["21788"],
+  "purchase_order_number": "317522",
+  "extraction_notes": "הנחה של 0.34 ₪ מופיעה כשורה נפרדת — ייתכן שמדובר בהפרשי עיגול. סה\"כ חייב מע\"מ מופיע כ-4,180.00 ₪ (לאחר הנחה של 0.34 מתוך 4,179.66 מעוגל). תאריך אספקה: 29/05/2026. מספר הזמנה 317522 מופיע בשדה 'ע\"ס הזמנות'.",
+  "line_items": [
+    {
+      "description": "קרש אדום - 4.0x100x50",
+      "quantity": 3.08,
+      "unit": null,
+      "unit_price": 1000.00,
+      "subtotal": 3080.00,
+      "discount": null,
+      "serial_number": "18972539-1",
+      "status": null,
+      "item_date": null
+    },
+    {
+      "description": "קרש אדום - 4x100x50",
+      "quantity": 1.1,
+      "unit": null,
+      "unit_price": 1000.00,
+      "subtotal": 1100.00,
+      "discount": null,
+      "serial_number": "//18972537",
+      "status": null,
+      "item_date": null
+    }
+  ]
+}
+2026-03-15 09:01:26 | DEBUG    | [9076a99a-16b0-4a5b-bbeb-ed6a2f25d9ee] Parsing JSON from response
+2026-03-15 09:01:26 | INFO     | [9076a99a-16b0-4a5b-bbeb-ed6a2f25d9ee] Reextraction triggered (attempt 1): הנחה של 0.34 ₪ מופיעה כשורה נפרדת — ייתכן שמדובר בהפרשי עיגול. סה"כ חייב מע"מ מופיע כ-4,180.00 ₪ (לאחר הנחה של 0.34 מתוך 4,179.66 מעוגל). תאריך אספקה: 29/05/2026. מספר הזמנה 317522 מופיע בשדה 'ע"ס הזמנות'.
+2026-03-15 09:01:26 | INFO     | Loaded prompt: invoice
+2026-03-15 09:01:26 | INFO     | [9076a99a-16b0-4a5b-bbeb-ed6a2f25d9ee] Calling LLM with prompt: invoice
+2026-03-15 09:01:26 | INFO     | Sending document to Claude: 9076a99a-16b0-4a5b-bbeb-ed6a2f25d9ee.pdf
+2026-03-15 09:01:46 | WARNING  | [9076a99a-16b0-4a5b-bbeb-ed6a2f25d9ee.pdf] High latency: 20.26s (threshold: 15.0s)
+2026-03-15 09:01:46 | DEBUG    | Raw response preview: {
+  "document_type": "invoice",
+  "document_number": "517419",
+  "allocation_number": null,
+  "document_date": "2026-02-24",
+  "invoice_date": null,
+  "supplier_name": "טימבר אקספרס בע\"מ",
+  "supplier_address": "נתיב האופן, פארק ראם, בני עייש, ת.ד 6086000",
+  "supplier_phone": "08-9515301",
+  "supp
+2026-03-15 09:01:46 | WARNING  | [9076a99a-16b0-4a5b-bbeb-ed6a2f25d9ee] LLM latency 20.28s is close to the 15.0s limit
+2026-03-15 09:01:46 | INFO     | [9076a99a-16b0-4a5b-bbeb-ed6a2f25d9ee] LLM responded in 20.28s: 517419.pdf
+2026-03-15 09:01:46 | DEBUG    | [9076a99a-16b0-4a5b-bbeb-ed6a2f25d9ee] Raw response attempt 2: {
+  "document_type": "invoice",
+  "document_number": "517419",
+  "allocation_number": null,
+  "document_date": "2026-02-24",
+  "invoice_date": null,
+  "supplier_name": "טימבר אקספרס בע\"מ",
+  "supplier_address": "נתיב האופן, פארק ראם, בני עייש, ת.ד 6086000",
+  "supplier_phone": "08-9515301",
+  "supplier_email": "tal@timber1965.co.il",
+  "customer_name": "בנסון נ.מ.ג נדל\"ן בע\"מ",
+  "currency": "ILS",
+  "subtotal": 4180.00,
+  "vat_percent": 18.0,
+  "vat_amount": 752.34,
+  "total_amount": 4932.00,
+  "total_discount": 0.34,
+  "total_weight": null,
+  "payment_method": null,
+  "payment_terms": "90 + שוטף",
+  "project_site": ["אופקים"],
+  "delivery_note_references": ["21788"],
+  "purchase_order_number": "317522",
+  "extraction_notes": "סה\"כ אחרי הנחה מופיע כ-4,179.66 ₪, אך סה\"כ חייב מע\"מ מופיע כ-4,180.00 ₪ — הפרש של 0.34 ₪ שהוא גם סכום ההנחה. ייתכן שמדובר בהפרשי עיגול: הסכום לפני הנחה הוא 4,180.00 ₪, ההנחה 0.34 ₪ מורידה אותו ל-4,179.66 ₪, אך בסיס המע\"מ חושב על 4,180.00 ₪. המע\"מ (752.34 ₪) + 4,180.00 = 4,932.00 ₪ תואם לסה\"כ לתשלום. תאריך אספקה 29/05/2026 מופיע בדף — ייתכן שגויים (שנה עתידית רחוקה, ייתכן OCR שגוי מ-29/05/2026). מספר הזמנה 317522 נלקח מהערת 'ע\"ס הזמנות 317522'. נהג: חמודה. תעודת משלוח 21788.",
+  "line_items": [
+    {
+      "description": "קרש אדום - 4.0x100x50",
+      "quantity": 3.08,
+      "unit": null,
+      "unit_price": 1000.00,
+      "subtotal": 3080.00,
+      "discount": null,
+      "serial_number": "18972539-1",
+      "status": null,
+      "item_date": null
+    },
+    {
+      "description": "קרש אדום - 4x100x50",
+      "quantity": 1.1,
+      "unit": null,
+      "unit_price": 1000.00,
+      "subtotal": 1100.00,
+      "discount": null,
+      "serial_number": "//18972537",
+      "status": null,
+      "item_date": null
+    },
+    {
+      "description": "הנחה",
+      "quantity": -1.0,
+      "unit": null,
+      "unit_price": 0.34,
+      "subtotal": -0.34,
+      "discount": null,
+      "serial_number": null,
+      "status": null,
+      "item_date": null
+    }
+  ]
+}
+2026-03-15 09:01:46 | DEBUG    | [9076a99a-16b0-4a5b-bbeb-ed6a2f25d9ee] Parsing JSON from response
+2026-03-15 09:01:46 | WARNING  | [9076a99a-16b0-4a5b-bbeb-ed6a2f25d9ee] should_reextract=True after max attempts — sending to manual review
+2026-03-15 09:01:46 | INFO     | [9076a99a-16b0-4a5b-bbeb-ed6a2f25d9ee] InvoiceAgent finished in 35.56s after 2 attempt(s)
+2026-03-15 09:01:46 | INFO     | [9076a99a-16b0-4a5b-bbeb-ed6a2f25d9ee] extracted — 1 result(s) partial=False
+2026-03-15 09:01:46 | INFO     | [9076a99a-16b0-4a5b-bbeb-ed6a2f25d9ee] saved to output — file='517419.pdf'
+2026-03-15 09:01:46 | INFO     | [9076a99a-16b0-4a5b-bbeb-ed6a2f25d9ee] saved to output
+2026-03-15 09:01:46 | INFO     | pipeline finished — processed=1 succeeded=1 manual_review=0 failed=0
+2026-03-15 09:01:47 | INFO     | Excel exported → C:\Users\user1\Documents\שעורי תכנות דיני\לפרקטיקום\שינפלד נדלן\SmartParser_Agent\shimli_agent\output\shimli_2026-03-15_090146.xlsx
+2026-03-15 09:03:22 | INFO     | test_pipeline2 starting — directory=C:\Users\user1\Documents\שעורי תכנות דיני\לפרקטיקום\שינפלד נדלן\SmartParser_Agent\Various_documents
+2026-03-15 09:03:22 | INFO     | Found 1 file(s) in C:\Users\user1\Documents\שעורי תכנות דיני\לפרקטיקום\שינפלד נדלן\SmartParser_Agent\Various_documents
+2026-03-15 09:03:22 | INFO     | [3a940a80-f8b8-4b40-b02a-3832bf6497a5] received: '517419.pdf' → C:\Users\user1\Documents\שעורי תכנות דיני\לפרקטיקום\שינפלד נדלן\SmartParser_Agent\shimli_agent\storage\incoming\3a940a80-f8b8-4b40-b02a-3832bf6497a5.pdf
+2026-03-15 09:03:22 | INFO     | scan complete — 1 loaded, 0 skipped
+2026-03-15 09:03:22 | INFO     | pipeline starting — 1 file(s) to process
+2026-03-15 09:03:22 | INFO     | [3a940a80-f8b8-4b40-b02a-3832bf6497a5] starting — file='517419.pdf'
+2026-03-15 09:03:22 | INFO     | [3a940a80-f8b8-4b40-b02a-3832bf6497a5] Starting normalization: 517419.pdf
+2026-03-15 09:03:22 | INFO     | PDF copied to normalized: C:\Users\user1\Documents\שעורי תכנות דיני\לפרקטיקום\שינפלד נדלן\SmartParser_Agent\shimli_agent\storage\normalized\3a940a80-f8b8-4b40-b02a-3832bf6497a5.pdf
+2026-03-15 09:03:22 | INFO     | [3a940a80-f8b8-4b40-b02a-3832bf6497a5] Normalization complete → C:\Users\user1\Documents\שעורי תכנות דיני\לפרקטיקום\שינפלד נדלן\SmartParser_Agent\shimli_agent\storage\normalized\3a940a80-f8b8-4b40-b02a-3832bf6497a5.pdf
+2026-03-15 09:03:22 | INFO     | [3a940a80-f8b8-4b40-b02a-3832bf6497a5] normalized
+2026-03-15 09:03:22 | INFO     | [3a940a80-f8b8-4b40-b02a-3832bf6497a5] ClassifierAgent started
+2026-03-15 09:03:22 | INFO     | Loaded prompt: classify
+2026-03-15 09:03:22 | INFO     | [3a940a80-f8b8-4b40-b02a-3832bf6497a5] Calling LLM with prompt: classify
+2026-03-15 09:03:22 | INFO     | Sending document to Claude: 3a940a80-f8b8-4b40-b02a-3832bf6497a5.pdf
+2026-03-15 09:03:29 | INFO     | [3a940a80-f8b8-4b40-b02a-3832bf6497a5.pdf] Claude responded in 7.39s
+2026-03-15 09:03:29 | DEBUG    | Raw response preview: {
+  "doc_type": "invoice",
+  "confidence": 0.93,
+  "reason": "כותרת ברורה 'חשבונית מס' עם מספר 517419. מסמך ממוחשב עם חתום דיגיטלית. מכיל טבלת פריטים עם מחירים (קרש אדום), מע\"מ 18%, הנחה, וסה\"כ לתשלום חיובי של 4,932 ₪. אזכור תעודות משלוח מספר 21788 בטקסט בלבד — תעודות המשלוח עצמן אינן מופיעות כעמו
+2026-03-15 09:03:29 | INFO     | [3a940a80-f8b8-4b40-b02a-3832bf6497a5] LLM responded in 7.40s: 517419.pdf
+2026-03-15 09:03:29 | DEBUG    | [3a940a80-f8b8-4b40-b02a-3832bf6497a5] Raw response attempt 1: {
+  "doc_type": "invoice",
+  "confidence": 0.93,
+  "reason": "כותרת ברורה 'חשבונית מס' עם מספר 517419. מסמך ממוחשב עם חתום דיגיטלית. מכיל טבלת פריטים עם מחירים (קרש אדום), מע\"מ 18%, הנחה, וסה\"כ לתשלום חיובי של 4,932 ₪. אזכור תעודות משלוח מספר 21788 בטקסט בלבד — תעודות המשלוח עצמן אינן מופיעות כעמודים נפרדים, לכן אינה מסווגת כמרכזת.",
+  "top_candidates": [
+    {"doc_type": "invoice", "confidence": 0.93},
+    {"doc_type": "consolidated_invoice", "confidence": 0.05},
+    {"doc_type": "unknown", "confidence": 0.02}
+  ]
+}
+2026-03-15 09:03:29 | DEBUG    | [3a940a80-f8b8-4b40-b02a-3832bf6497a5] Parsing JSON from response
+2026-03-15 09:03:29 | INFO     | [3a940a80-f8b8-4b40-b02a-3832bf6497a5] ClassifierAgent finished in 7.41s after 1 attempt(s)
+2026-03-15 09:03:29 | INFO     | [3a940a80-f8b8-4b40-b02a-3832bf6497a5] classified — type='invoice' confidence=0.93
+2026-03-15 09:03:29 | INFO     | [3a940a80-f8b8-4b40-b02a-3832bf6497a5] routing type='invoice' confidence=0.93 file='517419.pdf'
+2026-03-15 09:03:29 | INFO     | [3a940a80-f8b8-4b40-b02a-3832bf6497a5] InvoiceAgent started
+2026-03-15 09:03:29 | INFO     | Loaded prompt: invoice
+2026-03-15 09:03:29 | INFO     | [3a940a80-f8b8-4b40-b02a-3832bf6497a5] Calling LLM with prompt: invoice
+2026-03-15 09:03:29 | INFO     | Sending document to Claude: 3a940a80-f8b8-4b40-b02a-3832bf6497a5.pdf
+2026-03-15 09:03:44 | INFO     | [3a940a80-f8b8-4b40-b02a-3832bf6497a5.pdf] Claude responded in 14.53s
+2026-03-15 09:03:44 | DEBUG    | Raw response preview: {
+  "document_type": "invoice",
+  "document_number": "517419",
+  "allocation_number": null,
+  "document_date": "2026-02-24",
+  "invoice_date": null,
+  "supplier_name": "טימבר אקספרס בע\"מ",
+  "supplier_address": "נתיב האופן, פארק ראם, ת.ד 6086000",
+  "supplier_phone": "08-9515301",
+  "supplier_email
+2026-03-15 09:03:44 | WARNING  | [3a940a80-f8b8-4b40-b02a-3832bf6497a5] LLM latency 14.53s is close to the 15.0s limit
+2026-03-15 09:03:44 | INFO     | [3a940a80-f8b8-4b40-b02a-3832bf6497a5] LLM responded in 14.53s: 517419.pdf
+2026-03-15 09:03:44 | DEBUG    | [3a940a80-f8b8-4b40-b02a-3832bf6497a5] Raw response attempt 1: {
+  "document_type": "invoice",
+  "document_number": "517419",
+  "allocation_number": null,
+  "document_date": "2026-02-24",
+  "invoice_date": null,
+  "supplier_name": "טימבר אקספרס בע\"מ",
+  "supplier_address": "נתיב האופן, פארק ראם, ת.ד 6086000",
+  "supplier_phone": "08-9515301",
+  "supplier_email": "tal@timber1965.co.il",
+  "customer_name": "בנסון נ.מ.ג נדל\"ן בע\"מ",
+  "currency": "ILS",
+  "subtotal": 4179.66,
+  "vat_percent": 18.0,
+  "vat_amount": 752.34,
+  "total_amount": 4932.00,
+  "total_discount": 0.34,
+  "total_weight": null,
+  "payment_method": null,
+  "payment_terms": "90 + שוטף",
+  "project_site": ["אופקים"],
+  "delivery_note_references": ["21788"],
+  "purchase_order_number": "317522",
+  "extraction_notes": "הנחה של 0.34 ₪ מופיעה כערך קטן מאוד — ייתכן שמדובר בהפרשי עיגול. תאריך אספקה 29/05/2026 מופיע במסמך. ע.מ. לקוח מופיע כ-516869138 ומספר ע.מ. של המסמך הוא 516129210.",
+  "line_items": [
+    {
+      "description": "קרש אדום - 4.0x100x50",
+      "quantity": 3.08,
+      "unit": null,
+      "unit_price": 1000.00,
+      "subtotal": 3080.00,
+      "discount": null,
+      "serial_number": "18972539-1",
+      "status": null,
+      "item_date": null
+    },
+    {
+      "description": "קרש אדום - 4x100x50",
+      "quantity": 1.1,
+      "unit": null,
+      "unit_price": 1000.00,
+      "subtotal": 1100.00,
+      "discount": null,
+      "serial_number": "//18972537",
+      "status": null,
+      "item_date": null
+    }
+  ]
+}
+2026-03-15 09:03:44 | DEBUG    | [3a940a80-f8b8-4b40-b02a-3832bf6497a5] Parsing JSON from response
+2026-03-15 09:03:44 | INFO     | [3a940a80-f8b8-4b40-b02a-3832bf6497a5] Reextraction triggered (attempt 1): הנחה של 0.34 ₪ מופיעה כערך קטן מאוד — ייתכן שמדובר בהפרשי עיגול. תאריך אספקה 29/05/2026 מופיע במסמך. ע.מ. לקוח מופיע כ-516869138 ומספר ע.מ. של המסמך הוא 516129210.
+2026-03-15 09:03:44 | INFO     | Loaded prompt: invoice
+2026-03-15 09:03:44 | INFO     | [3a940a80-f8b8-4b40-b02a-3832bf6497a5] Calling LLM with prompt: invoice
+2026-03-15 09:03:44 | INFO     | Sending document to Claude: 3a940a80-f8b8-4b40-b02a-3832bf6497a5.pdf
+2026-03-15 09:04:02 | WARNING  | [3a940a80-f8b8-4b40-b02a-3832bf6497a5.pdf] High latency: 17.81s (threshold: 15.0s)
+2026-03-15 09:04:02 | DEBUG    | Raw response preview: {
+  "document_type": "invoice",
+  "document_number": "517419",
+  "allocation_number": null,
+  "document_date": "2026-02-24",
+  "invoice_date": null,
+  "supplier_name": "טימבר אקספרס בע\"מ",
+  "supplier_address": "נתיב האופן, פארק ראם, ת.ד 6086000, בני עייש",
+  "supplier_phone": "08-9515301",
+  "supp
+2026-03-15 09:04:02 | WARNING  | [3a940a80-f8b8-4b40-b02a-3832bf6497a5] LLM latency 17.82s is close to the 15.0s limit
+2026-03-15 09:04:02 | INFO     | [3a940a80-f8b8-4b40-b02a-3832bf6497a5] LLM responded in 17.82s: 517419.pdf
+2026-03-15 09:04:02 | DEBUG    | [3a940a80-f8b8-4b40-b02a-3832bf6497a5] Raw response attempt 2: {
+  "document_type": "invoice",
+  "document_number": "517419",
+  "allocation_number": null,
+  "document_date": "2026-02-24",
+  "invoice_date": null,
+  "supplier_name": "טימבר אקספרס בע\"מ",
+  "supplier_address": "נתיב האופן, פארק ראם, ת.ד 6086000, בני עייש",
+  "supplier_phone": "08-9515301",
+  "supplier_email": "tal@timber1965.co.il",
+  "customer_name": "בנסון נ.מ.ג נדל\"ן בע\"מ",
+  "currency": "ILS",
+  "subtotal": 4180.00,
+  "vat_percent": 18.0,
+  "vat_amount": 752.34,
+  "total_amount": 4932.00,
+  "total_discount": 0.34,
+  "total_weight": null,
+  "payment_method": null,
+  "payment_terms": "90 + שוטף",
+  "project_site": ["אופקים"],
+  "delivery_note_references": ["21788"],
+  "purchase_order_number": "317522",
+  "extraction_notes": "הנחה של 0.34 ₪ היא סכום קטן מאוד — ייתכן שמדובר בהפרשי עיגול. סה\"כ חייב מע\"מ מופיע כ-4,180.00 ₪ (לאחר הנחה של 0.34 מתוך 4,180.00 לפני הנחה — כלומר סה\"כ לפני הנחה הוא 4,180.34 והנחה מביאה ל-4,179.66, אולם בשדה 'סה\"כ חייב מע\"מ' מופיע 4,180.00 — הפרש של עיגול). תאריך אספקה 29/05/2026 מופיע במסמך. ע.מ. לקוח: 516869138, ע.מ. מסמך: 516129210. מספר הזמנה 317522 מופיע בהערת אספקה.",
+  "line_items": [
+    {
+      "description": "קרש אדום - 4.0x100x50",
+      "quantity": 3.08,
+      "unit": null,
+      "unit_price": 1000.00,
+      "subtotal": 3080.00,
+      "discount": null,
+      "serial_number": "18972539-1",
+      "status": null,
+      "item_date": null
+    },
+    {
+      "description": "קרש אדום - 4x100x50",
+      "quantity": 1.1,
+      "unit": null,
+      "unit_price": 1000.00,
+      "subtotal": 1100.00,
+      "discount": null,
+      "serial_number": "//18972537",
+      "status": null,
+      "item_date": null
+    }
+  ]
+}
+2026-03-15 09:04:02 | DEBUG    | [3a940a80-f8b8-4b40-b02a-3832bf6497a5] Parsing JSON from response
+2026-03-15 09:04:02 | WARNING  | [3a940a80-f8b8-4b40-b02a-3832bf6497a5] should_reextract=True after max attempts — sending to manual review
+2026-03-15 09:04:02 | INFO     | [3a940a80-f8b8-4b40-b02a-3832bf6497a5] InvoiceAgent finished in 32.34s after 2 attempt(s)
+2026-03-15 09:04:02 | INFO     | [3a940a80-f8b8-4b40-b02a-3832bf6497a5] extracted — 1 result(s) partial=False
+2026-03-15 09:04:02 | INFO     | [3a940a80-f8b8-4b40-b02a-3832bf6497a5] saved to output — file='517419.pdf'
+2026-03-15 09:04:02 | INFO     | [3a940a80-f8b8-4b40-b02a-3832bf6497a5] saved to output
+2026-03-15 09:04:02 | INFO     | pipeline finished — processed=1 succeeded=1 manual_review=0 failed=0
+2026-03-15 09:04:02 | INFO     | Excel exported → C:\Users\user1\Documents\שעורי תכנות דיני\לפרקטיקום\שינפלד נדלן\SmartParser_Agent\shimli_agent\output\shimli_2026-03-15_090402.xlsx

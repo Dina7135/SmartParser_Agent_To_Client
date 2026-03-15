@@ -22,11 +22,12 @@ such as "tax_document", "payment_invoice", or "billing_document".
 
 **consolidated_invoice – חשבונית מס מרכזת:**
 - Header may contain: חשבונית מס מרכזת / חשבונית מרכזת
-- OR: document aggregates multiple delivery notes even without the word "מרכזת"
-  (e.g. "חשבונית מס עבור תעודות משלוח", references to many delivery note numbers,
-  or delivery notes appear as subsequent pages)
+- OR: document physically contains delivery notes as separate pages
+  (delivery notes appear as subsequent pages after the invoice summary)
 - First pages contain invoice summary with VAT and total
 - Subsequent pages contain the underlying delivery notes
+- Important: mere reference to delivery note numbers in text is NOT sufficient
+  to classify as consolidated_invoice
 - Must be split into two separate documents for processing
 
 **credit_note – חשבונית זיכוי:**
@@ -83,14 +84,14 @@ Before choosing the final document type, follow these three steps:
 - Are there prices and VAT present?
 - Is the total amount positive or negative?
 - Are there delivery note indicators (signature fields, driver name, no prices)?
-- Does the document aggregate multiple delivery notes?
+- Do delivery notes physically appear as separate pages in this document?
 
 **Step 2 – Eliminate contradicting types:**
 - If VAT is present → eliminate delivery_note and receipt
 - If total is negative → eliminate invoice, delivery_note, receipt
 - If no prices at all → eliminate invoice, credit_note
 - If payment confirmation only → eliminate invoice, delivery_note, credit_note
-- If aggregates delivery notes → eliminate invoice, prefer consolidated_invoice
+- If delivery notes physically present as subsequent pages → prefer consolidated_invoice
 
 **Step 3 – Select the best matching type from the remaining candidates.**
 
@@ -101,9 +102,19 @@ The first page determines the document type.
 Use subsequent pages only as supporting evidence, never as override.
 
 ### Rule 2 – consolidated_invoice takes priority over invoice
-If the header contains "מרכזת" OR the document aggregates multiple delivery notes
-(references many delivery note numbers, or delivery notes appear as subsequent pages):
+If the header contains "מרכזת" OR delivery notes physically appear as subsequent
+pages within the document:
 - Classify as consolidated_invoice, not invoice
+
+### Rule 2b – אזכור תעודות משלוח אינו מספיק לסיווג כמרכזת
+אם החשבונית מזכירה מספרי תעודות משלוח בטקסט בלבד
+(למשל "ע"ס תעודות משלוח" או "לפי הזמנה X"),
+אך תעודות המשלוח עצמן אינן מופיעות כעמודים נפרדים במסמך —
+סווג כ-invoice, לא כ-consolidated_invoice.
+
+חשבונית מרכזת אמיתית חייבת לקיים את שני התנאים:
+1. מכילה סיכום כספי עם מע"מ וסה"כ
+2. מכילה את תעודות המשלוח עצמן כעמודים נוספים
 
 ### Rule 3 – credit_note takes priority when totals are negative
 If the document structure resembles an invoice but totals are negative
@@ -146,6 +157,14 @@ If the word "זיכוי" appears anywhere on the document
 - The word "זיכוי" overrides all other indicators
 - Even if the document has positive amounts, the word "זיכוי" is definitive
 
+Special attention — circled or annotated text near document number:
+Scan carefully for any circled word, rubber stamp, or handwritten annotation
+appearing near the document number, header, or top of the document.
+If the circled or annotated text reads "זיכוי" or resembles it
+(even with OCR distortion: זכוי / זיכוי / זכוי / CREDIT):
+- Classify immediately as credit_note
+- Do not let the invoice structure override this signal
+- Note the annotation in reason
 
 ### Rule 10 – Multilingual and abbreviated headers
 Headers may appear in Hebrew, English, or both, and may be abbreviated:
@@ -170,7 +189,8 @@ If you encounter a document type not covered by these rules:
 When multiple indicators appear, apply this priority order:
 1. Document header (highest priority)
 2. Word "זיכוי" anywhere on document → credit_note
-3. "מרכזת" keyword or aggregated delivery notes → consolidated_invoice
+3. "מרכזת" keyword OR delivery notes physically present as subsequent pages → consolidated_invoice
+   (mere reference to delivery note numbers in text is NOT sufficient)
 4. Negative totals or זיכוי markers → credit_note
 5. Financial totals with VAT + positive total → invoice
 6. Payment confirmation → receipt
@@ -189,6 +209,7 @@ Focus only on:
 1. Document header and title
 2. Presence or absence of prices, VAT, totals and their sign (positive/negative)
 3. Key visual cues (signature fields, allocation numbers, driver name, "מרכזת")
+4. Whether delivery notes physically appear as separate pages
 Ignore long item tables unless needed to determine presence of prices or quantities.
 
 ## Output Format
@@ -232,7 +253,7 @@ Example 2 – חשבונית מס מרכזת:
 {
   "doc_type": "consolidated_invoice",
   "confidence": 0.95,
-  "reason": "כותרת חשבונית מס מרכזת. הדפים הראשונים מכילים סיכום עם מע\"מ וסה\"כ. הדפים הבאים מכילים תעודות משלוח",
+  "reason": "כותרת חשבונית מס מרכזת. הדפים הראשונים מכילים סיכום עם מע\"מ וסה\"כ. הדפים הבאים מכילים תעודות משלוח פיזית",
   "top_candidates": [
     {"doc_type": "consolidated_invoice", "confidence": 0.95},
     {"doc_type": "invoice", "confidence": 0.04},
@@ -240,14 +261,14 @@ Example 2 – חשבונית מס מרכזת:
   ]
 }
 
-Example 3 – חשבונית מס עבור תעודות משלוח (ללא המילה מרכזת):
+Example 3 – חשבונית שמזכירה מספרי תעודות משלוח בטקסט בלבד:
 {
-  "doc_type": "consolidated_invoice",
-  "confidence": 0.91,
-  "reason": "החשבונית מפנה למספר תעודות משלוח ומכילה אותן כנספחים. מסווגת כחשבונית מרכזת למרות שהמילה מרכזת לא מופיעה",
+  "doc_type": "invoice",
+  "confidence": 0.92,
+  "reason": "חשבונית מס רגילה עם כותרת ברורה, מחירים ומע\"מ. אזכור מספרי תעודות משלוח בטקסט אינו הופך אותה לחשבונית מרכזת — תעודות המשלוח עצמן אינן מופיעות כעמודים נפרדים",
   "top_candidates": [
-    {"doc_type": "consolidated_invoice", "confidence": 0.91},
-    {"doc_type": "invoice", "confidence": 0.07},
+    {"doc_type": "invoice", "confidence": 0.92},
+    {"doc_type": "consolidated_invoice", "confidence": 0.06},
     {"doc_type": "unknown", "confidence": 0.02}
   ]
 }
